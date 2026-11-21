@@ -72,40 +72,68 @@ Os detalhes estão na planilha [planilha/Comparativo de temas.xlsx](planilha/), 
 
 ## O que falta (o trabalho de verdade)
 
-O código da IBM é a referência, **não é o nosso trabalho**. Precisamos de uma versão paralela nossa, comparada com o 2SCENT (`-algo 9`), que é o melhor sequencial. Proposta, em ordem; se faltar tempo, corta de baixo para cima:
+O código da IBM é a referência, **não é o nosso trabalho**. Vamos fazer três versões nossas do mesmo programa: **sequencial, OpenMP e CUDA**.
 
-1. **Versão nossa em OpenMP, granularidade grossa.**
-   - Para cada aresta inicial `(s → v, t0)`, faz uma DFS temporal: sai de `v`, só anda por arestas com tempo maior que o da anterior e ≤ t0 + δ, sem repetir vértice, e conta um ciclo quando volta a `s`.
-   - Paraleliza o laço das arestas iniciais com `#pragma omp parallel for schedule(dynamic)`, com um histograma por thread somado no fim.
-   - **Dica importante:** agrupar as arestas paralelas. Anda sempre pelo menor tempo possível e, ao fechar o ciclo, conta quantas combinações de tempos crescentes existem (a IBM faz isso no `recordBundledCycle`). Sem isso, contar 4 trilhões de ciclos um por um não termina.
-   - **Validar** com a mesma contagem do `-algo 9`, começando pelas instâncias com poucos ciclos:
+### O problema que a gente resolve: ciclos com no máximo k arestas
 
-     | Instância | Ciclos esperados |
-     |---|---|
-     | wiki-talk, 1 h | 1.024.678 |
-     | wiki-talk, 12 h | 2.061.369 |
-     | bitcoinalpha, 1500 h | 4.481.361 |
-     | mathoverflow, 144 h | 12.826.458 |
-2. **Mostrar o desbalanceamento.**
-   - Medir o tempo por aresta inicial e por thread.
-   - Fazer a curva de speedup com 1, 2, 4, 8 e 16 threads no wiki-talk com δ = 72 h (17 min no sequencial).
-   - O esperado é que poucas arestas concentrem quase todo o trabalho e a granularidade grossa pare de escalar. Comparar com a IBM grossa (`-algo 4`) e fina (`-algo 5`).
-3. **Melhorar o balanceamento.** Quebrar as buscas grandes em `#pragma omp task` nos primeiros níveis da DFS e deixar o runtime fazer work stealing. É a ideia da versão fina da IBM, só que bem mais simples.
-4. **MPI entre dois PCs.** O professor escreveu que "a maioria dos casos fica mais interessante para paralelização em memória distribuída (MPI) ou para GPUs".
-   - Dividir as arestas iniciais entre os processos, com OpenMP dentro de cada um e `MPI_Reduce` no histograma.
-   - Testar divisão estática contra mestre-trabalhador, o que conversa com o item 2.
-   - Os dois PCs precisam do mesmo arquivo de grafo, no mesmo caminho.
-5. **Medições finais e slides.**
+Todas as versões contam os ciclos temporais **com até k arestas** dentro da janela δ. É a versão "hop-constrained" do segundo artigo da IBM, e é ela que torna a GPU viável:
 
-GPU fica de fora: não dá tempo, e o cuGraph já faz ciclos com limite de tamanho.
+- **Na GPU**, com k fixo, a DFS de cada thread usa uma pilha de tamanho fixo. Sem limite, a pilha não tem tamanho previsível e a GPU não funciona bem.
+- **Continua pesado.** No wiki-talk com δ = 144 h, são 580 milhões de ciclos com até 8 arestas, 3,5 bilhões com até 10 e 16 bilhões com até 12.
+- **Faz sentido no uso real.** No AML, 97,7% dos ciclos da janela de 720 h têm até 12 arestas.
+- **A validação já está pronta.** Cada `.out` da IBM em `medicoes/resultados/` traz o histograma `# cycle_size, num_of_cycles`, e a soma dos tamanhos até k é a contagem que a nossa versão tem que dar.
+
+| Instância | k ≤ 8 | k ≤ 10 | k ≤ 12 |
+|---|---|---|---|
+| wiki-talk, δ = 72 h | 22.548.950 | 47.458.527 | 85.687.910 |
+| wiki-talk, δ = 144 h | 580.891.120 | 3.531.159.388 | 16.224.244.542 |
+| stackoverflow, δ = 24 h | 16.583.499 | 19.789.848 | 25.005.459 |
+| aml-hi-medium, δ = 720 h | 294.800 | 459.440 | 1.238.579 |
+
+Para o primeiro teste, use o wiki-talk com δ = 1 h: são 1.024.678 ciclos no total, e o maior tem 6 arestas.
+
+### Passos, em ordem
+
+1. **Base comum (o primeiro a fazer, porque as duas frentes dependem dela).**
+   - Leitor do grafo `origem destino timestamp` montando um CSR: para cada vértice, as arestas de saída ordenadas por tempo.
+   - DFS sequencial por aresta inicial `(s → v, t0)`:
+     - sai de `v` e só anda por arestas com tempo maior que o da anterior e ≤ t0 + δ;
+     - como as arestas estão ordenadas, acha a primeira com busca binária e para quando passa de t0 + δ;
+     - não repete vértice e não passa de k arestas;
+     - conta um ciclo quando volta a `s`.
+   - Saída: histograma por tamanho, no mesmo formato da IBM, para comparar direto.
+   - **Validar** com a tabela acima antes de seguir.
+2. **OpenMP.**
+   - `#pragma omp parallel for schedule(dynamic)` no laço das arestas iniciais, com um histograma por thread somado no fim.
+   - Curva de speedup com 1, 2, 4, 8 e 16 threads.
+   - Medir o tempo por aresta inicial. O esperado é que poucas arestas concentrem quase todo o trabalho.
+   - Depois, quebrar as buscas grandes em `#pragma omp task` nos primeiros níveis, para o runtime fazer work stealing, e comparar `static`, `dynamic` e `task`.
+3. **CUDA.**
+   - O CSR vai para a GPU uma vez. Cada thread pega uma aresta inicial e faz a DFS iterativa com pilha de k posições (vértice, próxima aresta, tempo).
+   - Para checar vértice repetido, basta varrer a pilha, que tem no máximo k posições.
+   - Histograma em memória compartilhada por bloco, somado no global com `atomicAdd` no fim.
+   - Balanceamento, que é onde a GPU sofre:
+     - ordenar as arestas iniciais por custo estimado (grau de saída na janela), para que as threads de um warp tenham trabalho parecido;
+     - usar uma fila global com `atomicAdd` (cada thread pega a próxima aresta quando termina) em vez de uma aresta fixa por thread.
+   - Comparar com o OpenMP de 16 threads e com o sequencial, para os mesmos k e δ.
+4. **Medições finais e slides.** Sequencial, OpenMP e CUDA no wiki-talk com δ = 144 h e k = 8, 10 e 12, e no stackoverflow ou tgb-coin, se der tempo.
+
+### Para dar resultado
+
+- **Medir o sequencial cedo (domingo).** Com isso dá para escolher os k e δ em que ele leva de minutos a horas: é isso que responde o "precisa paralelizar?". Se k = 12 for rápido demais, sobe para 14 ou aumenta δ.
+- **O OpenMP é o resultado garantido**, porque as arestas iniciais são independentes e o speedup aparece mesmo com o desbalanceamento.
+- **O ganho da GPU não é garantido.** DFS diverge muito entre threads do mesmo warp. Se a GPU não ganhar do OpenMP, o resultado vira a análise de por quê: divergência e cauda longa, medidas, com e sem a ordenação e a fila. Mesmo assim, ela deve ganhar do sequencial.
+- **CUDA precisa do toolkit** (`nvcc`), que ainda não está instalado no PC da RTX 4070: `sudo apt install nvidia-cuda-toolkit` (o driver já está lá).
+- **MPI fica de fora.**
 
 ### Divisão e prazo (sugestão, muda à vontade)
 
-| Quando | Frente 1 | Frente 2 |
+| Quando | Frente 1: sequencial e OpenMP | Frente 2: CUDA |
 |---|---|---|
-| sáb 21 e dom 22 | item 1: versão OpenMP + validação | compilar o código da IBM no segundo PC, baixar wiki-talk, bitcoinalpha e mathoverflow, rodar `-algo 9`, `4` e `5` e montar a tabela de referência; instalar MPI (`sudo apt install mpich`) |
-| seg 23 | item 3 | item 4: MPI em cima da versão OpenMP |
-| ter 24 | item 2 + medições finais | slides |
+| sáb 21 | passo 1: leitor CSR + DFS sequencial; subir no repo assim que validar | instalar o CUDA, compilar um kernel de teste, estudar o CSR |
+| dom 22 | medir o sequencial para escolher k e δ; OpenMP com `dynamic` | kernel com uma thread por aresta inicial, validado com k pequeno |
+| seg 23 | `task` e análise de desbalanceamento | ordenação e fila global; medir divergência |
+| ter 24 | medições finais | slides |
 | **qua 25** | **apresentação** | |
 
 ## O que tem aqui
