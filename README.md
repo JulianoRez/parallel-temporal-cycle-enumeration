@@ -72,16 +72,74 @@ Os detalhes estão na planilha [planilha/Comparativo de temas.xlsx](planilha/), 
 
 ## O que falta (o trabalho de verdade)
 
-O código da IBM é a referência, **não é o nosso trabalho**. Vamos fazer três versões nossas do mesmo programa: **sequencial, OpenMP e CUDA**.
+O código da IBM é a referência, **não é o nosso trabalho**. O plano tem duas partes:
 
-### O problema que a gente resolve: ciclos com no máximo k arestas
+- **CPU:** competir com a IBM no problema completo.
+- **GPU:** usar as estratégias de balanceamento de carga do Gunrock.
 
-Todas as versões contam os ciclos temporais **com até k arestas** dentro da janela δ. É a versão "hop-constrained" do segundo artigo da IBM, e é ela que torna a GPU viável:
+### Base comum (vem primeiro, porque as duas partes dependem dela)
 
-- **Na GPU**, com k fixo, a DFS de cada thread usa uma pilha de tamanho fixo. Sem limite, a pilha não tem tamanho previsível e a GPU não funciona bem.
+- **Leitor do grafo** `origem destino timestamp`, que monta um CSR: para cada vértice, as arestas de saída ordenadas por tempo.
+- **Arestas paralelas** `u → v` viram um "bundle": um vizinho só, com a lista ordenada de tempos.
+- **Saída:** histograma por tamanho de ciclo no mesmo formato da IBM (`# cycle_size, num_of_cycles` e `Total, N`), para comparar direto.
+- **O mesmo leitor serve para CPU e GPU.** Na GPU, o CSR é copiado uma vez para a memória da placa.
+
+### CPU: chegar perto da IBM
+
+A IBM também é CPU: C++ com TBB (e MPI para várias máquinas), com testes de até 1.024 threads nos artigos. A meta:
+- rodar as mesmas instâncias e dar a mesma contagem;
+- **ganhar do `-algo 4` (grosso)**;
+- **chegar perto do `-algo 5` (fino)**, que fez o wiki-talk com δ = 144 h em 37min48.
+
+1. **Sequencial: Johnson temporal com closing times**, a mesma ideia do 2SCENT e da IBM.
+   - **DFS por aresta inicial** `(s → v, t0)`: só anda por arestas com tempo maior que o da anterior e ≤ t0 + δ, sem repetir vértice, e fecha o ciclo quando volta a `s`.
+   - **Closing time:** `ctime[w]` diz a partir de que tempo já se sabe que `w` não fecha ciclo. Se a DFS chega em `w` num tempo ≥ `ctime[w]`, não entra. Quando acha um ciclo, desbloqueia: `unblock2scent` e `extend2scent`, no código da IBM, mostram como.
+   - **Bundles:** a DFS anda pelo menor tempo possível e, ao fechar o ciclo, conta as combinações de tempos crescentes (`recordBundledCycle`, na IBM). Sem isso, os 4 trilhões de ciclos do wiki-talk com δ = 144 h não terminam.
+   - **Validar pelos totais:**
+
+     | Instância | Ciclos |
+     |---|---|
+     | wiki-talk, 1 h | 1.024.678 |
+     | wiki-talk, 12 h | 2.061.369 |
+     | wiki-talk, 72 h | 227.846.710 |
+     | bitcoinalpha, 1500 h | 4.481.361 |
+2. **OpenMP grosso.** `parallel for schedule(dynamic)` no laço das arestas iniciais, com estado por thread (`ctime`, listas de desbloqueio, caminho) e histograma por thread. Comparar com o `-algo 4`.
+3. **OpenMP fino.** Nos níveis rasos da DFS, cada ramo vira um `#pragma omp task` com uma cópia do estado.
+   - A IBM só copia quando a tarefa é roubada (o "copy-on-steal"). A gente copia ao criar a tarefa, com um corte por profundidade para não copiar demais.
+   - Comparar com o `-algo 5`.
+   - Mostrar o desbalanceamento antes e depois: tempo por aresta inicial e por thread.
+
+**Medições:** 1, 2, 4, 8 e 16 threads no wiki-talk com δ = 72 h (17 min no 2SCENT) e com δ = 144 h (6h11), contra os `-algo 9`, `4` e `5`.
+
+### GPU: balanceamento de carga do Gunrock
+
+Na GPU, uma DFS por thread diverge demais. Por isso, a enumeração vira uma **expansão de fronteira nível a nível**, no estilo do Gunrock: a fronteira é um conjunto de caminhos parciais, e cada nível acrescenta uma aresta.
+
+**Problema: ciclos com no máximo k arestas.** É a versão "hop-constrained" do segundo artigo da IBM, e é ela que deixa a fronteira com profundidade fixa (k níveis).
 - **Continua pesado.** No wiki-talk com δ = 144 h, são 580 milhões de ciclos com até 8 arestas, 3,5 bilhões com até 10 e 16 bilhões com até 12.
 - **Faz sentido no uso real.** No AML, 97,7% dos ciclos da janela de 720 h têm até 12 arestas.
-- **A validação já está pronta.** Cada `.out` da IBM em `medicoes/resultados/` traz o histograma `# cycle_size, num_of_cycles`, e a soma dos tamanhos até k é a contagem que a nossa versão tem que dar.
+
+1. **Fronteira de caminhos.** Cada caminho guarda a aresta inicial, o vértice atual, o último tempo e os vértices do caminho. A fronteira inicial são as arestas iniciais, processadas em lotes.
+2. **Advance** (como no Gunrock). Cada caminho expande pelas arestas do vértice atual com tempo em (último tempo, t0 + δ]. No CSR ordenado por tempo, isso é um trecho contíguo, achado por busca binária.
+3. **Filter.**
+   - Descarta o caminho que repete vértice.
+   - O que chega em `s` conta no histograma, por tamanho, e sai da fronteira.
+   - O resto vira a próxima fronteira.
+4. **Balanceamento do advance.** É o centro do trabalho: comparar as três estratégias.
+   - **Ingênuo:** uma thread por caminho. Como os trechos têm tamanhos muito diferentes, fica desbalanceado.
+   - **TWC (thread/warp/bloco):** trechos pequenos vão para uma thread, médios para um warp e grandes para o bloco inteiro.
+   - **LB:** prefix sum (scan) dos tamanhos dos trechos. Cada thread pega uma aresta e acha o seu caminho por busca binária no scan, o que dá balanceamento perfeito por aresta.
+5. **Memória.** O scan já dá o tamanho exato da próxima fronteira antes de escrever. Se ela não couber nos 12 GB, divide a fronteira em pedaços e processa um pedaço por vez.
+6. **Poda, se precisar.** Uma BFS reversa a partir de `s`, com até k − 1 saltos e só com arestas dentro da janela, também no estilo Gunrock. Só expande para `w` se ainda dá para voltar a `s` com os saltos que sobram.
+
+**Implementação:** fazer as estratégias à mão com CUB (o scan e a compactação já vêm no CUDA), em vez de usar a biblioteca do Gunrock. A fronteira aqui é de caminhos com estado, não de vértices, e não encaixa na API dele.
+
+**Comparação justa:**
+- o mesmo algoritmo com k na CPU (sequencial e OpenMP de 16 threads) contra as três versões da GPU;
+- mesmas instâncias e mesmos k;
+- medir também caminhos expandidos por segundo, como o MTEPS do Gunrock.
+
+**A validação já está pronta.** Cada `.out` da IBM em `medicoes/resultados/` traz o histograma por tamanho, e a soma até k é a contagem que a GPU tem que dar:
 
 | Instância | k ≤ 8 | k ≤ 10 | k ≤ 12 |
 |---|---|---|---|
@@ -90,50 +148,26 @@ Todas as versões contam os ciclos temporais **com até k arestas** dentro da ja
 | stackoverflow, δ = 24 h | 16.583.499 | 19.789.848 | 25.005.459 |
 | aml-hi-medium, δ = 720 h | 294.800 | 459.440 | 1.238.579 |
 
-Para o primeiro teste, use o wiki-talk com δ = 1 h: são 1.024.678 ciclos no total, e o maior tem 6 arestas.
+Para o primeiro teste, use o wiki-talk com δ = 1 h: são 1.024.678 ciclos, e o maior tem 6 arestas, então qualquer k ≥ 6 dá o total.
 
-### Passos, em ordem
-
-1. **Base comum (o primeiro a fazer, porque as duas frentes dependem dela).**
-   - Leitor do grafo `origem destino timestamp` montando um CSR: para cada vértice, as arestas de saída ordenadas por tempo.
-   - DFS sequencial por aresta inicial `(s → v, t0)`:
-     - sai de `v` e só anda por arestas com tempo maior que o da anterior e ≤ t0 + δ;
-     - como as arestas estão ordenadas, acha a primeira com busca binária e para quando passa de t0 + δ;
-     - não repete vértice e não passa de k arestas;
-     - conta um ciclo quando volta a `s`.
-   - Saída: histograma por tamanho, no mesmo formato da IBM, para comparar direto.
-   - **Validar** com a tabela acima antes de seguir.
-2. **OpenMP.**
-   - `#pragma omp parallel for schedule(dynamic)` no laço das arestas iniciais, com um histograma por thread somado no fim.
-   - Curva de speedup com 1, 2, 4, 8 e 16 threads.
-   - Medir o tempo por aresta inicial. O esperado é que poucas arestas concentrem quase todo o trabalho.
-   - Depois, quebrar as buscas grandes em `#pragma omp task` nos primeiros níveis, para o runtime fazer work stealing, e comparar `static`, `dynamic` e `task`.
-3. **CUDA.**
-   - O CSR vai para a GPU uma vez. Cada thread pega uma aresta inicial e faz a DFS iterativa com pilha de k posições (vértice, próxima aresta, tempo).
-   - Para checar vértice repetido, basta varrer a pilha, que tem no máximo k posições.
-   - Histograma em memória compartilhada por bloco, somado no global com `atomicAdd` no fim.
-   - Balanceamento, que é onde a GPU sofre:
-     - ordenar as arestas iniciais por custo estimado (grau de saída na janela), para que as threads de um warp tenham trabalho parecido;
-     - usar uma fila global com `atomicAdd` (cada thread pega a próxima aresta quando termina) em vez de uma aresta fixa por thread.
-   - Comparar com o OpenMP de 16 threads e com o sequencial, para os mesmos k e δ.
-4. **Medições finais e slides.** Sequencial, OpenMP e CUDA no wiki-talk com δ = 144 h e k = 8, 10 e 12, e no stackoverflow ou tgb-coin, se der tempo.
+A GPU precisa do CUDA Toolkit (`nvcc`), que ainda não está instalado no PC da RTX 4070: `sudo apt install nvidia-cuda-toolkit`.
 
 ### Para dar resultado
 
-- **Medir o sequencial cedo (domingo).** Com isso dá para escolher os k e δ em que ele leva de minutos a horas: é isso que responde o "precisa paralelizar?". Se k = 12 for rápido demais, sobe para 14 ou aumenta δ.
-- **O OpenMP é o resultado garantido**, porque as arestas iniciais são independentes e o speedup aparece mesmo com o desbalanceamento.
-- **O ganho da GPU não é garantido.** DFS diverge muito entre threads do mesmo warp. Se a GPU não ganhar do OpenMP, o resultado vira a análise de por quê: divergência e cauda longa, medidas, com e sem a ordenação e a fila. Mesmo assim, ela deve ganhar do sequencial.
-- **CUDA precisa do toolkit** (`nvcc`), que ainda não está instalado no PC da RTX 4070: `sudo apt install nvidia-cuda-toolkit` (o driver já está lá).
+- **CPU:** ganhar do `-algo 4` é bem provável. Empatar com o `-algo 5` é ambicioso para 3 dias.
+- **GPU:** a versão ingênua já deve ganhar do sequencial, e é o LB que deve ganhar do OpenMP. Se não ganhar, a apresentação mostra por quê, com números: divergência, tamanho da fronteira e tempo por nível.
+- **Medir cedo (domingo)** para escolher k e δ em que o sequencial leva de minutos a horas.
+- **Se faltar tempo,** os primeiros a cair são o OpenMP fino e o TWC.
 - **MPI fica de fora.**
 
 ### Divisão e prazo (sugestão, muda à vontade)
 
-| Quando | Frente 1: sequencial e OpenMP | Frente 2: CUDA |
+| Quando | CPU | GPU |
 |---|---|---|
-| sáb 21 | passo 1: leitor CSR + DFS sequencial; subir no repo assim que validar | instalar o CUDA, compilar um kernel de teste, estudar o CSR |
-| dom 22 | medir o sequencial para escolher k e δ; OpenMP com `dynamic` | kernel com uma thread por aresta inicial, validado com k pequeno |
-| seg 23 | `task` e análise de desbalanceamento | ordenação e fila global; medir divergência |
-| ter 24 | medições finais | slides |
+| sáb 21 | base comum: leitor CSR + saída no formato da IBM; subir no repo | instalar o CUDA; CSR na GPU; kernel de teste |
+| dom 22 | Johnson temporal sequencial + validação; DFS com k, para a comparação da GPU | fronteira com uma thread por caminho, validada com k pequeno |
+| seg 23 | OpenMP grosso e fino | LB (scan + busca) e lotes; TWC, se der |
+| ter 24 | medições contra a IBM; slides | medições GPU × CPU; slides |
 | **qua 25** | **apresentação** | |
 
 ## O que tem aqui
@@ -167,3 +201,6 @@ Nosso código vai em `src/`, que ainda não existe.
 - Blanuša, Atasu, Ienne. *Fast Parallel Algorithms for Enumeration of Simple, Temporal, and Hop-Constrained Cycles*. [arXiv 2301.01068](https://arxiv.org/abs/2301.01068).
 - Kumar, Calders. *2SCENT: An Efficient Algorithm for Enumerating All Simple Temporal Cycles*. VLDB 2018.
 - Uso em antilavagem com baixa latência: [arXiv 2402.08593](https://arxiv.org/abs/2402.08593).
+- Wang et al. *Gunrock: A High-Performance Graph Processing Library on the GPU*. PPoPP 2016. Advance, filter e as estratégias de balanceamento.
+- Merrill, Garland, Grimshaw. *Scalable GPU Graph Traversal*. PPoPP 2012. Origem do TWC.
+- Davidson, Baxter, Garland, Owens. *Work-Efficient Parallel GPU Methods for Single-Source Shortest Paths*. IPDPS 2014. Balanceamento por scan + busca (LB).
