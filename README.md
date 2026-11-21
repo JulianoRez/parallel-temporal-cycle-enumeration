@@ -1,19 +1,5 @@
 # Ciclos temporais em paralelo
 
-Esse repo junta tudo o que temos do projeto final de Paralela: o que aconteceu, o que já foi medido e o que falta fazer.
-
-**Resumo:** trocamos de tema e já provamos que o problema precisa de paralelismo, mas **ainda não temos nenhum código nosso**. A apresentação é **quarta, 25/11**. Dá tempo, mas vai ser corrido.
-
-## O que aconteceu até agora
-
-1. O primeiro tema (α de Krippendorff, repo [TrabalhoParalelo](https://github.com/JulianoRez/TrabalhoParalelo)) foi recusado porque o sequencial roda em milissegundos. O monitor perguntou: "precisa mesmo paralelizar?" e "se roda uma vez e leva algumas horas, qual o problema?".
-2. Fiz um levantamento de temas ([docs/escolha-do-tema.md](docs/escolha-do-tema.md)) e testei os três melhores no meu PC, com testes rodando à noite de 6 a 9/11:
-   - **Hub labeling (PLL):** estourou os 30 GB de RAM. No LiveJournal, o sistema matou o processo em 1h59, e no Pokec ele chegou a 29 GB sem terminar. Ficou de lado.
-   - **PC-stable:** passou de 3 h, mas descartamos. Além disso, do nível 7 ao 10 sobram as mesmas 633 arestas, então seria fácil perguntarem "por que não limitar o nível?".
-   - **Ciclos temporais:** o sequencial leva horas e o paralelo pronto dá quase 10× de ganho. **Escolhido.**
-
-## O problema
-
 Temos um grafo dirigido em que cada aresta tem um instante: `u → v no tempo t` (uma transferência, uma mensagem). Um **ciclo temporal** é um ciclo simples em que os tempos sempre aumentam e tudo cabe numa janela δ:
 
 ```
@@ -36,7 +22,7 @@ O objetivo é **contar (ou listar) todos os ciclos temporais** do grafo. O uso r
 
 ## Código de referência (o que usamos no sequencial)
 
-Não está neste repo. Usamos o código da IBM do artigo do SPAA 2022: [github.com/IBM/parallel-cycle-enumeration](https://github.com/IBM/parallel-cycle-enumeration), commit `683db67`. Ele tem o melhor sequencial e um paralelo pronto:
+Usamos o código da IBM do artigo do SPAA 2022: [github.com/IBM/parallel-cycle-enumeration](https://github.com/IBM/parallel-cycle-enumeration), commit `683db67`. Ele tem o melhor sequencial e um paralelo na cpu:
 
 | `-algo` | o que é |
 |---|---|
@@ -44,7 +30,7 @@ Não está neste repo. Usamos o código da IBM do artigo do SPAA 2022: [github.c
 | 4 | Johnson temporal paralelo, granularidade grossa (IBM) |
 | 5 | Johnson temporal paralelo, granularidade fina (IBM): o que deu 9,8× |
 
-Como compilei (precisa de `gcc`, `cmake`, `make`, `curl`):
+Como compilar(precisa de `gcc`, `cmake`, `make`, `curl`):
 
 ```bash
 git clone https://github.com/IBM/parallel-cycle-enumeration && cd parallel-cycle-enumeration
@@ -67,7 +53,7 @@ cmake --build build -j
 
 **Dados:** grafos públicos do SNAP (wiki-talk-temporal, sx-stackoverflow, sx-superuser e outros), do KONECT (nlwiki, frwiki), do TGB no Hugging Face (tgb-coin, tgb-comment) e o AML da IBM no Kaggle. Todos foram convertidos para uma aresta por linha, `origem destino timestamp`, sem laços. As URLs e a conversão estão na função `preparar` de [medicoes/scripts/varredura.sh](medicoes/scripts/varredura.sh). Os conversores do parquet e do AML também estão em `medicoes/scripts/`.
 
-## Números (meu PC: Ryzen 7 7800X3D, 8 núcleos/16 threads, 30 GB)
+## Números (PC: Ryzen 7 7800X3D, 8 núcleos/16 threads, 30 GB)
 
 | Instância | Sequencial (2SCENT, 1 thread) | IBM paralelo (16 threads) |
 |---|---|---|
