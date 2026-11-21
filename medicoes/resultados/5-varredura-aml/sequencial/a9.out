@@ -1,0 +1,19 @@
+Reading aml-hi-medium
+Graph read time time: 20.545 s
+ ------------ 2SCENT without source detection  ------------ 
+Total time: 29.943 s
+Vertex visits: 136769322
+# cycle_size, num_of_cycles
+2, 38637
+3, 7447
+4, 4083
+5, 2951
+6, 1857
+7, 889
+8, 497
+9, 247
+10, 350
+11, 2866
+12, 256
+13, 888
+Total, 60968

@@ -1,0 +1,17 @@
+Reading sx-stackoverflow
+Graph read time time: 88.272 s
+ ------------ 2SCENT with source detection ------------ 
+Preprocessing time: 50.518 s
+Backtracking time: 49.937 s
+Total time: 106.128 s
+Vertex visits: 4939911
+# cycle_size, num_of_cycles
+2, 7197130
+3, 158254
+4, 19850
+5, 1836
+6, 571
+7, 92
+8, 20
+9, 4
+Total, 7377757

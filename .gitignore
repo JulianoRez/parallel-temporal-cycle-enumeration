@@ -1,0 +1,13 @@
+# Grafos: cada um baixa os seus (são de centenas de MB a GB)
+dados/
+*.txt.gz
+*.parquet
+
+# Build
+build/
+*.o
+cycle
+
+# Python
+__pycache__/
+.venv*/

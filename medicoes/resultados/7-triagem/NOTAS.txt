@@ -1,0 +1,13 @@
+Triagem 2, preparada em 07/11/2026 22:4x: procurar instâncias de muitas horas ou dias no sequencial.
+Começa sozinha quando a medição limpa terminar. 16 threads (algo 5), limite de 2 h por execução, teto de 25 GB.
+Janelas: as do artigo (superuser 168 h, nlwiki 1000 s, stackoverflow 66 h); frwiki 500 s, que estourou 30 min com 12 threads; tgb-coin e tgb-comment fora do artigo, de 24 h para cima, escolha minha.
+Leitura: com o ganho de cerca de 10× medido, 1 h com 16 threads sugere cerca de 10 h em 1 thread (estimativa). O sequencial só será medido nas instâncias escolhidas.
+
+Eventos:
+08/11 07:21 tgb-coin: janela de 86400 s nao terminou (timeout)
+08/11 09:50 superuser: janela de 1209600 s nao terminou (timeout)
+08/11 12:13 nlwiki: janela de 2000 s nao terminou (timeout)
+08/11 14:14 stackoverflow: janela de 237600 s nao terminou (timeout)
+08/11 14:35 triagem parada na espera por memoria desde 14:14 (exigia 27 GB livres; havia 25). Reiniciada para frwiki e tgb-comment com teto de 20 GB (triagem3.sh).
+08/11 16:36 frwiki: janela de 500 s nao terminou (timeout)
+08/11 18:40 tgb-comment: janela de 86400 s nao terminou (timeout)

@@ -1,0 +1,6 @@
+Reading aml-hi-medium
+Graph read time time: 19.97 s
+ ------------ 2SCENT with source detection ------------ 
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc
+timeout: the monitored command dumped core

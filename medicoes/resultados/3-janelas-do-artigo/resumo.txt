@@ -1,0 +1,9 @@
+grafo, janela, algoritmo, threads, status, tempo_relogio_s, pico_ram_mb, ciclos, leitura_grafo_s, enumeracao_s, inicio
+wiki-talk, 24h, 2SCENT com source detection, 1, terminou, 37.89, 4648, 2951536, 4.96, 32.794, 07/11 11:40:04
+wiki-talk, 72h, 2SCENT com source detection, 1, sem_memoria_teto, 136.5, 24119, NA, 5.12, NA, 07/11 11:40:42
+wiki-talk, 72h, 2SCENT sem source detection, 1, terminou, 1020.9, 827, 227846710, 5.182, 1015.6, 07/11 11:42:58
+wiki-talk, 144h, 2SCENT sem source detection, 1, timeout, 21600, 827, NA, 5.027, NA, 07/11 11:59:59
+stackoverflow, 12h, 2SCENT com source detection, 1, terminou, 386.84, 16598, 12648288, 92.579, 292.723, 07/11 17:59:59
+stackoverflow, 24h, 2SCENT com source detection, 1, sem_memoria_teto, 400.98, 23739, NA, 93.264, NA, 07/11 18:06:26
+stackoverflow, 24h, 2SCENT sem source detection, 1, terminou, 8897, 8113, 115234480, 92.821, 8803.71, 07/11 18:13:07
+stackoverflow, 66h, 2SCENT sem source detection, 1, cancelado, 6239, 2840, NA, NA, NA, 07/11 20:41

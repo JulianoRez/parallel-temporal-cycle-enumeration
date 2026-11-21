@@ -1,0 +1,8 @@
+AML HI-Medium (IBM, Kaggle, dados sintéticos), 07/11/2026. 2.077.023 contas, 31.898.238 transações; 2.561.860 laços removidos; 29.336.378 arestas; período de 27,7 dias.
+Janela: dos 367 ciclos de lavagem rotulados em HI-Medium_Patterns.txt, a duração mediana é 121,8 h, o p99 é 144,0 h e a máxima é 144,4 h. Por isso 144 h é a janela base.
+Execução: algo 5, 12 threads, limite de 60 min, teto de 18 GB, janelas de 36, 72, 144 e 288 h.
+Triagem: dividiu CPUs com a varredura e com a execução sequencial de 144 h; repetir sozinho antes de publicar.
+
+Eventos:
+07/11 16:19 acrescentada a janela de 720 h, a do artigo para o AML-Data; as de 36 a 288 h terminaram em menos de 1 min
+07/11 16:20 aml-hi-medium: janela cobre o periodo inteiro

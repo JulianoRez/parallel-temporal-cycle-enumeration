@@ -1,0 +1,12 @@
+Reading aml-hi-medium
+Graph read time time: 30.986 s
+ ----------------- Fine-grained parallel temporal JOHNSON ------------------ 
+Total time: 7.618 s
+Vertex visits: 67239994
+# cycle_size, num_of_cycles
+2, 11328
+3, 521
+4, 59
+5, 9
+6, 1
+Total, 11918

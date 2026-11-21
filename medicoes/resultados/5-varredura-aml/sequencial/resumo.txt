@@ -1,0 +1,3 @@
+algo 9: codigo 0 | 0:50.68 | pico 1326 MB | Graph read time time: 20.545 s Total time: 29.943 s Total, 60968 
+algo 10: codigo 134 | 0:55.32 | pico 17340 MB | Graph read time time: 19.97 s 
+FIM

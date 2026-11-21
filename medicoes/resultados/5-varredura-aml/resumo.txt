@@ -1,0 +1,7 @@
+grafo, vertices, arestas, periodo_dias, janela_h, threads, status, tempo_relogio_s, pico_ram_mb, ciclos, leitura_s, enumeracao_s, inicio
+aml-hi-medium, 1758597, 29336378, 27, 36.00, 12, terminou, 38.85, 1325, 11918, 30.986, 7.618, 07/11 16:15:06
+aml-hi-medium, 1758597, 29336378, 27, 72.00, 12, terminou, 40.57, 1325, 24216, 29.982, 10.342, 07/11 16:15:44
+aml-hi-medium, 1758597, 29336378, 27, 144.00, 12, terminou, 44.64, 1325, 60968, 29.868, 14.514, 07/11 16:16:25
+aml-hi-medium, 1758597, 29336378, 27, 288.00, 12, terminou, 53.52, 1325, 320614, 30.299, 22.937, 07/11 16:17:10
+aml-hi-medium, 1758597, 29336378, 27, 720.00, 12, terminou, 57.17, 1325, 1267117, 31.377, 25.514, 07/11 16:19:31
+FIM 07/11 16:20:28

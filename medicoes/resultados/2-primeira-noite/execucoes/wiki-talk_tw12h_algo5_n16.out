@@ -1,0 +1,17 @@
+Reading wiki-talk-temporal
+Graph read time time: 4.954 s
+ ----------------- Fine-grained parallel temporal JOHNSON ------------------ 
+Total time: 3.273 s
+Vertex visits: 19674678
+# cycle_size, num_of_cycles
+2, 1827228
+3, 164647
+4, 47178
+5, 13957
+6, 4979
+7, 1569
+8, 1311
+9, 440
+10, 58
+11, 2
+Total, 2061369

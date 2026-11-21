@@ -1,0 +1,11 @@
+Reading wt7d
+Graph read time time: 0.077 s
+ ------------ 2SCENT with source detection ------------ 
+Preprocessing time: 0.05 s
+Backtracking time: 0.003 s
+Total time: 0.06 s
+Vertex visits: 3817
+# cycle_size, num_of_cycles
+2, 10202
+3, 265
+Total, 10467

@@ -1,0 +1,8 @@
+Medição limpa do wiki-talk, janela de 144 h, pedida em 07/11/2026. Roda sozinha, depois que os outros testes acabarem.
+Primeiro algo 5 com 16 threads, limite de 2 h. Depois algo 9 com 1 thread, limite de 14 h, porque o de 6 h não basta para esta janela. Teto de 25 GB.
+Compara as contagens e calcula o ganho no tempo de relógio. carga.txt registra a carga a cada 5 min, para mostrar se a máquina ficou mesmo livre.
+Algo 8 e -cunion ainda não foram testados nesta janela; o 2SCENT aqui é o sem source detection porque o com source detection estourou 25 GB já na janela de 72 h.
+
+Eventos:
+07/11 17:49 aguardando os outros testes
+07/11 22:28 comecou

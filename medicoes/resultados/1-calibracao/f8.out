@@ -1,0 +1,12 @@
+Reading wiki-talk-temporal
+Graph read time time: 4.908 s
+ ----------------- Temporal Read-Tarjan ------------------ 
+Total time: 11.107 s
+Vertex visits: 7379281
+# cycle_size, num_of_cycles
+2, 998347
+3, 24989
+4, 1299
+5, 39
+6, 4
+Total, 1024678

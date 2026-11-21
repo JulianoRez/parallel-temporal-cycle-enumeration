@@ -1,0 +1,9 @@
+Reading wt7d
+Graph read time time: 0.077 s
+ ----------------- Fine-grained parallel temporal JOHNSON ------------------ 
+Total time: 0.081 s
+Vertex visits: 145470
+# cycle_size, num_of_cycles
+2, 10202
+3, 265
+Total, 10467

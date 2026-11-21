@@ -1,0 +1,3 @@
+08/11 18:52 aguardando os outros testes
+08/11 18:54 comecou
+09/11 06:54 timeout do paralelo em 12 h (resultado gravado no resumo.txt em 21/11)

@@ -1,0 +1,19 @@
+Reading wiki-talk-temporal
+Graph read time time: 4.865 s
+ ------------ 2SCENT with source detection ------------ 
+Preprocessing time: 11.937 s
+Backtracking time: 3.752 s
+Total time: 16.566 s
+Vertex visits: 719340
+# cycle_size, num_of_cycles
+2, 1827228
+3, 164647
+4, 47178
+5, 13957
+6, 4979
+7, 1569
+8, 1311
+9, 440
+10, 58
+11, 2
+Total, 2061369

@@ -1,0 +1,20 @@
+Varredura de instâncias, iniciada em 07/11/2026. Pedido: investigar grafos e janelas maiores, para mostrar melhor o ganho do paralelismo.
+Triagem, não medição final: algo 5 com 12 threads, CPUs 2-7 e 10-15, nice 5, ao lado do lote sequencial. Limite de 30 min por execução e teto de 14 GB.
+Janelas: 0,5×, 1×, 2×, 4× e 8× a janela de ciclos temporais do artigo (Tabela 4); fora do artigo, base de 6 h, escolha minha. Para na primeira que não terminar.
+Fora da varredura: wiki-talk e stackoverflow, que o lote de ~/teste_ciclos/artigo já cobre.
+Fora por acesso: AML-Data (Kaggle exige login; link do Box deu 404). friends2008 e messages não foram localizados.
+Antes de publicar qualquer número: repetir sozinho na máquina, em 1 e em 16 threads.
+
+Eventos:
+07/11 16:28 bitcoinalpha: janela de 21600000 s nao terminou (timeout)
+07/11 17:20 bitcoinotc: janela de 7200000 s nao terminou (timeout)
+07/11 18:02 collegemsg: janela de 691200 s nao terminou (timeout)
+07/11 18:37 email-eu: janela de 1036800 s nao terminou (timeout)
+07/11 19:29 mathoverflow: janela de 2073600 s nao terminou (timeout)
+07/11 20:01 higgs: janela de 518400 s nao terminou (timeout)
+07/11 20:45 askubuntu: janela de 2419200 s nao terminou (timeout)
+07/11 21:15 superuser: janela de 604800 s nao terminou (timeout)
+07/11 21:46 nlwiki: janela de 1000 s nao terminou (timeout)
+07/11 21:47 tgb-coin: conversao do parquet falhou, veja pip.log
+07/11 21:47 tgb-comment: conversao do parquet falhou, veja pip.log
+07/11 22:18 frwiki: janela de 500 s nao terminou (timeout)

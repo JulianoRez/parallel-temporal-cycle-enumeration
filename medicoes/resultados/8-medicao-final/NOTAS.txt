@@ -1,0 +1,8 @@
+Medições finais, iniciadas em 08/11/2026. Cada instância: paralelo com 16 threads (limite de 12 h) e depois sequencial com 1 thread (limite de 48 h), sozinhas na máquina.
+Usa limpa.sh: confere se as contagens de ciclos são iguais e calcula o ganho. carga.txt mostra a carga da máquina a cada 5 min.
+Ordem: tgb-coin 24 h; superuser 168 h; nlwiki 1000 s; stackoverflow 66 h; tgb-comment 24 h; frwiki 500 s.
+Se o sequencial bater em 48 h, o resultado é um piso: "mais de 2 dias".
+Durante o paralelo, evitar uso pesado do PC; durante o sequencial (1 núcleo), uso leve atrapalha pouco, mas fica registrado na carga.
+08/11 18:55 erro de nomes corrigido em limpa.sh para as próximas instâncias; no tgb-coin, os arquivos brutos .out e .time do paralelo serão sobrescritos pelos do sequencial (o resumo guarda os números). Um teste de 10 s com bitcoinalpha rodou ao lado do paralelo do tgb-coin nesse minuto.
+08/11 19:03 a pedido do usuario: fila cancelada; so o paralelo do tgb-coin continua (16 threads, limite de 12 h); sequencial do tgb-coin e demais instancias nao serao medidos agora
+09/11 06:54 tgb-coin 24 h: o paralelo (16 threads) NAO terminou em 12 h (timeout); pico de RAM 1327 MB; leitura do grafo 19,978 s. O fecha_tgb.sh nao gravou a linha no resumo; gravada a mao em 21/11 a partir do .time e do .out.

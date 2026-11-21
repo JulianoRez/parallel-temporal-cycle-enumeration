@@ -1,0 +1,24 @@
+Reading sx-stackoverflow
+Graph read time time: 87.785 s
+ ----------------- Fine-grained parallel temporal JOHNSON ------------------ 
+Total time: 78.901 s
+Vertex visits: 180549235
+# cycle_size, num_of_cycles
+2, 10142359
+3, 310262
+4, 146485
+5, 57579
+6, 57436
+7, 32190
+8, 26256
+9, 14337
+10, 8388
+11, 6116
+12, 2981
+13, 1072
+14, 147
+15, 126
+16, 237
+17, 14
+18, 40
+Total, 10806025

@@ -1,0 +1,7 @@
+07/11 11:42 wiki-talk 72h: algo 10 sem memoria, repetindo com algo 9, que nao guarda os conjuntos da source detection
+07/11 15:24 medição extra, fora do lote, em artigo/extra/: wiki-talk 72 h com 16 threads. Algo 5: 103,73 s; algo 7: 124,04 s; ambos 227.846.710 ciclos.
+Motivo: medir o ganho em janela longa para decidir o tema. Rodou ao lado da execução sequencial de 144 h, então os 16 threads dividiram a máquina com ela, e esses cerca de 4 min também atrasam um pouco a de 144 h. Os números servem para decisão; repetir sozinho antes de publicar.
+07/11 16:25 medicao extra: wiki-talk 144 h, algo 5, 14 threads (CPUs 1-7 e 9-15), limite de 120 min. Motivo: comparar sequencial lento com paralelo rapido na mesma janela. Divide nucleos com a varredura; repetir sozinho antes de publicar.
+07/11 17:59 wiki-talk: janela 144h nao terminou (timeout), janelas maiores puladas
+07/11 18:13 stackoverflow 24h: algo 10 sem memoria, repetindo com algo 9, que nao guarda os conjuntos da source detection
+07/11 22:25 stackoverflow 66h cancelado a pedido apos 1h43min sem terminar, para a medicao limpa comecar antes do go/no-go; repeticoes com 16 threads do lote nao rodaram (a medicao limpa cobre o wiki-talk 144 h)

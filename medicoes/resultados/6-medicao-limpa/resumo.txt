@@ -1,0 +1,6 @@
+grafo, janela_h, algoritmo, threads, status, tempo_relogio_s, pico_ram_mb, ciclos, leitura_s, enumeracao_s, inicio, carga_no_inicio
+wiki-talk-temporal, 144, Johnson temporal fino (algo 5), 16, terminou, 2267.42, 826, 4055510786485, 5.222, 2262.07, 07/11 22:28:21, 0.44
+wiki-talk-temporal, 144, 2SCENT sem source detection (algo 9), 1, terminou, 22284, 827, 4055510786485, 5.267, 22279.6, 07/11 23:06:08, 21.91
+contagem igual: 4055510786485 ciclos
+ganho no tempo de relogio: 9.83x
+FIM 08/11 05:17:33

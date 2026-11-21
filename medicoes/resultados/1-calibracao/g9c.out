@@ -1,0 +1,13 @@
+Reading wt120d
+Graph read time time: 0.754 s
+ ------------ 2SCENT without source detection  ------------ 
+Total time: 1.202 s
+Vertex visits: 412639
+# cycle_size, num_of_cycles
+2, 200593
+3, 11832
+4, 1410
+5, 194
+6, 21
+7, 3
+Total, 214053

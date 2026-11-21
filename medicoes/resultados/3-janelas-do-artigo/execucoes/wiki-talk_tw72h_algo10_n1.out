@@ -1,0 +1,6 @@
+Reading wiki-talk-temporal
+Graph read time time: 5.12 s
+ ------------ 2SCENT with source detection ------------ 
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc
+timeout: the monitored command dumped core
