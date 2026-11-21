@@ -1,6 +1,6 @@
 # Ciclos temporais em paralelo
 
-Miguel, esse repo junta tudo o que temos do projeto final de Paralela. A leitura leva uns 10 minutos.
+Esse repo junta tudo o que temos do projeto final de Paralela: o que aconteceu, o que já foi medido e o que falta fazer.
 
 **Resumo:** trocamos de tema e já provamos que o problema precisa de paralelismo, mas **ainda não temos nenhum código nosso**. A apresentação é **quarta, 25/11**. Dá tempo, mas vai ser corrido.
 
@@ -105,7 +105,7 @@ O código da IBM é a referência, **não é o nosso trabalho**. Precisamos de u
    - Fazer a curva de speedup com 1, 2, 4, 8 e 16 threads no wiki-talk com δ = 72 h (17 min no sequencial).
    - O esperado é que poucas arestas concentrem quase todo o trabalho e a granularidade grossa pare de escalar. Comparar com a IBM grossa (`-algo 4`) e fina (`-algo 5`).
 3. **Melhorar o balanceamento.** Quebrar as buscas grandes em `#pragma omp task` nos primeiros níveis da DFS e deixar o runtime fazer work stealing. É a ideia da versão fina da IBM, só que bem mais simples.
-4. **MPI entre o seu PC e o meu.** O professor escreveu que "a maioria dos casos fica mais interessante para paralelização em memória distribuída (MPI) ou para GPUs".
+4. **MPI entre dois PCs.** O professor escreveu que "a maioria dos casos fica mais interessante para paralelização em memória distribuída (MPI) ou para GPUs".
    - Dividir as arestas iniciais entre os processos, com OpenMP dentro de cada um e `MPI_Reduce` no histograma.
    - Testar divisão estática contra mestre-trabalhador, o que conversa com o item 2.
    - Os dois PCs precisam do mesmo arquivo de grafo, no mesmo caminho.
@@ -115,9 +115,9 @@ GPU fica de fora: não dá tempo, e o cuGraph já faz ciclos com limite de taman
 
 ### Divisão e prazo (sugestão, muda à vontade)
 
-| Quando | Juliano | Miguel |
+| Quando | Frente 1 | Frente 2 |
 |---|---|---|
-| sáb 21 e dom 22 | item 1: versão OpenMP + validação | compilar o código da IBM no seu PC, baixar wiki-talk, bitcoinalpha e mathoverflow, rodar `-algo 9`, `4` e `5` e montar a tabela de referência; instalar MPI (`sudo apt install mpich`) |
+| sáb 21 e dom 22 | item 1: versão OpenMP + validação | compilar o código da IBM no segundo PC, baixar wiki-talk, bitcoinalpha e mathoverflow, rodar `-algo 9`, `4` e `5` e montar a tabela de referência; instalar MPI (`sudo apt install mpich`) |
 | seg 23 | item 3 | item 4: MPI em cima da versão OpenMP |
 | ter 24 | item 2 + medições finais | slides |
 | **qua 25** | **apresentação** | |
