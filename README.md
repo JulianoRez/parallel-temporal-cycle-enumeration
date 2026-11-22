@@ -176,10 +176,7 @@ A GPU precisa do CUDA Toolkit (`nvcc`), que ainda não está instalado no PC da 
 planilha/            medicoes-ciclos-temporais.xlsx: todas as medições, instâncias e ganho
 medicoes/
   resultados/        saídas brutas, resumo.txt e NOTAS.txt de cada bateria, na ordem em que rodaram
-  scripts/           os scripts que rodaram de 6 a 9/11, como estavam (apontam para ~/teste_ciclos)
-docs/
-  escolha-do-tema.md levantamento de temas (recomendava hub labeling; as medições mudaram a escolha)
-  outros-temas/      scripts e resultados dos testes de PLL e PC-stable
+  scripts/           os scripts que rodaram de 7 a 9/11, como estavam (apontam para ~/teste_ciclos)
 ```
 
 As baterias em `medicoes/resultados/`, na ordem:
