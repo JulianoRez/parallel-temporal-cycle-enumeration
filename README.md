@@ -68,7 +68,7 @@ cmake --build build -j
 
 **Resposta para o monitor:** tem instância que leva horas no sequencial e instância que nem o paralelo da IBM resolve em 12 h. E o uso real roda de novo a cada lote, não uma vez só.
 
-Os detalhes estão na planilha [planilha/Comparativo de temas.xlsx](planilha/), nas abas Medições, Instâncias e Ganho, e nos arquivos brutos em [medicoes/resultados/](medicoes/resultados/).
+Os detalhes estão na planilha [planilha/medicoes-ciclos-temporais.xlsx](planilha/medicoes-ciclos-temporais.xlsx), nas abas Medições, Instâncias e Ganho, e nos arquivos brutos em [medicoes/resultados/](medicoes/resultados/).
 
 ## O que falta (o trabalho de verdade)
 
@@ -173,7 +173,7 @@ A GPU precisa do CUDA Toolkit (`nvcc`), que ainda não está instalado no PC da 
 ## O que tem aqui
 
 ```
-planilha/            Comparativo de temas.xlsx: temas, todas as medições, instâncias e ganho
+planilha/            medicoes-ciclos-temporais.xlsx: todas as medições, instâncias e ganho
 medicoes/
   resultados/        saídas brutas, resumo.txt e NOTAS.txt de cada bateria, na ordem em que rodaram
   scripts/           os scripts que rodaram de 6 a 9/11, como estavam (apontam para ~/teste_ciclos)
