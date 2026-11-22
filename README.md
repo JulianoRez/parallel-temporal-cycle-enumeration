@@ -75,7 +75,7 @@ Os detalhes estão na planilha [planilha/Comparativo de temas.xlsx](planilha/), 
 O código da IBM é a referência, **não é o nosso trabalho**. O plano tem duas partes:
 
 - **CPU:** competir com a IBM no problema completo.
-- **GPU:** usar as estratégias de balanceamento de carga do Gunrock.
+- **GPU:** Podemos tentar usar aqui as estrategias de desbalanceamento do gunrock, mas tem que ver isso ai.
 
 ### Base comum (vem primeiro, porque as duas partes dependem dela)
 
