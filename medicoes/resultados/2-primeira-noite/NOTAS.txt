@@ -25,7 +25,7 @@ Motivo: 2SCENT não tem versão paralela no repositório, e o 2SCENT é da famí
 
 Acréscimos à execução, sem efeito no algoritmo:
 - ulimit -v 25 GB: sem memória vira falha limpa (status sem_memoria_teto) em vez de horas de swap.
-- systemd-run --scope com OOMPolicy=continue: um OOM não derruba o lote inteiro, como aconteceu com o PLL em 06/11.
+- systemd-run --scope com OOMPolicy=continue: um OOM não derruba o lote inteiro.
 - Status além de terminou/timeout: sem_memoria_teto, sem_memoria_oom, morto_de_fora, erro_N. Falta de memória também pula as janelas maiores.
 - O tempo pedido (tempo_relogio_s, do /usr/bin/time) inclui ler o grafo; enumeracao_s é só o algoritmo.
 
@@ -37,5 +37,5 @@ Correção de 07/11: 12 h NÃO é a janela de ciclos temporais do artigo. Tabela
 - stackoverflow: δs = 3 h, δt = 66 h.
 As arestas da tabela (6,1 M e 48 M) batem com a conversão sem laços daqui. As janelas medidas em 07/11 são cerca de 12 vezes menores que δt no wiki-talk e 11 vezes menores no stackoverflow.
 Próxima bateria, em ~/teste_ciclos/artigo: wiki-talk 24, 72, 144 h; stackoverflow 12, 24, 66 h.
-Limite de 6 h por execução, em vez de 2 h. Motivo: 2 h não separa do corte de 3 h de orientacoes2.txt, e 12 h por execução não cabe até o go/no-go de 8/11.
+Limite de 6 h por execução, em vez de 2 h. Motivo: 2 h não separa do corte de 3 h usado como critério de decisão, e 12 h por execução não cabe até o go/no-go de 8/11.
 Também roda com 16 threads a janela que estourar o limite no sequencial, para medir se o paralelo a viabiliza.
