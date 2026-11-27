@@ -1,10 +1,10 @@
-// a ideia do código sequencial é ser basicamente uma dfs com poda. O algoritmo que o pessoal da ibm usou é esse 2SCENT, que tambem é umd dfs com poda. A diferença é que eles fazem a poda ser computada durante a busca.
-// O claude sugeriu paralelizar o 2scent mas estava dando ruim na gpu. Como ele faz o backtracking durante a busca do no, ele precisa de recursao para voltar para o proximo nó válido, mas para fazer isso na gpu eu teria que fazer cada thread ther uma pilha de recursao.
-// Eu até tentei usar um dfs iterativa mas os tempos explodiram tambem com exemplos pequenos.
-// A ideia então foi em vez de computar durante a busca, eu faço um pré-computação. Entao basicamente eu guardo um map que salva o instante mais tarde que o vértice ainda consegue voltar para a source ainda dentro daquela janela de tempo.
-// Além disso as threas só vão ler durante a busca, então não precisa se preocupar com condição de corrida.
-// Ele lembra um pouco a ideia do kmp.
-//Ainda to testando esse código em cuda para a gpu, mas é um pouco complicado, é literal impossível saber o que está dando errado com acontece alguma falha. Porém acredito que vai dar bom.
+// A ideia do código sequencial é ser basicamente uma DFS com poda. O algoritmo que o pessoal da IBM usou é esse 2SCENT, que também é uma DFS com poda. A diferença é que eles fazem a poda ser computada durante a busca.
+// O Claude sugeriu paralelizar o 2SCENT, mas estava dando ruim na GPU. Como ele faz o backtracking durante a busca do nó, ele precisa de recursão para voltar para o próximo nó válido, mas, para fazer isso na GPU, eu teria que fazer cada thread ter uma pilha de recursão.
+// Eu até tentei usar uma DFS iterativa, mas os tempos explodiram também com exemplos pequenos.
+// A ideia, então, foi, em vez de computar durante a busca, fazer uma pré-computação. Então, basicamente, eu guardo um map que salva o instante mais tarde em que o vértice ainda consegue voltar para a source ainda dentro daquela janela de tempo.
+// Além disso, as threads só vão ler durante a busca, então não precisa se preocupar com condição de corrida.
+// Ele lembra um pouco a ideia do KMP.
+// Ainda tô testando esse código em CUDA para a GPU, mas é um pouco complicado: é literalmente impossível saber o que está dando errado quando acontece alguma falha. Porém, acredito que vai dar bom.
 #pragma once
 
 #include <algorithm>
