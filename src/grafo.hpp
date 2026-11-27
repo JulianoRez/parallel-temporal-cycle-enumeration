@@ -1,15 +1,10 @@
-// Leitor do grafo temporal e vistas CSR usadas por src/cpu/sequencial.cpp.
-//
-// Semântica igual à da IBM (include/Graph.h): linha "u v t"; linhas com '#' ou '%' são ignoradas;
-// laços u == v são descartados; arestas idênticas repetidas são mantidas e contam separadas.
-// Ids de vértice como estão no arquivo (n = maior id + 1). Tempos normalizados: t − t_base, em int32
-// (aborta se o intervalo de tempos não couber). Contas como t0 + δ são feitas em int64.
-// Contrato do rnext: para a aresta reversa e = (x → v, t), rnext[e] é o tempo
-// da próxima ocorrência de x → v na ordem (t, posição no arquivo); em [20, 20, 30], a primeira cópia de 20 tem
-// rnext = 20 e a segunda tem rnext = 30. INT32_MAX na última.
-// Bundles: no CSR direto, prev_t[e] e next_t[e] são os tempos da aresta paralela u → v anterior e
-// da seguinte na mesma ordem (t, posição no arquivo); INT32_MIN / INT32_MAX se não há. A aresta e é a primeira do
-// seu bundle depois do tempo a se prev_t[e] <= a.
+// a ideia do código sequencial é ser basicamente uma dfs com poda. O algoritmo que o pessoal da ibm usou é esse 2SCENT, que tambem é umd dfs com poda. A diferença é que eles fazem a poda ser computada durante a busca.
+// O claude sugeriu paralelizar o 2scent mas estava dando ruim na gpu. Como ele faz o backtracking durante a busca do no, ele precisa de recursao para voltar para o proximo nó válido, mas para fazer isso na gpu eu teria que fazer cada thread ther uma pilha de recursao.
+// Eu até tentei usar um dfs iterativa mas os tempos explodiram tambem com exemplos pequenos.
+// A ideia então foi em vez de computar durante a busca, eu faço um pré-computação. Entao basicamente eu guardo um map que salva o instante mais tarde que o vértice ainda consegue voltar para a source ainda dentro daquela janela de tempo.
+// Além disso as threas só vão ler durante a busca, então não precisa se preocupar com condição de corrida.
+// Ele lembra um pouco a ideia do kmp.
+//Ainda to testando esse código em cuda para a gpu, mas é um pouco complicado, é literal impossível saber o que está dando errado com acontece alguma falha. Porém acredito que vai dar bom.
 #pragma once
 
 #include <algorithm>
@@ -28,16 +23,12 @@ struct Grafo {
     int64_t m = 0;
     int64_t t_base = 0;          // menor tempo do arquivo; todos os tempos abaixo são t − t_base
     int32_t t_min = 0, t_max = 0;
-    // direto, ordenado por (u, t): arestas de u em [off[u], off[u+1])
     std::vector<int64_t> off;
     std::vector<int32_t> dst, ts;
     std::vector<int32_t> prev_t, next_t;  // paralela anterior e seguinte de cada aresta do direto (bundles)
-    // bundles, ordenado por (u, v, t), mesmos off: para contar u→s com t em (a, b]
     std::vector<int32_t> bdst, bts;
-    // reverso, ordenado por (v, t): arestas que chegam em v em [roff[v], roff[v+1])
     std::vector<int64_t> roff;
     std::vector<int32_t> rsrc, rts;
-    // tempo da próxima aresta paralela rsrc→v depois desta (INT32_MAX se não há)
     std::vector<int32_t> rnext;
 };
 
@@ -45,7 +36,6 @@ inline double agora() {
     return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
 }
 
-// Lê o arquivo inteiro e faz o parse à mão (o ifstream da IBM leva ~5 s no wiki-talk).
 inline Grafo le_grafo(const char *caminho) {
     FILE *f = fopen(caminho, "rb");
     if (!f) { perror(caminho); exit(1); }
@@ -103,7 +93,6 @@ inline Grafo le_grafo(const char *caminho) {
     for (int64_t i = 0; i < g.m; i++) et[i] = (int32_t)(et64[i] - tmin);
     et64.clear(); et64.shrink_to_fit();
 
-    // CSR por origem (contagem), depois ordena cada lista.
     auto monta = [&](const std::vector<int32_t> &chave, std::vector<int64_t> &offs, std::vector<int64_t> &ordem) {
         offs.assign(g.n + 1, 0);
         for (int64_t i = 0; i < g.m; i++) offs[chave[i] + 1]++;
@@ -131,14 +120,12 @@ inline Grafo le_grafo(const char *caminho) {
         });
         for (auto it = b; it != e; ++it) {
             g.bdst[it - ordem.begin()] = ev[*it]; g.bts[it - ordem.begin()] = et[*it];
-            // vizinhas na ordem (v, t, posição) com o mesmo v são as paralelas anterior e seguinte
             g.prev_t[pos_dir[*it]] = (it != b && ev[*(it - 1)] == ev[*it]) ? et[*(it - 1)] : INT32_MIN;
             g.next_t[pos_dir[*it]] = (it + 1 != e && ev[*(it + 1)] == ev[*it]) ? et[*(it + 1)] : INT32_MAX;
         }
     }
     pos_dir.clear(); pos_dir.shrink_to_fit();
 
-    // Reverso: primeiro por (v, x, t) para achar a próxima paralela, depois por (v, t).
     monta(ev, g.roff, ordem);
     g.rsrc.resize(g.m); g.rts.resize(g.m); g.rnext.resize(g.m);
     std::vector<int32_t> prox(g.m);
@@ -159,10 +146,6 @@ inline Grafo le_grafo(const char *caminho) {
     return g;
 }
 
-// Formato da IBM no stdout: "# cycle_size, num_of_cycles", "tamanho, contagem" e "Total, N".
-// Tempos e estatísticas vão para o stderr, para dar `diff` direto no histograma.
-// Se a soma passar de 2^64 − 1, não imprime nada: avisa no stderr e sai com código 4 (o mesmo transbordamento
-// silencioso que achamos na IBM, no commit 683db67).
 inline void imprime_histograma(const std::vector<uint64_t> &h) {
     uint64_t total = 0;
     for (size_t k = 2; k < h.size(); k++)
@@ -179,10 +162,10 @@ inline void imprime_histograma(const std::vector<uint64_t> &h) {
 
 struct Opcoes {
     const char *arquivo = nullptr;
-    int64_t delta = 3600;        // janela em segundos (-tw horas ou -tws segundos)
-    int poda = 1;                // 1 = poda por R∞ por grupo; 0 = busca sem poda (exata, lenta)
-    int64_t balde = 3600;        // tamanho do balde de t0 dos grupos da poda (segundos)
-    int bundles = 0;             // 1 = DFS sobre bundles (arestas paralelas contadas por DP no fechamento)
+    int64_t delta = 3600;
+    int poda = 1;
+    int64_t balde = 3600;
+    int bundles = 0;
 };
 
 inline Opcoes le_opcoes(int argc, char **argv) {
@@ -194,7 +177,6 @@ inline Opcoes le_opcoes(int argc, char **argv) {
             return argv[++i];
         };
         if (a == "-f") o.arquivo = prox();
-        // δ acima de INT32_MAX equivale a janela infinita (os tempos normalizados cabem em int32)
         else if (a == "-tw") { long long h = atoll(prox()); o.delta = h > INT32_MAX / 3600 ? INT32_MAX : h * 3600; }
         else if (a == "-tws") o.delta = std::min<long long>(atoll(prox()), INT32_MAX);
         else if (a == "-poda") o.poda = atoi(prox());

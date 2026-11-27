@@ -1,3 +1,5 @@
+Já adicionei o algoritmo sequencial em /src. Expliquei lá mais ou menos. Podemos fazer sua tarefa ser paralelizar ele com openmp, eu faço na gpu.
+
 | Instância | IBM sequencial (2SCENT, 1 thread) | IBM paralelo (16 threads) | Nosso sequencial (1 thread) |
 |---|---|---|---|
 | wiki-talk, δ = 72 h | 17 min 2 s | 1 min 31 s | 9,4 s |
