@@ -2,23 +2,23 @@
 
 ## Referência (Ryzen 7 7800X3D, 8 núcleos / 16 threads)
 
-| Instância | IBM sequencial (2SCENT, 1 thread) | IBM paralelo (16 threads) | Nosso sequencial (1 thread) | Nosso paralelo (16 threads) | Speedup na CPU Ryzen 5 3600 (12 threads) | Speedup na nossa máquina (7800X3D, 16 threads) |
-|---|---|---|---|---|---|---|
-| wiki-talk, δ = 72 h | 17 min 2 s | 1 min 31 s | 9,4 s | 1,0 s | 7,6× | 9,3× |
-| bitcoinotc, δ = 1000 h | 32 min 4 s | 4 min 38 s | 2 min 53 s | 18,1 s | 7,4× | 9,6× |
-| bitcoinalpha, δ = 3000 h | 1 h 13 min | 10 min 36 s | 5 min 49 s | 38,6 s | — | 9,0× |
-| stackoverflow, δ = 24 h | 2 h 19 min | 12 min 2 s | 47,7 s | 6,0 s | — | 8,0× |
-| stackoverflow, δ = 66 h | > 1 h 44 min | > 2 h | 1 h 16 min | 8 min 31 s | — | 8,9× |
-| wiki-talk, δ = 144 h | 6 h 11 min | 36 min 21 s | 7 min 13 s | 51,1 s | — | 8,5× |
-| superuser, δ = 168 h | > 1 h | 28 min 46 s | 17 min 38 s | 2 min 5 s | — | 8,5× |
-| nlwiki, δ = 1000 s | > 1 h | 22 min 37 s | 16 min 20 s | 2 min 9 s | — | 7,6× |
-| mathoverflow, δ = 288 h | > 1 h | 16 min 27 s | 14 min 3 s | 1 min 39 s | — | 8,5× |
-| askubuntu, δ = 336 h | > 1 h | 9 min 41 s | 7 min 4 s | 50,5 s | — | 8,4× |
-| higgs, δ = 72 h | 14 min 5 s | 1 min 31 s | 2 min 16 s | 16,0 s | — | 8,5× |
-| email-eu, δ = 144 h | 36 min 25 s | 3 min 59 s | 5 min 56 s | 40,7 s | — | 8,7× |
-| email-eu, δ = 72 h | 47,7 s | 4,9 s | 4,5 s | 0,50 s | — | 9,1× |
-| collegemsg, δ = 48 h | 8,1 s | 0,96 s | 1,0 s | 0,11 s | — | 9,5× |
-| aml-hi-medium, δ = 720 h | 47,5 s | 9,6 s | 35,9 s | 5,3 s | — | 6,8× |
+| Instância | IBM sequencial (2SCENT, 1 thread) | IBM paralelo (16 threads) | Nosso sequencial (1 thread) | Nosso paralelo (16 threads) | Nossa GPU (RTX 4070) | Speedup na CPU Ryzen 5 3600 (12 threads) | Speedup na nossa máquina (7800X3D, 16 threads) |
+|---|---|---|---|---|---|---|---|
+| wiki-talk, δ = 72 h | 17 min 2 s | 1 min 31 s | 9,4 s | 1,0 s | 0,65 s | 7,6× | 9,3× |
+| bitcoinotc, δ = 1000 h | 32 min 4 s | 4 min 38 s | 2 min 53 s | 18,1 s | 9,6 s | 7,4× | 9,6× |
+| bitcoinalpha, δ = 3000 h | 1 h 13 min | 10 min 36 s | 5 min 49 s | 38,6 s | 19,4 s | — | 9,0× |
+| stackoverflow, δ = 24 h | 2 h 19 min | 12 min 2 s | 47,7 s | 6,0 s | 2,1 s | — | 8,0× |
+| stackoverflow, δ = 66 h | > 1 h 44 min | > 2 h | 1 h 16 min | 8 min 31 s | 2 min 25 s | — | 8,9× |
+| wiki-talk, δ = 144 h | 6 h 11 min | 36 min 21 s | 7 min 13 s | 51,1 s | 16,5 s | — | 8,5× |
+| superuser, δ = 168 h | > 1 h | 28 min 46 s | 17 min 38 s | 2 min 5 s | 32,2 s | — | 8,5× |
+| nlwiki, δ = 1000 s | > 1 h | 22 min 37 s | 16 min 20 s | 2 min 9 s | 47,4 s | — | 7,6× |
+| mathoverflow, δ = 288 h | > 1 h | 16 min 27 s | 14 min 3 s | 1 min 39 s | 25,5 s | — | 8,5× |
+| askubuntu, δ = 336 h | > 1 h | 9 min 41 s | 7 min 4 s | 50,5 s | 14,6 s | — | 8,4× |
+| higgs, δ = 72 h | 14 min 5 s | 1 min 31 s | 2 min 16 s | 16,0 s | 4,3 s | — | 8,5× |
+| email-eu, δ = 144 h | 36 min 25 s | 3 min 59 s | 5 min 56 s | 40,7 s | 12,0 s | — | 8,7× |
+| email-eu, δ = 72 h | 47,7 s | 4,9 s | 4,5 s | 0,50 s | 0,40 s | — | 9,1× |
+| collegemsg, δ = 48 h | 8,1 s | 0,96 s | 1,0 s | 0,11 s | 0,20 s | — | 9,5× |
+| aml-hi-medium, δ = 720 h | 47,5 s | 9,6 s | 35,9 s | 5,3 s | 6,7 s | — | 6,8× |
 
 Máquina: ryzen 7 7800X3D, RTX 4070, 32 gb
 
