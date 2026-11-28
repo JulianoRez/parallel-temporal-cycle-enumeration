@@ -2,7 +2,7 @@
 
 ## Referência (Ryzen 7 7800X3D, 8 núcleos / 16 threads)
 
-| Instância | IBM sequencial (2SCENT, 1 thread) | IBM paralelo (16 threads) | Nosso sequencial (1 thread) | Nosso paralelo (16 threads) | Speedup na CPU do Miguel (Ryzen 5 3600, 12 threads) | Speedup na nossa máquina (7800X3D, 16 threads) |
+| Instância | IBM sequencial (2SCENT, 1 thread) | IBM paralelo (16 threads) | Nosso sequencial (1 thread) | Nosso paralelo (16 threads) | Speedup na CPU Ryzen 5 3600 (12 threads) | Speedup na nossa máquina (7800X3D, 16 threads) |
 |---|---|---|---|---|---|---|
 | wiki-talk, δ = 72 h | 17 min 2 s | 1 min 31 s | 9,4 s | 1,0 s | 7,6× | 9,4× |
 | bitcoinotc, δ = 1000 h | 32 min 4 s | 4 min 38 s | 2 min 53 s | 17,8 s | 7,4× | 9,7× |
