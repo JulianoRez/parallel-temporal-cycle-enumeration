@@ -402,8 +402,10 @@ struct alignas(64) EstadoThread {
         }
         avanco += avanco_loc;
         dp += dp_loc;
-        prof_max = prof_loc;
-        transbordou = transb_loc;
+        // Combina em vez de sobrescrever: conta_bundles marca o transbordamento direto em `transbordou`, e com `=`
+        // um transbordamento da DP era apagado (a saída virava "Total, 0" com código 0 em vez do código 4).
+        prof_max = std::max(prof_max, prof_loc);
+        transbordou = transbordou || transb_loc;
     }
 
     template <bool Poda, bool Bundles>
@@ -907,6 +909,10 @@ void executa_pilha_com_doacao(std::vector<std::unique_ptr<EstadoThread>> &estado
                         cst.sai_ativo();
                         threads_ociosas.fetch_add(1, std::memory_order_relaxed);
                     }
+                    // A criação da tarefa é um ponto de escalonamento: o runtime pode executar uma tarefa nesta
+                    // mesma thread, e ela pode ter realocado st.hist (ciclo com 64 arestas ou mais).
+                    hist_p = st.hist.data();
+                    hist_sz = st.hist.size();
                     break;
                 }
             }
@@ -969,8 +975,10 @@ void executa_pilha_com_doacao(std::vector<std::unique_ptr<EstadoThread>> &estado
     }
     st.avanco += avanco_loc;
     st.dp += dp_loc;
-    st.prof_max = prof_loc;
-    st.transbordou = transb_loc;
+    // Combina em vez de sobrescrever (mesmo motivo de executa_pilha; também preserva o que uma tarefa executada
+    // nesta thread num ponto de escalonamento tenha marcado).
+    st.prof_max = std::max(st.prof_max, prof_loc);
+    st.transbordou = st.transbordou || transb_loc;
 }
 
 template <bool Poda, bool Bundles>
@@ -1262,7 +1270,10 @@ int main(int argc, char **argv) {
     int prof_max = 0;
     bool transbordou = false;
     double t_min = 1e30, t_max = 0.0, t_sum = 0.0;
+    int threads_reais = 0;  // o runtime pode dar menos threads que -n (OMP_THREAD_LIMIT)
     for (int t = 0; t < o.threads; ++t) {
+        if (!estados[t]) continue;
+        ++threads_reais;
         const EstadoThread &st = *estados[t];
         if (st.hist.size() > hist_total.size()) hist_total.resize(st.hist.size(), 0);
         for (size_t k = 0; k < st.hist.size(); ++k) soma_u64(hist_total[k], st.hist[k], transbordou);
@@ -1282,7 +1293,7 @@ int main(int argc, char **argv) {
         fprintf(stderr, "TRANSBORDOU: uma contagem passou de 2^64 − 1. Nenhum total foi impresso.\n");
         return 4;
     }
-    double t_avg = t_sum / std::max(1, o.threads);
+    double t_avg = t_sum / std::max(1, threads_reais);
     double imbal = (t_avg > 1e-9) ? (t_max / t_avg) : 1.0;
 
     imprime_histograma(hist_total);
