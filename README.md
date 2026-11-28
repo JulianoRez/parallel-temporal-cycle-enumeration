@@ -9,6 +9,7 @@
 | bitcoinalpha, δ = 3000 h | 1 h 13 min | 10 min 36 s | 5 min 49 s | 38,6 s | 19,4 s | — | 9,0× |
 | stackoverflow, δ = 24 h | 2 h 19 min | 12 min 2 s | 47,7 s | 6,0 s | 2,1 s | — | 8,0× |
 | stackoverflow, δ = 66 h | > 1 h 44 min | > 2 h | 1 h 16 min | 8 min 31 s | 2 min 25 s | — | 8,9× |
+| stackoverflow, δ = 72 h | — | — | 5 h 30 min | 38 min 38 s | 9 min 52 s | — | 8,6× |
 | wiki-talk, δ = 144 h | 6 h 11 min | 36 min 21 s | 7 min 13 s | 51,1 s | 16,5 s | — | 8,5× |
 | superuser, δ = 168 h | > 1 h | 28 min 46 s | 17 min 38 s | 2 min 5 s | 32,2 s | — | 8,5× |
 | nlwiki, δ = 1000 s | > 1 h | 22 min 37 s | 16 min 20 s | 2 min 9 s | 47,4 s | — | 7,6× |
