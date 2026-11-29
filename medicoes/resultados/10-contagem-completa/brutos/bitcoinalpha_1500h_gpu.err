@@ -1,0 +1,6 @@
+Grafo: n = 7605, m = 24186 | k = 0 (todos os ciclos), delta = 5400000 s | modo lb, poda 1, fusao 0, C = 2^22
+Tempo leitura: 0.003 s | copia para a GPU: 0.117 s | contagem: 0.065 s
+Arestas examinadas no avanço: 170657456 (2609.2 M/s) | pedaços: 440 | lotes: 1
+Poda: arestas no reverso 2846145 | rótulos 1233167 | lotes divididos 0 | lotes com poda parcial 0 | lotes sem poda 0 | maior nº de rodadas da BFS reversa 15
+Modo completo: maior profundidade com caminho vivo 31 | níveis alocados 32 (pico 2.87 GB)
+Memória da GPU em uso: 5.36 GB de 12.44 GB

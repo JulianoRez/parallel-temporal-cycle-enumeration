@@ -1,0 +1,40 @@
+/home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 259200 -balde 3600 -k 8 -modo lb
+# cpus 0
+
+Grafo: n = 1140149, m = 6100538 | k = 8, delta = 259200 s | modo lb, poda 1, fusao 1, C = 2^23
+Tempo leitura: 1.184 s | copia para a GPU: 0.158 s | contagem: 0.431 s
+Arestas examinadas no avanço: 915250487 (2126.0 M/s) | pedaços: 577 | lotes: 94
+Poda: arestas no reverso 320051479 | rótulos 112420099 | lotes divididos 0 | lotes com poda parcial 0 | lotes sem poda 0 | maior nº de rodadas da BFS reversa 6
+Memória da GPU em uso: 5.88 GB de 12.43 GB
+# cycle_size, num_of_cycles
+2, 3163599
+3, 1317524
+4, 1482526
+5, 1775798
+6, 2889490
+7, 4559836
+8, 7360177
+Total, 22548950
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 259200 -balde 3600 -k 8 -modo lb"
+	User time (seconds): 1.35
+	System time (seconds): 0.51
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.90
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 388068
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 195777
+	Voluntary context switches: 97
+	Involuntary context switches: 78
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

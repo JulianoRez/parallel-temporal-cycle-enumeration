@@ -1,0 +1,61 @@
+/home/juliano/ciclos-temporais/build/ibm_gpu -f /home/juliano/teste_ciclos/dados/email-eu.txt -tws 259200 -lanes 32 -limite 900
+# cpus 0 env {}
+
+Grafo: n = 1005, m = 332334, pares = 24929, delta = 259200 s | vagas residentes 920 (uma por warp)
+Passada 1: 332334 arestas iniciais | 920 vagas de 0.096 MB (H = 1024, P = 2048) = 0.09 GB
+  6.538 s, 33 lançamentos | buscas terminadas 332204, estouradas 0 | visitas 55251565 | passos 4125729082 | ativas no fim: 0
+Tempo leitura: 0.067 s | copia para a GPU: 0.119 s | contagem: 6.538 s
+IBM na GPU: passadas 1 | buscas 332204 | refeitas 0 | Vertex visits: 55251565 | passos 4125729082 (úteis 4125729082)
+Estado por busca: até 507 vértices, 1519 pares, pilha do unblock 15 | busca mais longa 6.304 s
+Ocupação: 4.336 s com menos de 50% das vagas ocupadas, 3.935 s com menos de 10%
+Buscas por nº de vértices no estado (até 2^b): 1:105561 2:38487 3:27885 4:24252 5:24754 6:28026 7:29286 8:33365 9:20588
+# cycle_size, num_of_cycles
+2, 593789
+3, 670190
+4, 1794906
+5, 4813992
+6, 13022538
+7, 34032944
+8, 82958112
+9, 193746792
+10, 406964518
+11, 688132008
+12, 807269795
+13, 625321680
+14, 568685127
+15, 673048631
+16, 755538152
+17, 1102886248
+18, 1318929876
+19, 700816172
+20, 153459607
+21, 1255972
+22, 535681
+23, 152518
+24, 32092
+25, 5036
+26, 34
+Total, 8134666410
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/ibm_gpu -f /home/juliano/teste_ciclos/dados/email-eu.txt -tws 259200 -lanes 32 -limite 900"
+	User time (seconds): 6.60
+	System time (seconds): 0.17
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 115152
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 14517
+	Voluntary context switches: 529
+	Involuntary context switches: 550
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

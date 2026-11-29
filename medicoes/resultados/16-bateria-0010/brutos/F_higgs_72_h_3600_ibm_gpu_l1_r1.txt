@@ -1,0 +1,74 @@
+/home/juliano/ciclos-temporais/build/ibm_gpu -f /home/juliano/teste_ciclos/dados/higgs.txt -tws 259200 -lanes 1 -limite 1800
+# cpus 0 env {}
+
+Grafo: n = 456623, m = 555481, pares = 461192, delta = 259200 s | vagas residentes 29440 (uma por thread)
+Passada 1: 555481 arestas iniciais | 29440 vagas de 0.096 MB (H = 1024, P = 2048) = 2.84 GB
+  7.937 s, 40 lançamentos | buscas terminadas 128635, estouradas 8586 | visitas 16648088 | passos 787924735 | ativas no fim: 0
+Passada 2: 8586 arestas iniciais | 16287 vagas de 0.670 MB (H = 8192, P = 16384) = 10.91 GB
+  1522.351 s, 7608 lançamentos | buscas terminadas 8586, estouradas 0 | visitas 1053440415 | passos 37262772021 | ativas no fim: 0
+Tempo leitura: 0.091 s | copia para a GPU: 0.125 s | contagem: 1530.343 s
+IBM na GPU: passadas 2 | buscas 137221 | refeitas 8586 | Vertex visits: 1070088503 | passos 38050696756 (úteis 37548181687)
+Estado por busca: até 2232 vértices, 5972 pares, pilha do unblock 21 | busca mais longa 1522.316 s
+Ocupação: 1530.169 s com menos de 50% das vagas ocupadas, 1530.169 s com menos de 10%
+Buscas por nº de vértices no estado (até 2^b): 1:62217 2:16199 3:7149 4:3513 5:7056 6:4397 7:2448 8:6263 9:11227 10:10638 11:5952 12:162
+# cycle_size, num_of_cycles
+2, 47366
+3, 26883
+4, 115981
+5, 851030
+6, 4809258
+7, 17697476
+8, 55271561
+9, 151033727
+10, 353441105
+11, 781475500
+12, 1582456215
+13, 2900349433
+14, 4800005870
+15, 7231244780
+16, 10092966735
+17, 13190101123
+18, 16205782613
+19, 18683192378
+20, 20118237037
+21, 20230344338
+22, 18886622174
+23, 16355849053
+24, 13159601752
+25, 9753013269
+26, 6705826629
+27, 4399049755
+28, 2771209807
+29, 1615876322
+30, 850357450
+31, 392470450
+32, 152104048
+33, 48717556
+34, 12490668
+35, 2419416
+36, 311648
+37, 17472
+Total, 191505387878
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/ibm_gpu -f /home/juliano/teste_ciclos/dados/higgs.txt -tws 259200 -lanes 1 -limite 1800"
+	User time (seconds): 1530.21
+	System time (seconds): 0.28
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 25:30.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 134732
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 24115
+	Voluntary context switches: 33896
+	Involuntary context switches: 48762
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,6 @@
+/home/juliano/teste_ciclos/build/cycle -f /home/juliano/teste_ciclos/dados/mathoverflow.txt -tws 1036800 -algo 9 -n 1
+# cpus 0
+
+Reading mathoverflow
+Graph read time time: 0.289 s
+ ------------ 2SCENT without source detection  ------------ 

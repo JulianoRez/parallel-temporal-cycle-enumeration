@@ -1,0 +1,41 @@
+/home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 3600 -bundles 1
+# cpus 0 env {}
+
+Grafo: n = 1140149 (ativos 1094018), m = 6100538 | k = 0 (todos os ciclos), delta = 3600 s | modo dfs, poda 1, balde 3600
+Tempo leitura: 1.169 s | copia para a GPU: 0.321 s | contagem: 0.043 s (fase 1 0.043 s, fase 2 0.000 s)
+Contadores: grupos=2687713, bundles=1, prof_max=6, avanco=1665479, reverso=1718430, rotulos=834662, dp=218419
+BFS reversa: rodadas 3352406 (1.25 por grupo), vértices na fronteira 3527426 (1.1 por rodada)
+Arestas examinadas no avanço: 1665479 (0.04 G/s) | lanes ativas 0.0% | passos 1255627 | sementes 0
+Fase 1 auto: vagas S = 230, S2 = 1285 (5.4 MB cada), lançamentos 1, ociosidade 52.8% | fase 2: drenagens 0, grupos quentes 0, tarefas iniciais 0, lotes 0, ondas 0 (sem fatiar 0), tarefas pegas 0, reverso recalculado 0
+Preparação: init CUDA 0.161 s | compactação 0.017 s | grupos 0.048 s | subida 0.055 s | alocação 0.039 s (1 threads no host, lote de grupos 1)
+Memória da GPU em uso: 8.89 GB de 12.43 GB
+# cycle_size, num_of_cycles
+2, 998347
+3, 24989
+4, 1299
+5, 39
+6, 4
+Total, 1024678
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 3600 -bundles 1"
+	User time (seconds): 1.10
+	System time (seconds): 0.50
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 399968
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 205192
+	Voluntary context switches: 66
+	Involuntary context switches: 47
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

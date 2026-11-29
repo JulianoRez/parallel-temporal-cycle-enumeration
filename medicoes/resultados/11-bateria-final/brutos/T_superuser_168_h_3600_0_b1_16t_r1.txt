@@ -1,0 +1,77 @@
+/home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/superuser.txt -tws 604800 -balde 3600 -bundles 1 -n 16
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+
+Leitura: 0.190 s (n=567316, m=1108739)
+Contagem: 124.962 s (threads=16, k=0, delta=604800, poda=1, balde=3600, grupos=822157, prof_max=49, avanco=104386479736, reverso=74192348, tarefas=3721, bundles=1, dp=1896516542)
+# cycle_size, num_of_cycles
+2, 256419
+3, 42333
+4, 122569
+5, 340322
+6, 939457
+7, 2407314
+8, 5962310
+9, 14010172
+10, 31416263
+11, 67183713
+12, 136666574
+13, 262096254
+14, 473540875
+15, 805187671
+16, 1285869926
+17, 1931345290
+18, 2735747859
+19, 3675683126
+20, 4696969074
+21, 5715243210
+22, 6616145486
+23, 7315688277
+24, 7752856174
+25, 7882837570
+26, 7691092373
+27, 7204421475
+28, 6479953239
+29, 5608962842
+30, 4664733936
+31, 3716067680
+32, 2820448587
+33, 2040345974
+34, 1411993865
+35, 933745505
+36, 590148218
+37, 356596211
+38, 205797142
+39, 112523119
+40, 57846994
+41, 27016152
+42, 11354589
+43, 4378345
+44, 1552919
+45, 522943
+46, 130464
+47, 30354
+48, 5632
+Total, 95348226796
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/superuser.txt -tws 604800 -balde 3600 -bundles 1 -n 16"
+	User time (seconds): 1980.36
+	System time (seconds): 2.54
+	Percent of CPU this job got: 1584%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:05.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 152420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 56357
+	Voluntary context switches: 52
+	Involuntary context switches: 154988
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

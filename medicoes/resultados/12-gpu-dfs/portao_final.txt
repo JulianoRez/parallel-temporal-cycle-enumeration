@@ -1,0 +1,21 @@
+wiki-talk 1 h b0: confere | GPU 0.24 s | CPU16 nan s (0.00×) | 1 thread 0.3 s (1.4×)
+wiki-talk 12 h b0: confere | GPU 0.27 s | CPU16 nan s (0.00×) | 1 thread 0.6 s (2.4×)
+wiki-talk 72 h b0: confere | GPU 1.95 s | CPU16 3.66 s (1.88×) | 1 thread 9.4 s (4.8×) | GPU antiga 2.75 s
+wiki-talk 72 h b1: confere | GPU 0.67 s | CPU16 1.23 s (1.83×) | 1 thread 9.4 s (14.0×)
+bitcoinotc 1000 h b0: confere | GPU 10.41 s | CPU16 18.43 s (1.77×) | 1 thread 173.0 s (16.6×) | GPU antiga 15.17 s
+bitcoinalpha 3000 h b0: confere | GPU 20.45 s | CPU16 38.54 s (1.88×) | 1 thread 349.0 s (17.1×) | GPU antiga 30.49 s
+stackoverflow 24 h b0: confere | GPU 2.93 s | CPU16 7.87 s (2.68×) | 1 thread 47.7 s (16.3×) | GPU antiga 7.23 s
+stackoverflow 24 h b1: confere | GPU 2.62 s | CPU16 7.57 s (2.88×) | 1 thread 47.7 s (18.2×)
+aml-hi-medium 720 h b0: confere | GPU 7.27 s | CPU16 5.31 s (0.73×) | 1 thread 35.9 s (4.9×) | GPU antiga 87.20 s
+aml-hi-medium 720 h b1: confere | GPU 6.91 s | CPU16 5.29 s (0.77×) | 1 thread 35.9 s (5.2×)
+grafo mínimo 91 arestas b1: confere | GPU 0.12 s | CPU16 nan s (0.00×) | 1 thread 17.8 s (145.1×)
+collegemsg 48 h b1: confere | GPU 0.20 s | CPU16 0.11 s (0.55×) | 1 thread 1.0 s (5.0×)
+email-eu 72 h b1: confere | GPU 0.43 s | CPU16 0.53 s (1.22×) | 1 thread 4.5 s (10.5×)
+email-eu 144 h b1: confere | GPU 13.94 s | CPU16 40.61 s (2.91×) | 1 thread 355.6 s (25.5×)
+higgs 72 h b1: confere | GPU 5.11 s | CPU16 15.94 s (3.12×) | 1 thread 135.9 s (26.6×)
+wiki-talk 144 h b1: confere | GPU 18.63 s | CPU16 49.87 s (2.68×) | 1 thread 433.3 s (23.3×)
+mathoverflow 288 h b1: confere | GPU 32.26 s | CPU16 99.41 s (3.08×) | 1 thread 842.5 s (26.1×)
+askubuntu 336 h b1: confere | GPU 17.66 s | CPU16 50.45 s (2.86×) | 1 thread 424.4 s (24.0×)
+superuser 168 h b1: confere | GPU 40.69 s | CPU16 124.96 s (3.07×) | 1 thread 1058.0 s (26.0×)
+nlwiki 1000 s b1: confere | GPU 45.36 s | CPU16 115.64 s (2.55×) | 1 thread 980.4 s (21.6×)
+stackoverflow 66 h b1: confere | GPU 216.73 s | CPU16 518.42 s (2.39×) | 1 thread 4569.5 s (21.1×)

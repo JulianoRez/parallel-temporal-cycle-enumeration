@@ -1,0 +1,65 @@
+/home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/nlwiki.txt -tws 1000 -bundles 1 -n 16
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 env {}
+
+Leitura: 3.739 s (n=1039253, m=20029584)
+Contagem: 117.734 s (threads=16, k=0, delta=1000, poda=1, balde=3600, grupos=4444062, prof_max=36, avanco=614623293419, reverso=879477, tarefas=3833, bundles=1, dp=6852)
+# cycle_size, num_of_cycles
+2, 191674
+3, 92994
+4, 273072
+5, 1059985
+6, 3870590
+7, 12418861
+8, 34758178
+9, 85285113
+10, 184817994
+11, 356942384
+12, 621595447
+13, 990406282
+14, 1466049174
+15, 2038437337
+16, 2667775187
+17, 3262083463
+18, 3679673398
+19, 3779422100
+20, 3497685515
+21, 2894904826
+22, 2131826789
+23, 1391452571
+24, 802235793
+25, 407055710
+26, 180953810
+27, 70066964
+28, 23450447
+29, 6714801
+30, 1622450
+31, 324607
+32, 52360
+33, 6545
+34, 595
+35, 35
+36, 1
+Total, 30593507052
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/nlwiki.txt -tws 1000 -bundles 1 -n 16"
+	User time (seconds): 1830.37
+	System time (seconds): 11.67
+	Percent of CPU this job got: 1515%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:01.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1201600
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 720022
+	Voluntary context switches: 32
+	Involuntary context switches: 499969
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

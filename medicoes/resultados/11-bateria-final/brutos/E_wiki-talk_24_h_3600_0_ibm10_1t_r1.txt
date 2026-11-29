@@ -1,0 +1,48 @@
+/home/juliano/teste_ciclos/build/cycle -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 86400 -algo 10 -n 1
+# cpus 0
+
+Reading wiki-talk-temporal
+Graph read time time: 5.08 s
+ ------------ 2SCENT with source detection ------------ 
+Preprocessing time: 25.756 s
+Backtracking time: 5.261 s
+Total time: 32.313 s
+Vertex visits: 1023455
+# cycle_size, num_of_cycles
+2, 2267872
+3, 330579
+4, 147089
+5, 71913
+6, 54103
+7, 32985
+8, 21418
+9, 11927
+10, 6171
+11, 5275
+12, 910
+13, 1286
+14, 8
+Total, 2951536
+	Command being timed: "taskset -c 0 /home/juliano/teste_ciclos/build/cycle -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 86400 -algo 10 -n 1"
+	User time (seconds): 35.58
+	System time (seconds): 1.94
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:37.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4760280
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1333836
+	Voluntary context switches: 1
+	Involuntary context switches: 327
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

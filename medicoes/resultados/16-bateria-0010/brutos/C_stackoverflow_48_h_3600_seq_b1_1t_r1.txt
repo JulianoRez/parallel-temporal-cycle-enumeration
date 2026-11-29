@@ -1,0 +1,90 @@
+/home/juliano/ciclos-temporais/build/sequencial_repo -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 172800 -bundles 1
+# cpus 0 env {}
+
+Leitura: 10.995 s (n=6024271, m=47903266)
+Contagem: 442.228 s (sequencial, delta=172800, poda=1, balde=3600, grupos=32425066, bundles=1, dp=159271098, prof_max=61, avanco=9886856767, reverso=6641331026)
+# cycle_size, num_of_cycles
+2, 13607495
+3, 884221
+4, 1486122
+5, 2003351
+6, 4198184
+7, 6719571
+8, 12374465
+9, 20122358
+10, 34767043
+11, 54744066
+12, 88921169
+13, 136129645
+14, 213576843
+15, 319905775
+16, 481397842
+17, 708987174
+18, 1017883571
+19, 1439530479
+20, 1984725348
+21, 2650697256
+22, 3560611290
+23, 4644192461
+24, 5980487515
+25, 7497819017
+26, 9231197873
+27, 11250312096
+28, 14195264881
+29, 16102775040
+30, 18523650378
+31, 21550838690
+32, 23849305235
+33, 25565840462
+34, 28628791628
+35, 31626097465
+36, 33107092096
+37, 37587840449
+38, 37502550318
+39, 41242429379
+40, 34949257820
+41, 34393036867
+42, 22993941079
+43, 19258830167
+44, 14480322285
+45, 13895034417
+46, 9742595514
+47, 12334881561
+48, 7368263223
+49, 7241684158
+50, 3531134804
+51, 3559283124
+52, 1102555324
+53, 154839980
+54, 86710432
+55, 47312464
+56, 56366768
+57, 6186960
+58, 4313760
+59, 953888
+60, 1097280
+61, 493440
+Total, 566048853566
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/sequencial_repo -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 172800 -bundles 1"
+	User time (seconds): 450.59
+	System time (seconds): 2.72
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:33.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2904456
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1888627
+	Voluntary context switches: 1
+	Involuntary context switches: 4417
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

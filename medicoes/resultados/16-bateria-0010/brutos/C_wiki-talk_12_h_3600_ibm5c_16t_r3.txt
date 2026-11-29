@@ -1,0 +1,43 @@
+/home/juliano/ciclos-temporais/build/ibm-corrigida/b/cycle -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 43200 -algo 5 -n 16
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 env {}
+
+Reading wiki-talk-temporal
+Graph read time time: 4.94 s
+ ----------------- Fine-grained parallel temporal JOHNSON ------------------ 
+Total time: 3.248 s
+Vertex visits: 19668236
+# cycle_size, num_of_cycles
+2, 1827228
+3, 164647
+4, 47178
+5, 13957
+6, 4979
+7, 1569
+8, 1311
+9, 440
+10, 58
+11, 2
+Total, 2061369
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/ibm-corrigida/b/cycle -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 43200 -algo 5 -n 16"
+	User time (seconds): 56.00
+	System time (seconds): 0.62
+	Percent of CPU this job got: 680%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 846588
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 215894
+	Voluntary context switches: 608
+	Involuntary context switches: 4907
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,90 @@
+/home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/bitcoinotc.txt -tws 3600000 -balde 3600
+# cpus 0
+
+Grafo: n = 6006, m = 35592 | k = 0 (todos os ciclos), delta = 3600000 s | modo lb, poda 1, fusao 0, C = 2^22
+Tempo leitura: 0.004 s | copia para a GPU: 0.121 s | contagem: 15.049 s
+Arestas examinadas no avanço: 49363764340 (3280.3 M/s) | pedaços: 161474 | lotes: 1
+Poda: arestas no reverso 7235874 | rótulos 2324663 | lotes divididos 0 | lotes com poda parcial 0 | lotes sem poda 0 | maior nº de rodadas da BFS reversa 18
+Modo completo: maior profundidade com caminho vivo 56 | níveis alocados 57 (pico 7.62 GB)
+Memória da GPU em uso: 10.10 GB de 12.43 GB
+# cycle_size, num_of_cycles
+2, 12942
+3, 2811
+4, 6512
+5, 13416
+6, 27886
+7, 58842
+8, 126233
+9, 272395
+10, 583753
+11, 1183509
+12, 2315486
+13, 4261695
+14, 7412118
+15, 12083107
+16, 18481439
+17, 26546088
+18, 35962625
+19, 46180702
+20, 56410131
+21, 65749023
+22, 73206970
+23, 78110430
+24, 80189005
+25, 79670290
+26, 77063950
+27, 72892475
+28, 67601922
+29, 61537540
+30, 54982294
+31, 48201378
+32, 41429436
+33, 34858386
+34, 28683109
+35, 23057876
+36, 18109509
+37, 13892586
+38, 10414691
+39, 7620790
+40, 5440502
+41, 3785210
+42, 2561914
+43, 1683601
+44, 1074296
+45, 662701
+46, 394700
+47, 225197
+48, 123334
+49, 64171
+50, 31544
+51, 14229
+52, 5888
+53, 2134
+54, 694
+55, 181
+56, 32
+57, 5
+Total, 1165283683
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/bitcoinotc.txt -tws 3600000 -balde 3600"
+	User time (seconds): 14.96
+	System time (seconds): 0.27
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 105468
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 7956
+	Voluntary context switches: 889
+	Involuntary context switches: 970
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

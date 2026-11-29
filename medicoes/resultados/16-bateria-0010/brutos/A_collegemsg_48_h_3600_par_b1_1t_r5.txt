@@ -1,0 +1,61 @@
+/home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/collegemsg.txt -tws 172800 -bundles 1 -n 1
+# cpus 0 env {}
+
+Leitura: 0.009 s (n=1900, m=59835)
+Contagem: 1.031 s (modo=tasks, n=1, sched=dynamic, chunk=16, sort=0, delta=172800, poda=1, balde=3600, grupos=27391, bundles=1, dp=1558013, prof_max=31, avanco=155737964, reverso=7979419)
+Balanceamento: t_min=1.029 s, t_avg=1.029 s, t_max=1.029 s, imbalance=1.000x, tarefas_doadas=0, lb_groups=0, lb_max_f1=0, lb_max_f2=0
+# cycle_size, num_of_cycles
+2, 112933
+3, 21572
+4, 189296
+5, 508696
+6, 3091026
+7, 12133977
+8, 36305193
+9, 207438175
+10, 387352831
+11, 3641151697
+12, 2724149651
+13, 12516934146
+14, 27114880310
+15, 37597552798
+16, 92803340044
+17, 180609054674
+18, 221672961178
+19, 473362003825
+20, 354399156335
+21, 608656999458
+22, 669264748042
+23, 1234112874997
+24, 747660291846
+25, 795520134783
+26, 290480664630
+27, 73319518452
+28, 1272079820
+29, 1675089640
+30, 16204800
+31, 97297200
+Total, 5829164242025
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/collegemsg.txt -tws 172800 -bundles 1 -n 1"
+	User time (seconds): 1.04
+	System time (seconds): 0.00
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8084
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1968
+	Voluntary context switches: 1
+	Involuntary context switches: 8
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

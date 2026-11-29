@@ -1,0 +1,6 @@
+/home/juliano/ciclos-temporais/build/ibm-corrigida/b/cycle -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 43200 -algo 9 -n 1
+# cpus 0 env {}
+
+Reading stackoverflow
+Graph read time time: 90.791 s
+ ------------ 2SCENT without source detection  ------------ 

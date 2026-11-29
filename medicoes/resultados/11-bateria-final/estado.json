@@ -1,0 +1,56 @@
+{
+  "vitrines": [
+    {
+      "instancia": "stackoverflow 66 h",
+      "variante": "b1",
+      "t16": 518.699,
+      "balde": 3600
+    }
+  ],
+  "triagem": {
+    "mathoverflow 288 h": {
+      "b1": 99.41,
+      "b0": null,
+      "balde": 3600
+    },
+    "nlwiki 1000 s": {
+      "b1": 115.639,
+      "b0": null,
+      "balde": 3600
+    },
+    "superuser 168 h": {
+      "b1": 124.962,
+      "b0": null,
+      "balde": 3600
+    },
+    "askubuntu 336 h": {
+      "b1": 50.453,
+      "b0": null,
+      "balde": 3600
+    },
+    "higgs 72 h": {
+      "b1": 15.936,
+      "b0": null,
+      "balde": 3600
+    },
+    "email-eu 144 h": {
+      "b1": 40.612,
+      "b0": null,
+      "balde": 3600
+    },
+    "wiki-talk 144 h": {
+      "b1": 49.874,
+      "b0": null,
+      "balde": 3600
+    },
+    "stackoverflow 66 h": {
+      "b1": 518.699,
+      "b0": null,
+      "balde": 3600
+    }
+  },
+  "balde": {
+    "nlwiki 1000 s": 3600,
+    "nlwiki 2000 s": 3600
+  }
+}

@@ -1,0 +1,70 @@
+/home/juliano/ciclos-temporais/build/ibm-corrigida/b/cycle -f /home/juliano/teste_ciclos/dados/mathoverflow.txt -tws 1036800 -algo 5 -n 16
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+
+Reading mathoverflow
+Graph read time time: 0.28 s
+ ----------------- Fine-grained parallel temporal JOHNSON ------------------ 
+Total time: 987.069 s
+Vertex visits: 6751927144
+# cycle_size, num_of_cycles
+2, 107035
+3, 94674
+4, 428809
+5, 1931321
+6, 7619991
+7, 25688593
+8, 74362673
+9, 186201476
+10, 409687118
+11, 797684352
+12, 1385629327
+13, 2158151879
+14, 3032961027
+15, 3875909753
+16, 4515231701
+17, 4808298235
+18, 4702467009
+19, 4244964262
+20, 3539784082
+21, 2738051040
+22, 1966788733
+23, 1316846530
+24, 829031827
+25, 491809644
+26, 274871587
+27, 144038122
+28, 70367177
+29, 33047185
+30, 14754047
+31, 6112007
+32, 2447376
+33, 1078542
+34, 455638
+35, 81215
+36, 5792
+37, 1013
+38, 190
+Total, 41656990982
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/ibm-corrigida/b/cycle -f /home/juliano/teste_ciclos/dados/mathoverflow.txt -tws 1036800 -algo 5 -n 16"
+	User time (seconds): 15763.67
+	System time (seconds): 7.63
+	Percent of CPU this job got: 1597%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:27.36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 62316
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 14872
+	Voluntary context switches: 38
+	Involuntary context switches: 573225
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

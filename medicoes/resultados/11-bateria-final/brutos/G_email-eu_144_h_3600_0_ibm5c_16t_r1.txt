@@ -1,0 +1,67 @@
+/home/juliano/ciclos-temporais/build/ibm-corrigida/b/cycle -f /home/juliano/teste_ciclos/dados/email-eu.txt -tws 518400 -algo 5 -n 16
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+
+Reading email-eu
+Graph read time time: 0.12 s
+ ----------------- Fine-grained parallel temporal JOHNSON ------------------ 
+Total time: 239.788 s
+Vertex visits: 2320153997
+# cycle_size, num_of_cycles
+2, 949336
+3, 1913571
+4, 8042015
+5, 32451450
+6, 121634859
+7, 414747450
+8, 1269127175
+9, 3490432620
+10, 8638428164
+11, 18730816646
+12, 34023695961
+13, 54181445580
+14, 83427866992
+15, 136702778311
+16, 254411068399
+17, 502058533082
+18, 963816961762
+19, 1791020094281
+20, 3551264046625
+21, 7342543493359
+22, 13205711500595
+23, 17286075231064
+24, 13363613279308
+25, 4219945461491
+26, 233986255507
+27, 3623091698
+28, 1372949268
+29, 377823323
+30, 165258783
+31, 62210046
+32, 18271613
+33, 3432014
+34, 305116
+35, 10816
+Total, 63061113608280
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/ibm-corrigida/b/cycle -f /home/juliano/teste_ciclos/dados/email-eu.txt -tws 518400 -algo 5 -n 16"
+	User time (seconds): 3829.41
+	System time (seconds): 2.06
+	Percent of CPU this job got: 1597%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:59.91
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 19656
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4239
+	Voluntary context switches: 50
+	Involuntary context switches: 143819
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

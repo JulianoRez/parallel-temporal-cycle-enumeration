@@ -1,0 +1,76 @@
+/home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/askubuntu.txt -tws 1209600 -balde 3600 -bundles 1 -n 1
+# cpus 0
+
+Leitura: 0.118 s (n=515281, m=726661)
+Contagem: 423.375 s (threads=1, k=0, delta=1209600, poda=1, balde=3600, grupos=532119, prof_max=47, avanco=41522330602, reverso=197182286, tarefas=0, bundles=1, dp=965732689)
+# cycle_size, num_of_cycles
+2, 218447
+3, 127523
+4, 677451
+5, 3091404
+6, 12545890
+7, 42783757
+8, 126649844
+9, 332940516
+10, 788328754
+11, 1697907620
+12, 3341174784
+13, 5938386249
+14, 9644062879
+15, 14283453714
+16, 18897384729
+17, 22889296063
+18, 24974045964
+19, 24244743295
+20, 21737710783
+21, 18496458533
+22, 13245430695
+23, 10113709806
+24, 7459573734
+25, 6167650642
+26, 2292815313
+27, 1493318563
+28, 732174217
+29, 439396689
+30, 242438371
+31, 131890912
+32, 74403152
+33, 41073958
+34, 21293050
+35, 10263922
+36, 5024638
+37, 2454034
+38, 1167853
+39, 503725
+40, 208229
+41, 90079
+42, 41095
+43, 16157
+44, 5259
+45, 2186
+46, 588
+47, 36
+Total, 209926935102
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/askubuntu.txt -tws 1209600 -balde 3600 -bundles 1 -n 1"
+	User time (seconds): 423.41
+	System time (seconds): 0.04
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:03.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 78224
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 29842
+	Voluntary context switches: 1
+	Involuntary context switches: 3959
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,126 @@
+29/11 11:48:03 início (versão 4ba4cef61a9c; blocos CQB; 0 execuções já gravadas; só GPU em /^(wiki-talk|stackoverflow (12|24|36|48) h|aml)/)
+29/11 11:48:06 C wiki-talk 1 h gpu_b1_1t r1 (aquecimento): ok 0.341 s total=1024678 confere=sim
+29/11 11:48:09 C wiki-talk 1 h gpu_b1 r1: ok 0.307 s total=1024678 confere=sim
+29/11 11:48:12 C wiki-talk 1 h gpu_b1 r2: ok 0.306 s total=1024678 confere=sim
+29/11 11:48:15 C wiki-talk 1 h gpu_b1 r3: ok 0.309 s total=1024678 confere=sim
+29/11 11:48:19 C wiki-talk 1 h gpu_b1 r4: ok 0.302 s total=1024678 confere=sim
+29/11 11:48:22 C wiki-talk 1 h gpu_b1 r5: ok 0.314 s total=1024678 confere=sim
+29/11 11:48:25 C wiki-talk 12 h gpu_b1_1t r1 (aquecimento): ok 0.341 s total=2061369 confere=sim
+29/11 11:48:28 C wiki-talk 12 h gpu_b1 r1: ok 0.342 s total=2061369 confere=sim
+29/11 11:48:31 C wiki-talk 12 h gpu_b1 r2: ok 0.343 s total=2061369 confere=sim
+29/11 11:48:34 C wiki-talk 12 h gpu_b1 r3: ok 0.338 s total=2061369 confere=sim
+29/11 11:48:38 C wiki-talk 12 h gpu_b1 r4: ok 0.348 s total=2061369 confere=sim
+29/11 11:48:41 C wiki-talk 12 h gpu_b1 r5: ok 0.342 s total=2061369 confere=sim
+29/11 11:48:44 C wiki-talk 24 h gpu_b1_1t r1 (aquecimento): ok 0.362 s total=2951536 confere=sim
+29/11 11:48:47 C wiki-talk 24 h gpu_b1 r1: ok 0.372 s total=2951536 confere=sim
+29/11 11:48:50 C wiki-talk 24 h gpu_b1 r2: ok 0.372 s total=2951536 confere=sim
+29/11 11:48:53 C wiki-talk 24 h gpu_b1 r3: ok 0.364 s total=2951536 confere=sim
+29/11 11:48:57 C wiki-talk 24 h gpu_b1 r4: ok 0.363 s total=2951536 confere=sim
+29/11 11:49:00 C wiki-talk 24 h gpu_b1 r5: ok 0.370 s total=2951536 confere=sim
+29/11 11:49:14 C stackoverflow 12 h gpu_b1_1t r1 (aquecimento): ok 1.243 s total=12648288 confere=sim
+29/11 11:49:28 C stackoverflow 12 h gpu_b1 r1: ok 1.240 s total=12648288 confere=sim
+29/11 11:49:42 C stackoverflow 12 h gpu_b1 r2: ok 1.236 s total=12648288 confere=sim
+29/11 11:49:56 C stackoverflow 12 h gpu_b1 r3: ok 1.222 s total=12648288 confere=sim
+29/11 11:50:10 C stackoverflow 12 h gpu_b1 r4: ok 1.219 s total=12648288 confere=sim
+29/11 11:50:24 C stackoverflow 12 h gpu_b1 r5: ok 1.207 s total=12648288 confere=sim
+29/11 11:50:41 C stackoverflow 36 h gpu_b1_1t r1 (aquecimento): ok 5.084 s total=6374038232 confere=sem_ref
+29/11 11:50:59 C stackoverflow 36 h gpu_b1 r1: ok 4.926 s total=6374038232 confere=sem_ref
+29/11 11:51:17 C stackoverflow 36 h gpu_b1 r2: ok 5.093 s total=6374038232 confere=sem_ref
+29/11 11:51:35 C stackoverflow 36 h gpu_b1 r3: ok 5.090 s total=6374038232 confere=sem_ref
+29/11 11:52:03 C stackoverflow 48 h gpu_b1 r1: ok 15.244 s total=566048853566 confere=sem_ref
+29/11 11:52:03 bloco C concluído
+29/11 11:52:06 Q wiki-talk 72 h gpu_b1_1t r1 (aquecimento): ok 0.663 s total=227846710 confere=sim
+29/11 11:52:11 Q wiki-talk 72 h gpu_b0_1t r1: ok 1.936 s total=227846710 confere=sim
+29/11 11:52:14 Q wiki-talk 72 h gpu_b1_1t r1: ok 0.668 s total=227846710 confere=sim
+29/11 11:52:19 Q wiki-talk 72 h gpu_b0_1t r2: ok 1.937 s total=227846710 confere=sim
+29/11 11:52:23 Q wiki-talk 72 h gpu_b1_1t r2: ok 0.670 s total=227846710 confere=sim
+29/11 11:52:27 Q wiki-talk 72 h gpu_b0_1t r3: ok 1.938 s total=227846710 confere=sim
+29/11 11:52:31 Q wiki-talk 72 h gpu_b1_1t r3: ok 0.668 s total=227846710 confere=sim
+29/11 11:52:36 Q wiki-talk 72 h gpu_b0_1t r4: ok 1.937 s total=227846710 confere=sim
+29/11 11:52:39 Q wiki-talk 72 h gpu_b1_1t r4: ok 0.654 s total=227846710 confere=sim
+29/11 11:52:44 Q wiki-talk 72 h gpu_b0_1t r5: ok 1.941 s total=227846710 confere=sim
+29/11 11:52:47 Q wiki-talk 72 h gpu_b1_1t r5: ok 0.667 s total=227846710 confere=sim
+29/11 11:53:02 Q stackoverflow 24 h gpu_b1_1t r1 (aquecimento): ok 2.028 s total=115234480 confere=sim
+29/11 11:53:17 Q stackoverflow 24 h gpu_b0_1t r1: ok 2.533 s total=115234480 confere=sim
+29/11 11:53:32 Q stackoverflow 24 h gpu_b1_1t r1: ok 2.028 s total=115234480 confere=sim
+29/11 11:53:47 Q stackoverflow 24 h gpu_b0_1t r2: ok 2.547 s total=115234480 confere=sim
+29/11 11:54:02 Q stackoverflow 24 h gpu_b1_1t r2: ok 2.037 s total=115234480 confere=sim
+29/11 11:54:17 Q stackoverflow 24 h gpu_b0_1t r3: ok 2.546 s total=115234480 confere=sim
+29/11 11:54:32 Q stackoverflow 24 h gpu_b1_1t r3: ok 2.030 s total=115234480 confere=sim
+29/11 11:54:45 Q aml-hi-medium 720 h gpu_b1_1t r1 (aquecimento): ok 6.675 s total=1267117 confere=sim
+29/11 11:54:59 Q aml-hi-medium 720 h gpu_b0_1t r1: ok 7.176 s total=1267117 confere=sim
+29/11 11:55:12 Q aml-hi-medium 720 h gpu_b1_1t r1: ok 6.682 s total=1267117 confere=sim
+29/11 11:55:25 Q aml-hi-medium 720 h gpu_b0_1t r2: ok 7.184 s total=1267117 confere=sim
+29/11 11:55:39 Q aml-hi-medium 720 h gpu_b1_1t r2: ok 6.688 s total=1267117 confere=sim
+29/11 11:55:52 Q aml-hi-medium 720 h gpu_b0_1t r3: ok 7.182 s total=1267117 confere=sim
+29/11 11:56:05 Q aml-hi-medium 720 h gpu_b1_1t r3: ok 6.679 s total=1267117 confere=sim
+29/11 11:56:19 Q aml-hi-medium 720 h gpu_b0_1t r4: ok 7.185 s total=1267117 confere=sim
+29/11 11:56:32 Q aml-hi-medium 720 h gpu_b1_1t r4: ok 6.691 s total=1267117 confere=sim
+29/11 11:56:46 Q aml-hi-medium 720 h gpu_b0_1t r5: ok 7.199 s total=1267117 confere=sim
+29/11 11:56:59 Q aml-hi-medium 720 h gpu_b1_1t r5: ok 6.693 s total=1267117 confere=sim
+29/11 11:57:02 Q wiki-talk 1 h gpu_b1_poda1 r1: ok 0.294 s total=1024678 confere=sim
+29/11 11:57:05 Q wiki-talk 1 h gpu_b1_poda0 r1: ok 0.275 s total=1024678 confere=sim
+29/11 11:57:08 Q wiki-talk 1 h gpu_b1_poda1 r2: ok 0.307 s total=1024678 confere=sim
+29/11 11:57:11 Q wiki-talk 1 h gpu_b1_poda0 r2: ok 0.276 s total=1024678 confere=sim
+29/11 11:57:14 Q wiki-talk 1 h gpu_b1_poda1 r3: ok 0.319 s total=1024678 confere=sim
+29/11 11:57:17 Q wiki-talk 1 h gpu_b1_poda0 r3: ok 0.278 s total=1024678 confere=sim
+29/11 11:57:21 Q wiki-talk 12 h gpu_b1_poda1 r1: ok 0.344 s total=2061369 confere=sim
+29/11 11:57:24 Q wiki-talk 12 h gpu_b1_poda0 r1: ok 0.328 s total=2061369 confere=sim
+29/11 11:57:27 Q wiki-talk 12 h gpu_b1_poda1 r2: ok 0.357 s total=2061369 confere=sim
+29/11 11:57:30 Q wiki-talk 12 h gpu_b1_poda0 r2: ok 0.307 s total=2061369 confere=sim
+29/11 11:57:33 Q wiki-talk 12 h gpu_b1_poda1 r3: ok 0.347 s total=2061369 confere=sim
+29/11 11:57:36 Q wiki-talk 12 h gpu_b1_poda0 r3: ok 0.318 s total=2061369 confere=sim
+29/11 11:57:36 bloco Q concluído
+29/11 11:57:57 B aml-hi-medium 720 h gpu_b1_B60 r1: ok 14.549 s total=1267117 confere=sim
+29/11 11:58:15 B aml-hi-medium 720 h gpu_b1_B600 r1: ok 11.418 s total=1267117 confere=sim
+29/11 11:58:28 B aml-hi-medium 720 h gpu_b1_B3600 r1: ok 6.686 s total=1267117 confere=sim
+29/11 11:58:41 B aml-hi-medium 720 h gpu_b1_B14400 r1: ok 6.055 s total=1267117 confere=sim
+29/11 11:58:51 B aml-hi-medium 720 h gpu_b1_B86400 r1: ok 3.973 s total=1267117 confere=sim
+29/11 11:58:59 B aml-hi-medium 720 h gpu_b1_B2592000 r1: ok 1.467 s total=1267117 confere=sim
+29/11 11:59:20 B aml-hi-medium 720 h gpu_b1_B60 r2: ok 14.534 s total=1267117 confere=sim
+29/11 11:59:38 B aml-hi-medium 720 h gpu_b1_B600 r2: ok 11.397 s total=1267117 confere=sim
+29/11 11:59:51 B aml-hi-medium 720 h gpu_b1_B3600 r2: ok 6.695 s total=1267117 confere=sim
+29/11 12:00:03 B aml-hi-medium 720 h gpu_b1_B14400 r2: ok 6.065 s total=1267117 confere=sim
+29/11 12:00:14 B aml-hi-medium 720 h gpu_b1_B86400 r2: ok 3.965 s total=1267117 confere=sim
+29/11 12:00:22 B aml-hi-medium 720 h gpu_b1_B2592000 r2: ok 1.445 s total=1267117 confere=sim
+29/11 12:00:43 B aml-hi-medium 720 h gpu_b1_B60 r3: ok 14.523 s total=1267117 confere=sim
+29/11 12:01:00 B aml-hi-medium 720 h gpu_b1_B600 r3: ok 11.398 s total=1267117 confere=sim
+29/11 12:01:14 B aml-hi-medium 720 h gpu_b1_B3600 r3: ok 6.692 s total=1267117 confere=sim
+29/11 12:01:26 B aml-hi-medium 720 h gpu_b1_B14400 r3: ok 6.077 s total=1267117 confere=sim
+29/11 12:01:37 B aml-hi-medium 720 h gpu_b1_B86400 r3: ok 3.977 s total=1267117 confere=sim
+29/11 12:01:44 B aml-hi-medium 720 h gpu_b1_B2592000 r3: ok 1.447 s total=1267117 confere=sim
+29/11 12:02:00 B stackoverflow 24 h gpu_b1_B60 r1: ok 2.957 s total=115234480 confere=sim
+29/11 12:02:15 B stackoverflow 24 h gpu_b1_B600 r1: ok 2.582 s total=115234480 confere=sim
+29/11 12:02:30 B stackoverflow 24 h gpu_b1_B3600 r1: ok 2.023 s total=115234480 confere=sim
+29/11 12:02:45 B stackoverflow 24 h gpu_b1_B14400 r1: ok 1.724 s total=115234480 confere=sim
+29/11 12:02:59 B stackoverflow 24 h gpu_b1_B86400 r1: ok 2.048 s total=115234480 confere=sim
+29/11 12:03:15 B stackoverflow 24 h gpu_b1_B60 r2: ok 2.940 s total=115234480 confere=sim
+29/11 12:03:30 B stackoverflow 24 h gpu_b1_B600 r2: ok 2.572 s total=115234480 confere=sim
+29/11 12:03:45 B stackoverflow 24 h gpu_b1_B3600 r2: ok 2.019 s total=115234480 confere=sim
+29/11 12:03:59 B stackoverflow 24 h gpu_b1_B14400 r2: ok 1.722 s total=115234480 confere=sim
+29/11 12:04:14 B stackoverflow 24 h gpu_b1_B86400 r2: ok 2.063 s total=115234480 confere=sim
+29/11 12:04:30 B stackoverflow 24 h gpu_b1_B60 r3: ok 2.953 s total=115234480 confere=sim
+29/11 12:04:45 B stackoverflow 24 h gpu_b1_B600 r3: ok 2.565 s total=115234480 confere=sim
+29/11 12:05:00 B stackoverflow 24 h gpu_b1_B3600 r3: ok 2.035 s total=115234480 confere=sim
+29/11 12:05:14 B stackoverflow 24 h gpu_b1_B14400 r3: ok 1.733 s total=115234480 confere=sim
+29/11 12:05:29 B stackoverflow 24 h gpu_b1_B86400 r3: ok 2.048 s total=115234480 confere=sim
+29/11 12:05:33 B wiki-talk 72 h gpu_b1_B60 r1: ok 0.881 s total=227846710 confere=sim
+29/11 12:05:36 B wiki-talk 72 h gpu_b1_B600 r1: ok 0.746 s total=227846710 confere=sim
+29/11 12:05:40 B wiki-talk 72 h gpu_b1_B3600 r1: ok 0.670 s total=227846710 confere=sim
+29/11 12:05:43 B wiki-talk 72 h gpu_b1_B14400 r1: ok 0.584 s total=227846710 confere=sim
+29/11 12:05:47 B wiki-talk 72 h gpu_b1_B86400 r1: ok 0.535 s total=227846710 confere=sim
+29/11 12:05:50 B wiki-talk 72 h gpu_b1_B259200 r1: ok 0.701 s total=227846710 confere=sim
+29/11 12:05:54 B wiki-talk 72 h gpu_b1_B60 r2: ok 0.872 s total=227846710 confere=sim
+29/11 12:05:57 B wiki-talk 72 h gpu_b1_B600 r2: ok 0.745 s total=227846710 confere=sim
+29/11 12:06:01 B wiki-talk 72 h gpu_b1_B3600 r2: ok 0.668 s total=227846710 confere=sim
+29/11 12:06:04 B wiki-talk 72 h gpu_b1_B14400 r2: ok 0.584 s total=227846710 confere=sim
+29/11 12:06:08 B wiki-talk 72 h gpu_b1_B86400 r2: ok 0.530 s total=227846710 confere=sim
+29/11 12:06:11 B wiki-talk 72 h gpu_b1_B259200 r2: ok 0.691 s total=227846710 confere=sim
+29/11 12:06:15 B wiki-talk 72 h gpu_b1_B60 r3: ok 0.868 s total=227846710 confere=sim
+29/11 12:06:18 B wiki-talk 72 h gpu_b1_B600 r3: ok 0.746 s total=227846710 confere=sim
+29/11 12:06:22 B wiki-talk 72 h gpu_b1_B3600 r3: ok 0.675 s total=227846710 confere=sim
+29/11 12:06:25 B wiki-talk 72 h gpu_b1_B14400 r3: ok 0.583 s total=227846710 confere=sim
+29/11 12:06:29 B wiki-talk 72 h gpu_b1_B86400 r3: ok 0.542 s total=227846710 confere=sim
+29/11 12:06:32 B wiki-talk 72 h gpu_b1_B259200 r3: ok 0.696 s total=227846710 confere=sim
+29/11 12:06:32 bloco B concluído
+29/11 12:06:32 bateria concluída

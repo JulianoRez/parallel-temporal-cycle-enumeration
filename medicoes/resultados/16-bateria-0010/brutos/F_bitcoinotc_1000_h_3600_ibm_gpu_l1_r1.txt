@@ -1,0 +1,36 @@
+/home/juliano/ciclos-temporais/build/ibm_gpu -f /home/juliano/teste_ciclos/dados/bitcoinotc.txt -tws 3600000 -lanes 1 -limite 1800
+# cpus 0 env {}
+
+Grafo: n = 6006, m = 35592, pares = 35592, delta = 3600000 s | vagas residentes 29440 (uma por thread)
+Passada 1: 35592 arestas iniciais | 29440 vagas de 0.096 MB (H = 1024, P = 2048) = 2.84 GB
+  1800.165 s, 8998 lançamentos | buscas terminadas 34289, estouradas 1253 | visitas 1167604967 | passos 79714639526 | ativas no fim: 3
+Tempo leitura: 0.004 s | copia para a GPU: 0.161 s | contagem: 1800.166 s
+IBM na GPU: passadas 1 | buscas 34289 | refeitas 1253 | Vertex visits: 1167604967 | passos 79714639526 (úteis 59192221723)
+Estado por busca: até 628 vértices, 1537 pares, pilha do unblock 18 | busca mais longa 1279.411 s
+Ocupação: 1799.856 s com menos de 50% das vagas ocupadas, 1799.856 s com menos de 10%
+Buscas por nº de vértices no estado (até 2^b): 1:11520 2:2186 3:1332 4:1118 5:1200 6:1670 7:3752 8:5883 9:5251 10:377
+LIMITE DE TEMPO: 1800 s. Nenhum total foi impresso.
+Command exited with non-zero status 3
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/ibm_gpu -f /home/juliano/teste_ciclos/dados/bitcoinotc.txt -tws 3600000 -lanes 1 -limite 1800"
+	User time (seconds): 1798.40
+	System time (seconds): 1.83
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 30:00.42
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 100984
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 7180
+	Voluntary context switches: 150435
+	Involuntary context switches: 166566
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 3

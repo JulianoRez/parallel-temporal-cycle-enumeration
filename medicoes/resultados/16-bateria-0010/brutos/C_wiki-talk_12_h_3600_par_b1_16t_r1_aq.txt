@@ -1,0 +1,41 @@
+/home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 43200 -bundles 1 -n 16
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 env {}
+
+Leitura: 1.204 s (n=1140149, m=6100538)
+Contagem: 0.174 s (modo=tasks, n=16, sched=dynamic, chunk=16, sort=0, delta=43200, poda=1, balde=3600, grupos=2687713, bundles=1, dp=410917, prof_max=11, avanco=7080397, reverso=10108285)
+Balanceamento: t_min=0.065 s, t_avg=0.065 s, t_max=0.065 s, imbalance=1.001x, tarefas_doadas=0, lb_groups=0, lb_max_f1=0, lb_max_f2=0
+# cycle_size, num_of_cycles
+2, 1827228
+3, 164647
+4, 47178
+5, 13957
+6, 4979
+7, 1569
+8, 1311
+9, 440
+10, 58
+11, 2
+Total, 2061369
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 43200 -bundles 1 -n 16"
+	User time (seconds): 2.19
+	System time (seconds): 0.39
+	Percent of CPU this job got: 184%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 452656
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 262422
+	Voluntary context switches: 44
+	Involuntary context switches: 127
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

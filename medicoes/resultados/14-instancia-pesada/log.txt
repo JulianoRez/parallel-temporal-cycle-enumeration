@@ -1,0 +1,12 @@
+2026-11-28 01:48:55 cpu16: começando (/home/juliano/ciclos-temporais/build/paralelo_miguel -n 16 -f /home/juliano/teste_ciclos/dados/tgb-coin.txt -tw 24 -bundles 1), limite 24 h
+2026-11-28 11:41:30 interrompido a pedido do Juliano: cpu16 rodou 9 h 52 min sem terminar (tgb-coin, janela 24 h, bundles 1); trocado por uma instância em que o sequencial leva horas e o paralelo minutos
+2026-11-28 11:53:17 cpu16: começando (/home/juliano/ciclos-temporais/build/paralelo_miguel -n 16 -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tw 72 -bundles 1), limite 3 h
+2026-11-28 12:32:06 cpu16: ok em 2329.0 s de relógio | contagem 2317.544 s | total 3122227603105423 | maior ciclo 87
+2026-11-28 12:32:06 gpu: começando (/home/juliano/ciclos-temporais-main/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tw 72 -bundles 1), limite 2 h
+2026-11-28 12:42:09 gpu: ok em 602.9 s de relógio | contagem 591.004 s | tempo justo 591.587 s | total 3122227603105423 | maior ciclo 87
+2026-11-28 12:42:09 seq: começando (/home/juliano/ciclos-temporais/build/sequencial_repo -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tw 72 -bundles 1), limite 12 h
+2026-11-28 18:12:51 seq: ok em 19841.8 s de relógio | contagem 19830.787 s | total 3122227603105423 | maior ciclo 87
+2026-11-28 18:12:51 conferência hash: iguais {'cpu16': 'a4285fdd7b5592c8', 'gpu': 'a4285fdd7b5592c8', 'seq': 'a4285fdd7b5592c8'}
+2026-11-28 18:12:51 conferência avanco: iguais {'cpu16': '1306325589662', 'gpu': '1306325589662', 'seq': '1306325589662'}
+2026-11-28 18:12:51 conferência dp: iguais {'cpu16': '19027625128', 'gpu': '19027625128', 'seq': '19027625128'}
+2026-11-28 18:12:51 fim
