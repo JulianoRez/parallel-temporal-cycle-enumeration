@@ -1,0 +1,13 @@
+diff --git a/include/Macros.h b/include/Macros.h
+index a73b657..a8b5415 100644
+--- a/include/Macros.h
++++ b/include/Macros.h
+@@ -1,7 +1,7 @@
+ #ifndef _MACROS_H_
+ #define _MACROS_H_
+ 
+-#define MPI_IMPL
++// #define MPI_IMPL  // comentado: rodada em um nó, conforme o README
+ 
+ /** Define whether to use the improvements to the (temporal) Read-Tarjan algorithm **/
+ #define BLK_FORWARD

@@ -1,0 +1,6 @@
+\section{Conclusão}
+
+O que impedia paralelizar a contagem era o estado da poda, que cada busca do 2SCENT escreve e desfaz. Com \Rinf, calculado antes e só lido depois, cada busca pode ser dividida sem trava nem cópia de estado, e o trabalho já cai
+em 1 thread (10,8\x{} na mediana). Com 16 threads em 8 núcleos, a versão OpenMP chega a 7,0\x{}--9,6\x{}, e a CUDA a supera em 14 de 16 instâncias, por até 3,9\x{}. Sem doação, um único grupo limita o bitcoinotc a 3,6\x{}, contra 9,6\x{} com ela. A GPU perde quando há pouco
+trabalho (collegemsg) ou quando a busca reversa domina (aml). Os próximos passos são ler o arquivo em paralelo, escolher o balde por instância, ocupar melhor as lanes,
+formalizar o caso em que a poda dinâmica examina menos arestas que \Rinf\ e medir em máquinas maiores.

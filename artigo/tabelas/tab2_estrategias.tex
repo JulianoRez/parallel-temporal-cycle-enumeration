@@ -1,0 +1,20 @@
+% gerado por artigo/scripts/gera_figuras_tabelas.py a partir de 19-estrategias-cpu (bloco M); não editar à mão
+\begin{table}[t]
+\centering
+\caption{Estratégias da CPU com 16 threads: $S(16)$ e, entre parênteses, o desbalanceamento (thread mais lenta ÷ média). As cinco primeiras distribuem grupos inteiros (LPT: maior estimativa de trabalho antes, até 1,90\x{} mais lento que sem ordenar, em 1 thread); a última doa subárvores. Em negrito, a melhor de cada coluna.}
+\label{tab:estrategias}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Estratégia & wiki-talk 72\,h & stackoverflow 24\,h & bitcoinotc 1000\,h & higgs 72\,h & aml 720\,h \\
+\midrule
+static, bloco & 6,8\x{} (1,55) & 6,5\x{} (1,31) & 1,6\x{} (8,05) & 1,6\x{} (7,51) & 4,3\x{} (1,92) \\
+guided, 1 & 7,6\x{} (1,33) & 6,6\x{} (1,26) & 1,6\x{} (8,31) & 1,9\x{} (7,36) & 5,2\x{} (1,55) \\
+dynamic, 1 & 7,4\x{} (1,00) & 6,0\x{} (1,00) & 3,5\x{} (3,23) & 5,2\x{} (1,75) & 6,4\x{} (1,00) \\
+dynamic, 256 & \textbf{9,7\x{}} (1,00) & \textbf{8,2\x{}} (1,00) & 1,9\x{} (6,03) & 5,6\x{} (1,66) & \textbf{7,3\x{}} (1,00) \\
+LPT, 1 & 6,0\x{} (1,00) & 3,6\x{} (1,00) & 3,4\x{} (3,30) & 5,3\x{} (1,72) & 5,3\x{} (1,00) \\
+tarefas, lote 16 (padrão) & 9,3\x{} (1,00) & 7,7\x{} (1,00) & \textbf{9,6\x{}} (1,01) & \textbf{8,2\x{}} (1,02) & 7,0\x{} (1,00) \\
+\bottomrule
+\end{tabular}
+\end{table}

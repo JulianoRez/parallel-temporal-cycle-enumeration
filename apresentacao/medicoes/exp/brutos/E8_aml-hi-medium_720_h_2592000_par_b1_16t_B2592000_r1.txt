@@ -1,0 +1,48 @@
+/home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/aml-hi-medium.txt -tws 2592000 -bundles 1 -balde 2592000 -n 16
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 env {}
+
+Leitura: 5.017 s (n=2077023, m=29336378)
+Contagem: 0.764 s (modo=tasks, n=16, sched=dynamic, chunk=16, sort=0, delta=2592000, poda=1, balde=2592000, grupos=1336610, bundles=1, dp=60880, prof_max=20, avanco=3702712, reverso=1256577834)
+Balanceamento: t_min=0.673 s, t_avg=0.673 s, t_max=0.673 s, imbalance=1.001x, tarefas_doadas=0, lb_groups=0, lb_max_f1=0, lb_max_f2=0
+# cycle_size, num_of_cycles
+2, 65017
+3, 24563
+4, 25543
+5, 41118
+6, 47289
+7, 60961
+8, 30309
+9, 52441
+10, 112199
+11, 775405
+12, 3734
+13, 2643
+14, 786
+15, 280
+16, 57
+17, 4
+20, 24768
+Total, 1267117
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/aml-hi-medium.txt -tws 2592000 -bundles 1 -balde 2592000 -n 16"
+	User time (seconds): 14.60
+	System time (seconds): 1.44
+	Percent of CPU this job got: 273%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.86
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1771304
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 942032
+	Voluntary context switches: 62
+	Involuntary context switches: 1188
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

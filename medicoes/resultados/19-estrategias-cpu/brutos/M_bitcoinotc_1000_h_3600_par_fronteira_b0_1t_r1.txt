@@ -1,0 +1,53 @@
+/home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/bitcoinotc.txt -tws 3600000 -modo frontier_stats -n 1
+# cpus 0 env {}
+
+# Resumo da fronteira de VÉRTICES (bfs_reversa): n=6006, grupos=30703, nao_vazios=25190, avg_tocados=92.3 (1.537% de n), max_tocados=607 (10.11% de n)
+
+Top Grupo #0 (real): s=35, seeds=2, W1=117, r_inf_tocados=482 (8.03% de n=6006)
+depth, active_paths, candidate_out_edges, cycles_closed_at_depth+1, frontier_mem_MB, status
+1, 1, 117, 0, 0.00, ok
+2, 87, 417, 4, 0.00, ok
+3, 170, 974, 8, 0.01, ok
+4, 373, 1952, 23, 0.01, ok
+5, 736, 3763, 35, 0.03, ok
+6, 1212, 5640, 66, 0.06, ok
+7, 1628, 6916, 111, 0.08, ok
+8, 1802, 7198, 155, 0.10, ok
+9, 1714, 6659, 196, 0.10, ok
+10, 1477, 5529, 199, 0.09, ok
+
+Top Grupo #1 (real): s=2625, seeds=1, W1=116, r_inf_tocados=449 (7.48% de n=6006)
+depth, active_paths, candidate_out_edges, cycles_closed_at_depth+1, frontier_mem_MB, status
+1, 1, 116, 1, 0.00, ok
+2, 79, 381, 6, 0.00, ok
+3, 153, 902, 20, 0.01, ok
+4, 305, 1767, 42, 0.01, ok
+5, 637, 3413, 82, 0.03, ok
+6, 1101, 5063, 122, 0.05, ok
+7, 1322, 5572, 137, 0.07, ok
+8, 1275, 4874, 137, 0.07, ok
+9, 997, 3621, 104, 0.06, ok
+10, 645, 2316, 59, 0.04, ok
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/bitcoinotc.txt -tws 3600000 -modo frontier_stats -n 1"
+	User time (seconds): 0.08
+	System time (seconds): 0.00
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7464
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1587
+	Voluntary context switches: 1
+	Involuntary context switches: 2
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

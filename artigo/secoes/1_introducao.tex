@@ -1,0 +1,18 @@
+\section{Introdução}
+
+Num grafo dirigido em que cada aresta $(u,v,t)$ carrega um instante, um ciclo temporal sai de um vértice $s$ e volta a
+ele por arestas com instantes estritamente crescentes, dentro de uma janela $\delta$. Em redes de transações, dinheiro
+que circula entre contas e volta depressa à origem é um indício de lavagem~\cite{altman2023}. Contamos todos esses
+ciclos, por tamanho, como o 2SCENT~\cite{kumar2018} e a implementação paralela da IBM~\cite{blanusa2023,ibmrepo}.
+
+O número de ciclos cresce muito mais depressa que a janela. No grafo do Stack Overflow~\cite{snap}, há
+$1{,}3\cdot10^{7}$ ciclos com $\delta=12$\,h e $3{,}1\cdot10^{15}$ com $\delta=72$\,h, e o nosso sequencial passa de
+15\,s para 5\,h\,31\,min. Paralelizar o 2SCENT é difícil porque a sua poda é um estado que cada busca escreve ao sair
+de um beco sem saída e apaga quando o caminho muda, e que por isso pertence a uma só busca.
+
+Propomos calcular a poda antes da busca. As contribuições são: (i) uma poda estática e compartilhada, \Rinf,
+calculada uma vez por grupo de arestas iniciais e depois só lida, que não perde ciclos e reduz o trabalho já em 1
+thread;
+(ii) uma versão OpenMP com doação de subárvores sob demanda; (iii) uma versão CUDA com uma busca em profundidade por
+warp e redistribuição dos grupos pesados em ondas; e (iv) uma avaliação com os speedups medidos sobre o nosso melhor sequencial e o histograma inteiro conferido em todas
+as execuções.

@@ -1,0 +1,56 @@
+/home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/email-eu.txt -tws 259200 -bundles 1 -modo coarse -sched guided -chunk 1 -n 16
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 env {}
+
+Leitura: 0.068 s (n=1005, m=332334)
+Contagem: 0.629 s (modo=coarse, n=16, sched=guided, chunk=1, sort=0, delta=259200, poda=1, balde=3600, grupos=145542, bundles=1, dp=9172605, prof_max=26, avanco=438138454, reverso=30687938)
+Balanceamento: t_min=0.409 s, t_avg=0.486 s, t_max=0.623 s, imbalance=1.283x, tarefas_doadas=0, lb_groups=0, lb_max_f1=0, lb_max_f2=0
+# cycle_size, num_of_cycles
+2, 593789
+3, 670190
+4, 1794906
+5, 4813992
+6, 13022538
+7, 34032944
+8, 82958112
+9, 193746792
+10, 406964518
+11, 688132008
+12, 807269795
+13, 625321680
+14, 568685127
+15, 673048631
+16, 755538152
+17, 1102886248
+18, 1318929876
+19, 700816172
+20, 153459607
+21, 1255972
+22, 535681
+23, 152518
+24, 32092
+25, 5036
+26, 34
+Total, 8134666410
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/email-eu.txt -tws 259200 -bundles 1 -modo coarse -sched guided -chunk 1 -n 16"
+	User time (seconds): 7.88
+	System time (seconds): 0.02
+	Percent of CPU this job got: 1127%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 30160
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11554
+	Voluntary context switches: 28
+	Involuntary context switches: 706
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

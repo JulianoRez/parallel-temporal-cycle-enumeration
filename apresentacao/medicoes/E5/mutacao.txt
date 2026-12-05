@@ -1,0 +1,7 @@
+# E5 — mutação (30/11 22:10); mutantes em src/mutantes/, portão scripts/portao.py --mutacao
+grafos testados: 115; variantes: 5
+  dp_tempo_igual: morto (34 de 115 grafos)
+  janela_aberta: morto (34 de 115 grafos)
+  poda_agressiva: morto (51 de 115 grafos)
+  sem_visitado: morto (59 de 115 grafos)
+  tempo_nao_estrito: morto (58 de 115 grafos)

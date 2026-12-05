@@ -1,0 +1,20 @@
+\section{Metodologia e corretude}
+\label{sec:metodo}
+
+\paragraph{Plataforma e instâncias.} Usamos uma máquina com um AMD Ryzen 7 7800X3D (8 núcleos, 16 threads com
+SMT, L3 de 96\,MB, 32\,GB) e uma NVIDIA RTX 4070 (46 SMs, 12\,GB), com \texttt{g++ -O3 -march=native} e CUDA 12.9. Usamos onze grafos reais do
+SNAP~\cite{snap} e do KONECT~\cite{kunegis2013} e um grafo sintético de transações para antilavagem
+(aml)~\cite{altman2023}, em 16 pares (grafo, $\delta$) que levam de 1\,s a 5,5\,h em 1 thread
+(Tabela~\ref{tab:instancias}).
+
+\paragraph{Protocolo.} Cada tempo é a mediana de 3 a 5 execuções (uma só acima de 10\,min, nos perfis, em pontos auxiliares da Figura~\ref{fig:gpu}a e em duas medições da IBM com 16 threads), com aquecimento
+descartado e repetições intercaladas. As threads ocupam primeiro os 8 núcleos físicos e só depois o SMT, a máquina é conferida ociosa antes de cada execução, e CPU e GPU nunca são medidas juntas. Tabelas e figuras vêm de baterias intercaladas próprias, e a mesma configuração varia até 2\% entre elas. A frequência não foi travada (governador \texttt{powersave}, turbo maior com 1 thread), e a L3 de 96\,MB (V-Cache) é atípica. O tempo da CPU é o da contagem, sem a
+leitura do arquivo (Seção~\ref{sec:limites}); o da GPU soma preparação no host, cópia e contagem. $T_1$ é o mais rápido
+de três programas sequenciais nossos que examinam exatamente as mesmas arestas, no núcleo 0. A versão OpenMP com 1 thread é de 3\% a 12\% mais lenta que $T_1$, e usá-la inflaria os
+speedups. $S(p)=T_1/T(p)$. O ganho do algoritmo é medido à parte, contra o melhor sequencial medido da IBM.
+
+\paragraph{Corretude.} Em 2.285 execuções completas dos nossos programas em 18 instâncias, e em 44 do binário da IBM, o histograma
+inteiro é idêntico dentro de cada instância. Em 78 grafos sintéticos (ciclos de até 120 arestas, muitas arestas paralelas), comparamos o histograma da CPU e da GPU com o do 2SCENT, com a GPU também sob estresse (orçamento de 4 passos, prazo de
+0\,ms), o que expôs um erro nosso no repasse de tarefas, já corrigido. Em outros 115, cinco mutantes de uma linha (tempo não estrito,
+janela aberta, sem teste de visitado, poda agressiva, programação dinâmica) foram todos detectados. Achamos também um transbordamento de 32 bits num contador da IBM, que erra o total em grafos com
+muitas arestas paralelas (um grafo de 91 arestas o expõe); usamos uma cópia corrigida, salvo onde indicado.

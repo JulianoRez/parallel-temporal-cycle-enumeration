@@ -1,0 +1,72 @@
+==PROF== Connected to process 304602 (/home/juliano/ciclos-temporais/build/ciclos_gpu)
+==PROF== Profiling "onda": 0%....50%....100% - 15 passes
+==PROF== Profiling "onda": 0%....50%....100% - 15 passes
+==PROF== Profiling "onda": 0%....50%....100% - 15 passes
+Grafo: n = 6006 (ativos 5881), m = 35592 | k = 0 (todos os ciclos), delta = 3600000 s | modo dfs, poda 1, balde 3600
+Tempo leitura: 0.004 s | copia para a GPU: 0.335 s | contagem: 15.145 s (fase 1 0.040 s, fase 2 15.105 s)
+Contadores: grupos=30703, bundles=0, prof_max=57, avanco=49363764340, reverso=7249337, rotulos=2324663, dp=0
+BFS reversa: rodadas 167547 (5.46 por grupo), vértices na fronteira 2823003 (16.8 por rodada)
+Arestas examinadas no avanço: 49363764340 (3.26 G/s) | lanes ativas 0.0% | passos 33263436162 | sementes 0
+Fase 1 auto: vagas S = 368, S2 = 4096 (0.1 MB cada), lançamentos 1, ociosidade 74.1% | fase 2: drenagens 1, grupos quentes 766, tarefas iniciais 8802, lotes 1, ondas 114 (sem fatiar 112), tarefas pegas 1355477, reverso recalculado 1402362
+Preparação: init CUDA 0.281 s | compactação 0.030 s | grupos 0.012 s | subida 0.000 s | alocação 0.011 s (16 threads no host, lote de grupos 1)
+Memória da GPU em uso: 2.92 GB de 12.44 GB
+# cycle_size, num_of_cycles
+2, 12942
+3, 2811
+4, 6512
+5, 13416
+6, 27886
+7, 58842
+8, 126233
+9, 272395
+10, 583753
+11, 1183509
+12, 2315486
+13, 4261695
+14, 7412118
+15, 12083107
+16, 18481439
+17, 26546088
+18, 35962625
+19, 46180702
+20, 56410131
+21, 65749023
+22, 73206970
+23, 78110430
+24, 80189005
+25, 79670290
+26, 77063950
+27, 72892475
+28, 67601922
+29, 61537540
+30, 54982294
+31, 48201378
+32, 41429436
+33, 34858386
+34, 28683109
+35, 23057876
+36, 18109509
+37, 13892586
+38, 10414691
+39, 7620790
+40, 5440502
+41, 3785210
+42, 2561914
+43, 1683601
+44, 1074296
+45, 662701
+46, 394700
+47, 225197
+48, 123334
+49, 64171
+50, 31544
+51, 14229
+52, 5888
+53, 2134
+54, 694
+55, 181
+56, 32
+57, 5
+Total, 1165283683
+==PROF== Disconnected from process 304602
+==PROF== Report: /home/juliano/ciclos-temporais/medicoes/resultados/20-ncu/bitcoinotc_onda.ncu-rep

@@ -1,0 +1,52 @@
+/home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 259200 -bundles 1 -modo frontier_stats -n 1
+# cpus 0 env {}
+
+# Resumo da fronteira de VÉRTICES (bfs_reversa): n=1140149, grupos=2687713, nao_vazios=2000402, avg_tocados=61.5 (0.005% de n), max_tocados=1009 (0.09% de n)
+
+Top Grupo #0 (real): s=1257, seeds=2, W1=45658, r_inf_tocados=620 (0.05% de n=1140149)
+depth, active_paths, candidate_out_edges, cycles_closed_at_depth+1, frontier_mem_MB, status
+1, 2, 45658, 0, 0.00, ok
+2, 844, 7206, 840, 0.03, ok
+3, 452, 11272, 474, 0.02, ok
+4, 1094, 9256, 474, 0.04, ok
+5, 924, 17462, 890, 0.04, ok
+6, 932, 8514, 190, 0.04, ok
+7, 294, 4992, 168, 0.01, ok
+8, 234, 1998, 136, 0.01, ok
+9, 40, 40, 0, 0.00, ok
+
+Top Grupo #1 (real): s=1257, seeds=7, W1=60489, r_inf_tocados=453 (0.04% de n=1140149)
+depth, active_paths, candidate_out_edges, cycles_closed_at_depth+1, frontier_mem_MB, status
+1, 6, 60489, 1, 0.00, ok
+2, 1208, 7976, 2292, 0.04, ok
+3, 1199, 12654, 150, 0.04, ok
+4, 649, 8780, 30, 0.02, ok
+5, 1231, 21081, 162, 0.05, ok
+6, 3591, 53932, 1580, 0.16, ok
+7, 3692, 34036, 2288, 0.18, ok
+8, 2710, 17100, 360, 0.14, ok
+9, 2770, 11230, 200, 0.16, ok
+10, 6960, 61920, 12960, 0.42, ok
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 259200 -bundles 1 -modo frontier_stats -n 1"
+	User time (seconds): 7.87
+	System time (seconds): 0.36
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 400176
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 245871
+	Voluntary context switches: 1
+	Involuntary context switches: 80
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -13,6 +13,23 @@ Uso:
             python3 scripts/bateria_0010.py CQB medicoes/resultados/18-gpu-16cpus
             com BATERIA_SO_GPU (expressão regular sobre o nome da instância), só roda a GPU nessas instâncias,
             com os mesmos blocos, configurações e repetições; o aquecimento também é na GPU
+    Estratégias de paralelismo na CPU (para o artigo; refaz na 7800X3D a comparação que o Miguel mediu no
+    Ryzen 5 3600 com medicoes/scripts/bench_*.sh do repositório):
+        python3 scripts/bateria_0010.py M medicoes/resultados/19-estrategias-cpu
+        python3 scripts/resumo_estrategias.py
+    Com o perf stat junto (bloco S depois do M; antes, sudo sysctl -w kernel.perf_event_paranoid=2):
+        python3 scripts/bateria_0010.py MS medicoes/resultados/19-estrategias-cpu
+            M: 14 estratégias do paralelo.cpp (static, dynamic, guided, LPT, sementes, híbrido raso, tarefas com
+            lote 1/16/64) com 8 e 16 threads nas 7 instâncias da base (sem o nlwiki); LPT com 1 thread no wiki-talk
+            72 h e no stackoverflow 24 h (localidade); diagnóstico da fronteira de caminhos (-modo frontier_stats).
+    Escala por estratégia e cache misses do LPT (pedido do Miguel em 02/12, para o slide 11):
+        python3 scripts/bateria_0010.py XL medicoes/resultados/19-estrategias-cpu
+            X: static (bloco), guided (1), dynamic (256) e LPT com 1, 2 e 4 threads no bitcoinotc 1000 h (8 e 16 vêm
+            do bloco M; dynamic (1) e tarefas têm a curva inteira no bloco E da bateria 16).
+            L: perf stat de dynamic (1), LPT e tarefas com 1 e 16 threads no wiki-talk 72 h e no stackoverflow 24 h
+            (precisa de kernel.perf_event_paranoid <= 2; senão o bloco é pulado).
+    Com BATERIA_SO_INST (expressão regular sobre o nome da instância), só roda as instâncias que casam (vale para
+    qualquer bloco; útil para testar um bloco no collegemsg antes da bateria de verdade).
 
 Mesmo protocolo e mesmo formato de CSV da bateria final (scripts/bateria_final.py): repetições pela
 regra (< 30 s → 5; até 10 min → 3; acima → 1), aquecimento descartado na primeira vez que uma instância curta é
@@ -50,6 +67,7 @@ GPU_PROGS = {"gpu", "gpu_perfil", "ibm_gpu"}
 OUTRAS = r"[r]un_all.sh|[r]un_experiments.py|[p]rofile_scaling.py|[a]udit_naive.py|[r]un_synthetic.py"
 CSV = SAIDA / "execucoes.csv"
 SO_GPU = os.environ.get("BATERIA_SO_GPU", "")
+SO_INST = os.environ.get("BATERIA_SO_INST", "")
 LOG = SAIDA / "bateria.log"
 CAMPOS = ["run_id", "inicio", "bloco", "instancia", "arquivo", "delta_s", "delta_h", "balde_s", "k", "programa",
           "variante", "config", "threads", "lista_cpus", "repeticao", "aquecimento", "status", "limite_s",
@@ -174,7 +192,10 @@ def extrai(texto):
         "s_abaixo_50pct": b(r"([0-9.]+) s com menos de 50%"), "s_abaixo_10pct": b(r"([0-9.]+) s com menos de 10%"),
         "vagas_passada1": b(r"Passada 1: \d+ arestas iniciais \| (\d+) vagas"),
         "mb_por_vaga_passada1": b(r"Passada 1: .* vagas de ([0-9.]+) MB"),
-        "t_max": b(r"t_max=([0-9.]+)"),
+        "t_max": b(r"t_max=([0-9.]+)"), "t_avg": b(r"t_avg=([0-9.]+)"), "t_min": b(r"t_min=([0-9.]+)"),
+        "lb_groups": b(r"lb_groups=(\d+)"), "lb_max_f2": b(r"lb_max_f2=(\d+)"),
+        "fronteira_mb_max": max((float(m) for m in re.findall(r"^\d+, \d+, \d+, \d+, ([0-9.]+), \w+$", texto,
+                                                              re.M)), default=""),
         "ibm_passos": b(r"\| passos (\d+) \(úteis"), "ibm_passos_uteis": b(r"\(úteis (\d+)\)"),
     }.items() if v}
     # perf stat -x, (bloco S): "valor,unidade,evento,..." em stderr
@@ -211,6 +232,8 @@ def comando(programa, caminho, delta, variante, args, threads, balde):
 def roda(bloco, nome, variante, programa, args, threads, limite, rep=1, aquec=False, balde=3600, config=None,
          env_extra=None, prefixo=None):
     if SO_GPU and (programa not in GPU_PROGS or not re.search(SO_GPU, nome)):
+        return None
+    if SO_INST and not re.search(SO_INST, nome):
         return None
     arquivo, delta = INST[nome]
     config = config or f"{programa}_{variante}_{threads}t"
@@ -277,7 +300,7 @@ def roda(bloco, nome, variante, programa, args, threads, limite, rep=1, aquec=Fa
         w.writerow(linha)
     FEITAS.add(run_id)
     RESULT[run_id] = linha
-    t = linha["tempo_gpu_justo_s"] or linha["tempo_contagem_s"] or f">{limite}"
+    t = linha["tempo_gpu_justo_s"] or linha["tempo_contagem_s"] or (f">{limite}" if status != "ok" else "—")
     log(f"{bloco} {nome} {config} r{rep}{' (aquecimento)' if aquec else ''}: {status} {t} s"
         f" total={linha['total']} confere={linha['confere']}")
     return linha
@@ -488,11 +511,84 @@ def bloco_s():
         return
     perf = ["perf", "stat", "-x,", "-e", PERF_EV]
     for nome, ps in (("aml-hi-medium 720 h", (1, 8, 16)), ("wiki-talk 72 h", (1, 8, 16)),
+                     ("stackoverflow 24 h", (1, 8, 16)),
                      ("bitcoinotc 1000 h", (1, 8, 16)), ("higgs 72 h", (1, 8, 16)), ("nlwiki 1000 s", (8, 16))):
         v, t = VAR[nome], T1[nome]
         configs = [(v, "par", [], p, max(300, int(3 * t / min(p, 8) + 120)), f"par_{v}_{p}t_perf", None, 3600, perf)
                    for p in ps]
         intercala("S", nome, configs, t, reps=1)
+
+
+# estratégias do paralelo.cpp, como em medicoes/scripts/bench_schedules.sh e bench_openmp.sh do Miguel
+# (lá com 6 e 12 threads; aqui 8 = só núcleos físicos e 16 = com SMT)
+ESTRATEGIAS = [
+    ("static_bloco", ["-modo", "coarse", "-sched", "static", "-chunk", "0"]),
+    ("static_64", ["-modo", "coarse", "-sched", "static", "-chunk", "64"]),
+    ("dynamic_1", ["-modo", "coarse", "-sched", "dynamic", "-chunk", "1"]),
+    ("dynamic_16", ["-modo", "coarse", "-sched", "dynamic", "-chunk", "16"]),
+    ("dynamic_64", ["-modo", "coarse", "-sched", "dynamic", "-chunk", "64"]),
+    ("dynamic_256", ["-modo", "coarse", "-sched", "dynamic", "-chunk", "256"]),
+    ("guided_1", ["-modo", "coarse", "-sched", "guided", "-chunk", "1"]),
+    ("guided_16", ["-modo", "coarse", "-sched", "guided", "-chunk", "16"]),
+    ("lpt", ["-modo", "lpt"]),                                      # dynamic 1, grupos ordenados por grau
+    ("sementes", ["-modo", "seeds", "-sched", "dynamic", "-chunk", "16"]),
+    ("hibrido_lb", ["-modo", "hybrid_lb"]),
+    ("tarefas_1", ["-modo", "tasks", "-chunk", "1"]),
+    ("tarefas_16", ["-modo", "tasks", "-chunk", "16"]),             # padrão do paralelo.cpp
+    ("tarefas_64", ["-modo", "tasks", "-chunk", "64"]),
+]
+ESTRAT_INST = ["collegemsg 48 h", "email-eu 72 h", "wiki-talk 72 h", "aml-hi-medium 720 h", "stackoverflow 24 h",
+               "higgs 72 h", "bitcoinotc 1000 h"]
+
+
+def bloco_m():
+    """Artigo: as estratégias de paralelismo na CPU numa máquina só. Limite folgado (2,5 × T1) porque static e guided
+    podem ficar perto de 1 thread nos grafos desbalanceados; uma configuração que estoura não repete."""
+    for nome in ESTRAT_INST:
+        v, t = VAR[nome], T1[nome]
+        lim = max(300, int(2.5 * t + 120))
+        configs = [(v, "par", args, p, lim, f"par_{rot}_{v}_{p}t", None)
+                   for p in (16, 8) for rot, args in ESTRATEGIAS]
+        intercala("M", nome, configs, t)
+    # LPT embaralha a ordem CSR dos grupos: com 1 thread mede só a perda de localidade
+    for nome in ("wiki-talk 72 h", "stackoverflow 24 h"):
+        v, t = VAR[nome], T1[nome]
+        configs = [(v, "par", args, 1, max(300, int(3 * t + 120)), f"par_{rot}_{v}_1t", None)
+                   for rot, args in ESTRATEGIAS if rot in ("dynamic_1", "lpt", "tarefas_16")]
+        intercala("M", nome, configs, t)
+    # fronteira de caminhos estilo Gunrock nos 2 grupos mais pesados (diagnóstico de memória, sem contagem)
+    for nome in ("wiki-talk 72 h", "bitcoinotc 1000 h", "stackoverflow 24 h"):
+        v, t = VAR[nome], T1[nome]
+        configs = [(v, "par", ["-modo", "frontier_stats"], 1, 900, f"par_fronteira_{v}_1t", None)]
+        intercala("M", nome, configs, t, reps=1)
+
+
+def bloco_x():
+    """Escala de cada estratégia no bitcoinotc 1000 h: p = 4 e 2 com as repetições da regra, p = 1 com uma só
+    (com 1 thread, as estratégias de grupos inteiros diferem só na ordem; o LPT, pela localidade)."""
+    nome, args = "bitcoinotc 1000 h", dict(ESTRATEGIAS)
+    v, t = VAR[nome], T1[nome]
+    rots = ("static_bloco", "guided_1", "dynamic_256", "lpt")
+    configs = [(v, "par", args[r], p, max(300, int(2.5 * t + 120)), f"par_{r}_{v}_{p}t", None)
+               for p in (4, 2) for r in rots]
+    intercala("X", nome, configs, t)
+    configs = [(v, "par", args[r], 1, max(400, int(3 * t + 120)), f"par_{r}_{v}_1t", None) for r in rots]
+    intercala("X", nome, configs, t, reps=1)
+
+
+def bloco_l():
+    """Cache misses do LPT: perf stat (só modo usuário) com a ordem CSR (dynamic 1, tarefas) e a ordem por grau."""
+    paranoid = int(Path("/proc/sys/kernel/perf_event_paranoid").read_text())
+    if paranoid > 2:
+        log(f"L: perf indisponível (kernel.perf_event_paranoid = {paranoid}); para liberar até reiniciar: "
+            "sudo sysctl -w kernel.perf_event_paranoid=2. Bloco pulado.")
+        return
+    perf, args = ["perf", "stat", "-x,", "-e", PERF_EV], dict(ESTRATEGIAS)
+    for nome in ("wiki-talk 72 h", "stackoverflow 24 h"):
+        v, t = VAR[nome], T1[nome]
+        configs = [(v, "par", args[r], p, max(300, int(3 * t / min(p, 8) + 120)), f"par_{r}_{v}_{p}t_perf", None,
+                    3600, perf) for p in (1, 16) for r in ("dynamic_1", "lpt", "tarefas_16")]
+        intercala("L", nome, configs, t, reps=1)
 
 
 def main():
@@ -508,7 +604,7 @@ def main():
         + (f"; só GPU em /{SO_GPU}/" if SO_GPU else "") + ")")
     for b in BLOCOS:
         {"A": bloco_a, "D": bloco_d, "G": bloco_g, "E": bloco_e, "F": bloco_f, "C": bloco_c,
-         "P": bloco_p, "Q": bloco_q, "B": bloco_b, "S": bloco_s}[b]()
+         "P": bloco_p, "Q": bloco_q, "B": bloco_b, "S": bloco_s, "M": bloco_m, "X": bloco_x, "L": bloco_l}[b]()
         log(f"bloco {b} concluído")
     log("bateria concluída")
 

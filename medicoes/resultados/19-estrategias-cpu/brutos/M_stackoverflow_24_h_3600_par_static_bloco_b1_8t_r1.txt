@@ -1,0 +1,68 @@
+/home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 86400 -bundles 1 -modo coarse -sched static -chunk 0 -n 8
+# cpus 0,1,2,3,4,5,6,7 env {}
+
+Leitura: 11.162 s (n=6024271, m=47903266)
+Contagem: 9.454 s (modo=coarse, n=8, sched=static, chunk=0, sort=0, delta=86400, poda=1, balde=3600, grupos=32425066, bundles=1, dp=4300685, prof_max=38, avanco=114022639, reverso=805406588)
+Balanceamento: t_min=3.002 s, t_avg=6.578 s, t_max=8.452 s, imbalance=1.285x, tarefas_doadas=0, lb_groups=0, lb_max_f1=0, lb_max_f2=0
+# cycle_size, num_of_cycles
+2, 12572271
+3, 527775
+4, 500562
+5, 419195
+6, 669763
+7, 761232
+8, 1132701
+9, 1366568
+10, 1839781
+11, 2283111
+12, 2932500
+13, 3429132
+14, 4370709
+15, 4644612
+16, 5693397
+17, 6482279
+18, 7151306
+19, 7603000
+20, 7350144
+21, 6803595
+22, 8459620
+23, 7330649
+24, 5036793
+25, 3432363
+26, 2727163
+27, 4475208
+28, 2786562
+29, 799992
+30, 589543
+31, 449418
+32, 300230
+33, 100078
+34, 153716
+35, 52512
+36, 5920
+37, 360
+38, 720
+Total, 115234480
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7 /home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 86400 -bundles 1 -modo coarse -sched static -chunk 0 -n 8"
+	User time (seconds): 62.18
+	System time (seconds): 2.94
+	Percent of CPU this job got: 313%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3078160
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2085472
+	Voluntary context switches: 44
+	Involuntary context switches: 267
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
