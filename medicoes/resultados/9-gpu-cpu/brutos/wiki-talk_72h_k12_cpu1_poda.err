@@ -1,0 +1,2 @@
+Leitura: 1.069 s (n=1140149, m=6100538)
+Contagem: 25.706 s (threads=1, k=12, delta=259200, poda=1, balde=3600, grupos=2687713, avanco=4699505047, reverso=394415267)

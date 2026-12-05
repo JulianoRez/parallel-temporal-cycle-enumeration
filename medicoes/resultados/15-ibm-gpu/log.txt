@@ -1,0 +1,27 @@
+2026-11-28 12:48:18 collegemsg 48 h r0 (aquecimento): ok | relógio 3.2 s | justo 3.011 s | visitas 16640398 (IBM -algo 9: 16640398) | passadas 1, refeitas 0 | maior busca 418 vértices | mais longa 2.840 s | <10% ocupadas 2.840 s
+2026-11-28 12:48:22 collegemsg 48 h r1: ok | relógio 3.1 s | justo 2.917 s | visitas 16640398 (IBM -algo 9: 16640398) | passadas 1, refeitas 0 | maior busca 418 vértices | mais longa 2.797 s | <10% ocupadas 2.797 s
+2026-11-28 12:48:25 collegemsg 48 h r2: ok | relógio 3.1 s | justo 2.944 s | visitas 16640398 (IBM -algo 9: 16640398) | passadas 1, refeitas 0 | maior busca 418 vértices | mais longa 2.821 s | <10% ocupadas 2.821 s
+2026-11-28 12:48:28 collegemsg 48 h r3: ok | relógio 3.1 s | justo 2.900 s | visitas 16640398 (IBM -algo 9: 16640398) | passadas 1, refeitas 0 | maior busca 418 vértices | mais longa 2.779 s | <10% ocupadas 2.778 s
+2026-11-28 12:48:31 collegemsg 48 h r4: ok | relógio 3.8 s | justo 3.593 s | visitas 16640398 (IBM -algo 9: 16640398) | passadas 1, refeitas 0 | maior busca 418 vértices | mais longa 3.472 s | <10% ocupadas 3.472 s
+2026-11-28 12:48:35 collegemsg 48 h r5: ok | relógio 3.5 s | justo 3.366 s | visitas 16640398 (IBM -algo 9: 16640398) | passadas 1, refeitas 0 | maior busca 418 vértices | mais longa 3.244 s | <10% ocupadas 3.244 s
+2026-11-28 12:48:35 collegemsg 48 h: mediana 2.944 s (5 rep.)
+2026-11-28 12:48:42 email-eu 72 h r0 (aquecimento): ok | relógio 7.2 s | justo 6.958 s | visitas 55251565 (IBM -algo 9: 55251565) | passadas 1, refeitas 0 | maior busca 507 vértices | mais longa 6.754 s | <10% ocupadas 6.036 s
+2026-11-28 12:48:49 email-eu 72 h r1: ok | relógio 7.3 s | justo 7.062 s | visitas 55251565 (IBM -algo 9: 55251565) | passadas 1, refeitas 0 | maior busca 507 vértices | mais longa 6.941 s | <10% ocupadas 6.142 s
+2026-11-28 12:48:57 email-eu 72 h r2: ok | relógio 8.0 s | justo 7.758 s | visitas 55251565 (IBM -algo 9: 55251565) | passadas 1, refeitas 0 | maior busca 507 vértices | mais longa 7.636 s | <10% ocupadas 6.837 s
+2026-11-28 12:49:06 email-eu 72 h r3: ok | relógio 8.7 s | justo 8.494 s | visitas 55251565 (IBM -algo 9: 55251565) | passadas 1, refeitas 0 | maior busca 507 vértices | mais longa 8.367 s | <10% ocupadas 7.567 s
+2026-11-28 12:49:13 email-eu 72 h r4: ok | relógio 7.2 s | justo 7.002 s | visitas 55251565 (IBM -algo 9: 55251565) | passadas 1, refeitas 0 | maior busca 507 vértices | mais longa 6.879 s | <10% ocupadas 6.075 s
+2026-11-28 12:49:21 email-eu 72 h r5: ok | relógio 7.2 s | justo 6.955 s | visitas 55251565 (IBM -algo 9: 55251565) | passadas 1, refeitas 0 | maior busca 507 vértices | mais longa 6.831 s | <10% ocupadas 6.032 s
+2026-11-28 12:49:21 email-eu 72 h: mediana 7.062 s (5 rep.)
+2026-11-28 12:49:33 aml-hi-medium 720 h r0 (aquecimento): ok | relógio 12.3 s | justo 7.186 s | visitas 237681315 (IBM -algo 9: 237681315) | passadas 4, refeitas 25928 | maior busca 292666 vértices | mais longa 4.795 s | <10% ocupadas 5.637 s
+2026-11-28 12:49:45 aml-hi-medium 720 h r1: ok | relógio 12.4 s | justo 7.201 s | visitas 237681315 (IBM -algo 9: 237681315) | passadas 4, refeitas 25928 | maior busca 292666 vértices | mais longa 4.785 s | <10% ocupadas 5.662 s
+2026-11-28 12:49:57 aml-hi-medium 720 h r2: ok | relógio 12.2 s | justo 7.111 s | visitas 237681315 (IBM -algo 9: 237681315) | passadas 4, refeitas 25928 | maior busca 292666 vértices | mais longa 4.612 s | <10% ocupadas 5.557 s
+2026-11-28 12:50:09 aml-hi-medium 720 h r3: ok | relógio 11.9 s | justo 6.809 s | visitas 237681315 (IBM -algo 9: 237681315) | passadas 4, refeitas 25928 | maior busca 292666 vértices | mais longa 4.510 s | <10% ocupadas 5.265 s
+2026-11-28 12:50:21 aml-hi-medium 720 h r4: ok | relógio 11.9 s | justo 6.831 s | visitas 237681315 (IBM -algo 9: 237681315) | passadas 4, refeitas 25928 | maior busca 292666 vértices | mais longa 4.508 s | <10% ocupadas 5.298 s
+2026-11-28 12:50:33 aml-hi-medium 720 h r5: ok | relógio 11.9 s | justo 6.885 s | visitas 237681315 (IBM -algo 9: 237681315) | passadas 4, refeitas 25928 | maior busca 292666 vértices | mais longa 4.514 s | <10% ocupadas 5.344 s
+2026-11-28 12:50:33 aml-hi-medium 720 h: mediana 6.885 s (5 rep.)
+2026-11-28 12:52:40 wiki-talk 72 h r0 (aquecimento): ok | relógio 126.5 s | justo 125.102 s | visitas 570358554 (IBM -algo 9: ?) | passadas 3, refeitas 195654 | maior busca 23971 vértices | mais longa 49.964 s | <10% ocupadas 39.346 s
+2026-11-28 12:54:46 wiki-talk 72 h r1: ok | relógio 126.6 s | justo 125.222 s | visitas 570358554 (IBM -algo 9: ?) | passadas 3, refeitas 195654 | maior busca 23971 vértices | mais longa 50.319 s | <10% ocupadas 39.059 s
+2026-11-28 12:56:54 wiki-talk 72 h r2: ok | relógio 127.4 s | justo 126.015 s | visitas 570358554 (IBM -algo 9: ?) | passadas 3, refeitas 195654 | maior busca 23971 vértices | mais longa 50.492 s | <10% ocupadas 39.855 s
+2026-11-28 12:59:07 wiki-talk 72 h r3: ok | relógio 132.8 s | justo 131.395 s | visitas 570358554 (IBM -algo 9: ?) | passadas 3, refeitas 195654 | maior busca 23971 vértices | mais longa 50.828 s | <10% ocupadas 43.209 s
+2026-11-28 12:59:07 wiki-talk 72 h: mediana 126.015 s (3 rep.)
+2026-11-28 13:12:28 pausado: medições feitas com o sequencial de 72 h rodando ao lado (exploratórias); refazer com a máquina ociosa

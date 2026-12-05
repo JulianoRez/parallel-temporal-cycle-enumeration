@@ -1,0 +1,339 @@
+=== 1 p1
+[p1_i2] Programação Paralela
+[p1_i3] Contagem paralela de ciclos temporais com uma poda estática e compartilhada
+[p1_i4] CPU com OpenMP e GPU com CUDA
+[p1_i6] Juliano Gomes de Rezende · Miguel Bertussi Carneiro Moreira
+=== 2 p2
+[p2_i2] Problema
+[p2_i3] Queremos contar todos os ciclos temporais simples de um grafo dentro de uma janela δ
+[p2_i4] Grafo dirigido; cada aresta (u, v, t) tem um instante t. Um ciclo temporal é uma sequência
+[p2_i5] (s, v1, t1), (v1, v2, t2), …, (vk−1, s, tk)
+[p2_i6] com vértices distintos e
+[p2_i7] t1 < t2 < ⋯ < tk ≤ t1 + δ
+[p2_i8] Saída: quantos ciclos há de cada tamanho k.
+[p2_i9] Aplicação: dinheiro que circula entre contas e volta à origem em pouco tempo é indício de lavagem.
+[p2_i10] s
+[p2_i11] a
+[p2_i12] b
+[p2_i13] c
+[p2_i14] d
+[p2_i20] 1
+[p2_i21] 2
+[p2_i22] 4
+[p2_i23] 3
+[p2_i24] 5
+[p2_i25] δ = 4: s → a → b → s, 1 < 2 < 4 ≤ 1 + δ
+[p2_i26] Definição de Kumar e Calders (PVLDB 2018). Arestas paralelas com instantes diferentes são ciclos diferentes.
+[p2_i27] 2
+=== 3 p3
+[p3_i2] Problema
+[p3_i3] Com a janela δ, o número de ciclos cresce mais de 10⁸ vezes: por isso contamos, sem listar
+[p3_i5] No stackoverflow, de 1,3 × 10⁷ ciclos com δ = 12 h para 3,1 × 10¹⁵ com δ = 72 h; no bitcoinotc, dobrar δ de 500 h para 1000 h multiplica os ciclos por mais de 300. Listar ciclo a ciclo é inviável: o programa devolve quantos há de cada tamanho.
+[p3_i6] Grafos sx-stackoverflow, wiki-talk-temporal e bitcoin-otc (SNAP).
+[p3_i7] 3
+=== 4 pseqg
+[pg4_i2] Sequencial
+[pg4_i3] O algoritmo sequencial: uma DFS por aresta inicial, com uma poda que a própria busca escreve e desfaz
+[pg4_i4] Uma DFS por aresta inicial (s, v, t₁): instantes crescentes até t₁ + δ, sem repetir vértice. Voltar a s conta um ciclo.
+[pg4_i10] s
+[pg4_i11] a
+[pg4_i12] b
+[pg4_i13] c
+[pg4_i14] d
+[pg4_i20] 1
+[pg4_i21] 2
+[pg4_i22] 4
+[pg4_i23] 3
+[pg4_i24] 5
+[pg4_i26] inútil a partir de 3
+[pg4_i29] inútil a partir de 5
+[pg4_i30] Exemplo do slide 2, δ = 4, aresta inicial (s, a, 1). Algoritmo de Kumar e Calders (PVLDB 2018).
+[pg4_i31] 4
+[pg4_i4b] A poda é aprendida: ao sair de um beco, a busca anota a partir de que instante aquele vértice é inútil.
+[pg4_i4c] Se o caminho muda, listas de desbloqueio apagam essas anotações.
+[pg4_i4d] Esse estado muda a cada passo e pertence a uma busca: dividir a busca exige copiá-lo.
+=== 5 p5
+[p5_i2] Método
+[p5_i3] Para poder dividir qualquer busca, a poda sai da DFS: R∞, um limite calculado uma vez por grupo
+[p5_i4] Grupo = arestas iniciais com a mesma origem s e t₁ no mesmo balde de 1 hora. Janela do grupo: (lo, T], com lo = menor t₁ e T = maior t₁ + δ.
+[p5_i5] R∞(x) = max { t′ : x ⇝ s saindo de x em t′ }
+[p5_i6] ⇝: passeio com instantes crescentes em (lo, T], vértices podem repetir; R∞(x) = −∞ se não há volta.
+[p5_i7] Lema. Se R∞(w) ≤ t, a aresta (u, w, t) não leva a nenhum ciclo do grupo.
+[p5_i8] Prova: fechar o ciclo exige sair de w depois de t e chegar a s até T; esse passeio daria R∞(w) > t.
+[p5_i9] Cálculo: BFS reversa a partir de s, com rótulos que só crescem, até o ponto fixo.
+[p5_i10] s
+[p5_i11] a
+[p5_i12] b
+[p5_i13] c
+[p5_i14] d
+[p5_i20] 1
+[p5_i21] 2
+[p5_i22] 4
+[p5_i23] 3
+[p5_i24] 5
+[p5_i25] R∞(a) = 2
+[p5_i26] R∞(c) = −∞
+[p5_i27] R∞(b) = 4
+[p5_i28] podada
+[p5_i29] nunca visitado
+[p5_i30] Exemplo do slide 2, δ = 4, grupo da aresta inicial (s, a, 1): janela (1, 5].
+[p5_i31] 5
+=== 6 p6
+[p6_i2] Método
+[p6_i3] Por ser estático e só lido, R∞ deixa as buscas independentes; a poda do sequencial não
+|  | Poda do sequencial | R∞ (nossa poda)
+| Informação de poda | tempos de fechamento e listas de desbloqueio | R∞(x) de cada vértice, por grupo
+| Quando muda | a cada passo da DFS | nunca: é calculado antes das buscas do grupo
+| Quem acessa | só a busca dona, com escrita | todas as buscas do grupo, só leitura
+| Dividir uma busca | exige copiar ou sincronizar o estado | basta entregar um pedaço da pilha
+| Força da poda | considera o caminho atual | ignora o caminho: limite mais frouxo
+[p6_i6] 6
+=== 7 p7
+[p7_i2] Avaliação
+[p7_i3] Metodologia: uma máquina, 16 instâncias e speedup sobre o nosso sequencial, já com R∞
+[p7_i4] Plataforma
+[p7_i5] Ryzen 7 7800X3D: 8 núcleos, 16 threads com SMT, 96 MB de L3 / RTX 4070 com 12 GB / g++ -O3 -march=native; CUDA 12.9 / máquina ociosa; CPU e GPU medidas em separado
+[p7_i6] Instâncias
+[p7_i7] 11 grafos reais (SNAP, KONECT) e 1 sintético de antilavagem (AML): 16 pares (grafo, δ) / redes grandes: stackoverflow (48 milhões de arestas) e wiki-talk / trabalho concentrado em poucas buscas longas: bitcoinotc e higgs / aml: quase todo o tempo vai para a BFS reversa
+[p7_i8] Linha de base
+[p7_i9] T₁ = nosso sequencial já com R∞, não o algoritmo antigo: o mais rápido de três programas, por instância / o paralelo com 1 thread é 3% a 12% mais lento que T₁ / S(p) = T₁ / T(p); mediana de 3 execuções, amplitude abaixo de 5% / tempo de contagem; na GPU, cópia + contagem
+[p7_i10] A leitura do arquivo fica de fora da contagem e aparece à parte no slide de limites.
+[p7_i11] 7
+=== 8 p8
+[p8_i2] Avaliação
+[p8_i3] Corretude: o mesmo histograma em todas as versões, inclusive nos caminhos raros que forçamos de propósito
+[p8_i4] Mesmo resultado em todas as versões
+[p8_i5] 1.432 execuções dos nossos 4 programas, em 18 instâncias, sempre com o mesmo histograma. Conferido também contra implementações do algoritmo original: 234 grafos sintéticos e 10 instâncias reais.
+[p8_i6] Estresse na GPU
+[p8_i7] Forçamos a GPU a repartir toda busca e a estourar o prazo de cada lançamento: isso pegou um bug nosso no repasse de tarefas, já corrigido.
+[p8_i12] Testes automáticos: 3 × 78 grafos sintéticos, estresse da GPU e mutação.
+[p8_i13] 8
+[p8_mut_tit] Erros inseridos de propósito
+[p8_mut_txt] 5 erros de uma linha no código (tempos, janela, visitados, poda e arestas paralelas): os testes pegaram todos.
+=== 9 palgo
+[pal_i2] Avaliação
+[pal_i3] Ganho do algoritmo em 1 thread: 11× na mediana, mas uma thread ainda não basta
+[pal_i5] Sequencial original ÷ nosso (T₁), os dois em 1 thread e com o mesmo histograma; passos = arestas examinadas, incluindo a BFS reversa. Mediana: 10,8×. Os dois maiores ganhos vêm de grafos em que quase nada volta à origem; no aml, R∞ examina 10× mais arestas e ainda ganha 1,3×.
+[pal_i6] Contra a variante do original com pré-filtro, onde ela cabe na memória (wiki-talk de 1 h a 24 h, stackoverflow 12 h): 20× a 28×.
+[pal_i7] 9
+[pal_ponte] Uma thread ainda não basta: no stackoverflow, o nosso sequencial vai de 15 s com δ = 12 h a 5 h 31 min com δ = 72 h.
+=== 10 p10
+[p10_i2] CPU · OpenMP
+[p10_i3] CPU: quando alguma thread fica ociosa, a busca em andamento doa subárvores da sua DFS
+[p10_i23] DFS de uma aresta inicial
+[p10_i24] thread 0
+[p10_i25] thread 1 (doada)
+[p10_i26] thread 2 (doada)
+[p10_i27] Grupos em lotes de 16, na ordem em que estão na memória, para manter a localidade. / A cada 128 passos, a DFS verifica se há thread ociosa; se houver, o nível mais raso da pilha vira omp task. / R∞ é só lido: a poda não usa trava.
+[p10_i28] Implementação da CPU paralela: Miguel.
+[p10_i29] Tarefas dentro de omp taskgroup por grupo; linhas tracejadas = subárvores doadas.
+[p10_i30] 10
+=== 11 p11
+[p11_i2] CPU · OpenMP
+[p11_i3] Sem doação, um único grupo pesado prende uma thread e o speedup para em 3,5×; com doação, chega a 9,7×
+[p11_i5] bitcoinotc, δ = 1000 h. Desbalanceamento = tempo ativo da thread mais lenta ÷ média, com 16 threads. A doação é adaptativa: cerca de 21 mil subárvores doadas aqui e nenhuma no wiki-talk, no stackoverflow e no aml, que já se equilibram só com os grupos.
+[p11_i6] 11
+=== 12 p12
+[p12_i2] CPU · OpenMP
+[p12_i3] Escalabilidade forte: eficiência de 71% a 90% em 8 núcleos; o SMT acrescenta de 6% a 42%
+[p12_i5] Threads 1 a 8 em núcleos distintos; 9 a 16 nos irmãos SMT. Fração serial estimada por Karp–Flatt com 8 threads: 1,6% a 5,7%. O stackoverflow fica abaixo porque monta seus 32 milhões de grupos em série (1,07 s).
+[p12_i6] 12
+=== 13 plitv
+[pli_i2] CPU · literatura
+[pli_i3] Comparação com a literatura: no paralelismo, ficamos no patamar da IBM; a vantagem de tempo vem do algoritmo
+| Instância | Tempo IBM 16 threads | Tempo nosso 16 threads | Speedup IBM 16 threads | Speedup nosso 16 threads
+| aml 720 h | 9,6 s | 5,3 s | 4,9× | 7,0×
+| higgs 72 h | 1 min 31 s | 15,8 s | 9,3× | 8,2×
+| collegemsg 48 h | 0,96 s | 0,11 s | 8,5× | 9,1×
+| email-eu 72 h | 4,9 s | 0,50 s | 9,8× | 8,8×
+| bitcoinotc 1000 h | 4 min 38 s | 17,9 s | 6,9× | 9,7×
+| wiki-talk 72 h | 1 min 31 s | 1,0 s | 11,2× | 9,2×
+| stackoverflow 24 h | 12 min 2 s | 5,9 s | 11,1× | 7,7×
+[pli_i6] 13
+[pli_leg] Mesma máquina, 16 threads e mesmo histograma; cada speedup é sobre o próprio sequencial. A diferença de tempo vem do ganho do algoritmo (slide 9). IBM: implementação paralela de Blanuša, Atasu e Ienne (ACM TOPC 2023). Na GPU, não encontramos contagem exata de ciclos temporais publicada para comparar.
+=== 14 pg_disputa
+[pd_rotulo] CPU e GPU · disputa
+[pd_titulo] Contenção: na CPU, pegar 16 grupos por vez basta; na GPU, de 0,006% a 4,6% dos atomicMax perdem a disputa
+[pd_legenda] CPU: o fetch_add da fila nunca falha; 16 grupos por vez tiram 25% do stackoverflow (7,9 → 6,0 s), e alinhar os atômicos não muda nada (6,02 → 5,98 s). GPU: lote maior piora (1,48 → 1,56 s no stackoverflow); quem perde o atomicMax na BFS reversa só descarta o rótulo.
+[pd_numero] 14
+=== 15 p14
+[p14_i2] GPU · CUDA
+[p14_i3] GPU: cada warp executa uma DFS, e suas 32 lanes avaliam 32 arestas de saída por passo
+[p14_i4] Passo da DFS no vértice u, com chegada no instante a: as próximas 32 arestas (u, w, t) com t > a, uma por lane
+[p14_i38] w = s: conta o ciclo
+[p14_i40] candidata: R∞(w) > t e w fora do caminho
+[p14_i42] podada
+[p14_i43] Descida
+[p14_i44] A warp segue a primeira candidata; as outras ficam numa máscara de 32 bits para o retrocesso.
+[p14_i45] Vértice no caminho
+[p14_i46] Tabela hash por warp em memória compartilhada; a remoção segue a ordem da pilha.
+[p14_i47] R∞ na GPU
+[p14_i48] BFS reversa feita pelo próprio bloco ou warp, num vetor denso com um rótulo por vértice.
+[p14_i49] Topo da pilha em registradores; o resto na memória global.
+[p14_i50] 15
+=== 16 p15
+[p15_i2] GPU · CUDA
+[p15_i3] Balanceamento na GPU: grupos que estouram o orçamento viram tarefas redistribuídas em ondas
+[p15_i5] Fase 1: um grupo por vaga
+[p15_i6] Vaga = um bloco de 4 warps ou uma warp, escolhido nos 4 primeiros lançamentos.
+[p15_i7] Cada vaga pega o próximo grupo da fila: BFS reversa, depois a DFS das arestas iniciais.
+[p15_i8] mais de 32.768 passos ou de 100 ms
+[p15_i11] Fase 2: ondas
+[p15_i12] As pilhas do grupo que estourou viram tarefas para todas as warps da GPU.
+[p15_i13] Quando 1/4 das warps fica ocioso, a onda termina e as pilhas vivas são refatiadas.
+[p15_i14] No stackoverflow com δ = 66 h, 120.645 grupos estouraram e foram repartidos em 7.993 ondas.
+[p15_i15] Sem o orçamento de passos: até 1,27× mais lento (wiki-talk 72 h).
+[p15_i16] Bloco ou warp, escolha automática: no máximo 1,19× do melhor modo fixo; errar o modo custa até 1,43×.
+[p15_i17] Cada lançamento tem um prazo, medido pelo relógio da GPU: com o monitor ligado, o driver derruba kernels longos.
+[p15_i18] 16
+=== 17 p16
+[p16_i2] GPU · CUDA
+[p16_i3] Perfil: nas instâncias pesadas, as ondas da fase 2 ocupam de 73% a 99,9% do tempo da GPU
+[p16_i5] Medido com contadores de perfil, numa compilação à parte. Lanes ativas = fração das 32 lanes com aresta a avaliar em cada passo: de 14% a 54%. Janelas curtas de arestas deixam a warp ociosa; é a ineficiência mais visível que sobra.
+[p16_i6] 17
+=== 18 pg_escala
+[pe_rotulo] GPU · CUDA
+[pe_titulo] Escala na GPU: o tempo cai quase na proporção das vagas até a placa saturar, perto de 512
+[pe_legenda] Fase 1: o wiki-talk satura perto de 512 vagas; o stackoverflow para em ~455, limitado pela memória das tabelas R∞; o aml rende mais com 64 blocos (4,9 s com a cópia, contra 5,3 s dos 16 threads) e piora com 230 (6,9 s). Fase 2: 8× mais blocos, bitcoinotc 5,2× mais rápido.
+[pe_numero] 18
+=== 19 p17
+[p17_i2] Resultados
+[p17_i3] Quanto maior a janela, maior a vantagem da GPU: de 2,1× a 3,9× sobre os 16 threads
+[p17_i5] Tempo de contagem, escala log; na GPU, cópia + contagem. Com δ = 72 h, 3,1 × 10¹⁵ ciclos: 5 h 31 min em 1 thread, 38 min 38 s com 16 threads e 9 min 52 s na GPU.
+[p17_i6] stackoverflow, 48 milhões de arestas.
+[p17_i7] 19
+=== 20 p18
+[p18_i2] Resultados
+[p18_i3] Limites: pouco trabalho, BFS reversa dominante e a leitura sequencial do arquivo
+| Limite | Evidência medida | Saída
+| Pouco trabalho | collegemsg 48 h: 0,11 s com 16 threads, 0,20 s na GPU. wiki-talk 1 h: a cópia (0,26 s) custa mais que a contagem (0,04 s) | escolher CPU ou GPU pelo tamanho da instância
+| BFS reversa domina | aml 720 h: 8,7 bilhões de arestas no reverso contra 3,7 milhões na DFS; 5,30 s com 16 threads, 6,72 s na GPU | balde do tamanho de δ, já medido: 0,71 s com 16 threads e 1,45 s na GPU, com a cópia
+| Leitura sequencial | stackoverflow 24 h: 11,0 s para ler 1,2 GB. Ponta a ponta, a GPU cai de 22× para 4,4× sobre T₁ | ler o arquivo e montar o grafo em paralelo (lei de Amdahl)
+[p18_i5] Das 16 instâncias medidas, a GPU é a mais rápida em 14; as exceções são o collegemsg e o aml. Nas instâncias longas a leitura some: no stackoverflow com δ = 72 h, é 1,8% do tempo da GPU.
+[p18_i6] aml-hi-medium: transações sintéticas para antilavagem (Altman et al., NeurIPS 2023).
+[p18_i7] 20
+=== 21 p19
+[p19_i2] Resultados
+[p19_i3] O que não funcionou, e o que cada tentativa ensinou
+| Tentativa | Medido | Por quê
+| GPU v1: fronteira nível a nível, como numa BFS paralela | só 1,03× a 1,27× sobre os 16 threads; no aml, 87 s contra 5,3 s | 160 a 340 mil fronteiras estreitas, cada uma com lançamento e sincronização
+| Dois caminhos por warp (meia warp cada) | as lanes ativas quase dobram, mas o bitcoinotc vai de 10,0 s para 13,7 s | os dois caminhos divergem e a tabela hash dobra a memória compartilhada
+| 8 blocos por SM, contando arestas paralelas em bloco | higgs: 7,5 s, contra 4,8 s com 6 blocos | a conta das arestas paralelas derrama registradores
+[p19_i5] Cada linha virou uma decisão do desenho final: DFS por warp, um caminho por warp e 6 blocos por SM quando as arestas paralelas são agrupadas.
+[p19_i6] GPU v1 e dois caminhos por warp: bateria final e testes da GPU, nesta máquina.
+[p19_i7] 21
+=== 22 p20
+[p20_i2] Resultados
+[p20_i3] De 2 min 53 s a 9,6 s: quanto rendeu cada decisão de paralelismo
+[p20_i5] bitcoinotc, δ = 1000 h, a partir do nosso sequencial (T₁). Dividir os grupos entre 16 threads rende 3,5×; doar subárvores, mais 2,8×; a GPU, mais 1,9×. Total: 18×.
+[p20_i6] 22
+=== 23 p21
+[p21_i2] Conclusão
+[p21_i3] Lição central: em busca exponencial, o que paraleliza é o estado da poda, não o laço
+[p21_i4] Uma poda estática e compartilhada deixa cada busca divisível, sem trava e sem copiar estado. / Balanceamento dinâmico é obrigatório: um único grupo pode segurar uma thread inteira (3,5× → 9,7×), e uma única busca, a GPU inteira. / Na GPU, o limite não é aritmética, é ocupação: só 14% a 54% das lanes trabalham em cada passo.
+[p21_i5] Próximos passos
+[p21_i6] Ler o arquivo em paralelo; escolher o balde por instância; formalizar a exatidão e construir o caso em que a poda dinâmica vence; medir em servidores maiores.
+[p21_i9] Obrigado. Perguntas?
+[p21_i10] 23
+=== 24 p23
+[p23_i2] Reserva
+[p23_i3] Tempos medidos (1 de 2): a GPU é a mais rápida em 14 das 16 instâncias
+| Instância | nosso, 1 thread | nosso, 16 threads | nossa GPU
+| wiki-talk, δ = 72 h | 9,4 s | 1,0 s | 0,65 s
+| bitcoinotc, δ = 1000 h | 2 min 53 s | 18,1 s | 9,6 s
+| bitcoinalpha, δ = 3000 h | 5 min 49 s | 38,6 s | 19,4 s
+| stackoverflow, δ = 24 h | 47,7 s | 6,0 s | 2,1 s
+| stackoverflow, δ = 66 h | 1 h 16 min | 8 min 31 s | 2 min 25 s
+| stackoverflow, δ = 72 h | 5 h 31 min | 38 min 38 s | 9 min 52 s
+| wiki-talk, δ = 144 h | 7 min 13 s | 51,1 s | 16,5 s
+| superuser, δ = 168 h | 17 min 38 s | 2 min 5 s | 32,2 s
+[p23_i5] “nosso, 1 thread” é a medição da bateria final; nos slides principais, T₁ é o melhor de três sequenciais da bateria de análise (diferença de até 5%).
+[p23_i6] 24
+=== 25 p24
+[p24_i2] Reserva
+[p24_i3] Tempos medidos (2 de 2): os 16 threads vencem a GPU só no collegemsg e no aml
+| Instância | nosso, 1 thread | nosso, 16 threads | nossa GPU
+| nlwiki, δ = 1000 s | 16 min 20 s | 2 min 9 s | 47,4 s
+| mathoverflow, δ = 288 h | 14 min 3 s | 1 min 39 s | 25,5 s
+| askubuntu, δ = 336 h | 7 min 4 s | 50,5 s | 14,6 s
+| higgs, δ = 72 h | 2 min 16 s | 16,0 s | 4,3 s
+| email-eu, δ = 144 h | 5 min 56 s | 40,7 s | 12,0 s
+| email-eu, δ = 72 h | 4,5 s | 0,50 s | 0,40 s
+| collegemsg, δ = 48 h | 1,0 s | 0,11 s | 0,20 s
+| aml-hi-medium, δ = 720 h | 35,9 s | 5,3 s | 6,7 s
+[p24_i5] Linhas destacadas: as duas instâncias em que a CPU com 16 threads vence a GPU.
+[p24_i6] 25
+=== 26 p25
+[p25_i2] Reserva
+[p25_i3] Linha de base: os três sequenciais fazem o mesmo trabalho, e T₁ é o mais rápido de cada linha
+| Instância | sequencial.cpp | paralelo.cpp, 1 thread | kdfs, 1 thread | paralelo 1t ÷ T₁
+| collegemsg 48 h | 0,97 s | 1,03 s | 0,99 s | 1,07×
+| email-eu 72 h | 4,41 s | 4,64 s | 4,55 s | 1,05×
+| wiki-talk 72 h | 9,29 s | 9,43 s | 9,19 s | 1,03×
+| aml-hi-medium 720 h | 38,6 s | 40,2 s | 36,9 s | 1,09×
+| stackoverflow 24 h | 45,8 s | 48,6 s | 47,2 s | 1,06×
+| higgs 72 h | 2 min 10 s | 2 min 17 s | 2 min 16 s | 1,06×
+| bitcoinotc 1000 h | 2 min 53 s | 3 min 13 s | 2 min 55 s | 1,12×
+| nlwiki 1000 s | 19 min 6 s | 18 min 17 s | 16 min 29 s | 1,11×
+[p25_i5] Todos no núcleo 0, com os mesmos contadores de trabalho (arestas examinadas no avanço e no reverso). Usar o paralelo com 1 thread como base inflaria os speedups em 3% a 12%.
+[p25_i6] 26
+=== 27 pg_perfcpu
+[pc_rotulo] Reserva
+[pc_titulo] Perfil com 1 thread: em três instâncias, de 68% a 81% do tempo vai para a BFS reversa que monta R∞
+[pc_legenda] E1: contador de ciclos (rdtsc) em cada etapa, 1 thread no núcleo 0, com a leitura do arquivo. No higgs e no bitcoinotc, 99% ou mais é a busca. A conta das arestas paralelas fica dentro da busca.
+[pc_numero] 27
+=== 28 p26
+[p26_i2] Reserva
+[p26_i3] Escalonamentos testados: só as tarefas com doação ficam balanceadas em todas as instâncias
+| Instância | static | guided | dynamic | tarefas (doação)
+| wiki-talk 72 h | 6,75× (1,04) | 7,65× (1,34) | 7,42× (1,00) | 9,05× (1,00)
+| stackoverflow 24 h | 5,16× (1,07) | 6,65× (1,24) | 5,99× (1,00) | 7,64× (1,00)
+| higgs 72 h | 3,46× (2,89) | 1,84× (7,37) | 5,26× (1,75) | 8,13× (1,02)
+| aml-hi-medium 720 h | 6,40× (1,03) | 5,63× (1,44) | 6,39× (1,00) | 6,92× (1,00)
+| bitcoinotc 1000 h | 3,37× (3,51) | 1,57× (8,41) | 3,52× (3,21) | 9,65× (1,00)
+[p26_i5] E2, nesta máquina: speedup com 16 threads sobre T₁ e, entre parênteses, o desbalanceamento (tempo ativo da thread mais lenta ÷ média). static, guided e dynamic só repartem os grupos; as tarefas também doam subárvores.
+[p26_i6] 28
+=== 29 p27
+[p27_i2] Reserva
+[p27_i3] Contar arestas paralelas em bloco rende até 51× na CPU e 93× na GPU
+[p27_i4] Arestas paralelas u → w andam juntas na DFS: só a primeira depois da chegada entra no caminho, e ao fechar o ciclo uma programação dinâmica conta as combinações de instantes crescentes.
+| Instância | ganho na CPU (16 threads) | ganho na GPU
+| email-eu 72 h | 51,4× | 40,9×
+| higgs 72 h | mais de 38× | 93,1×
+| wiki-talk 72 h | 3,68× | 4,20×
+| stackoverflow 24 h | 1,06× | 1,39×
+| aml-hi-medium 720 h | 1,00× | 1,12×
+| bitcoinotc 1000 h | 0,82× | 0,71×
+| bitcoinalpha 3000 h | 0,81× | 0,69×
+[p27_i6] Ganho = tempo sem agrupar ÷ tempo agrupando. Nos bitcoins não há arestas paralelas e o agrupamento só custa; eles rodam sem ele.
+[p27_i7] 29
+=== 30 p28
+[p28_i2] Reserva
+[p28_i3] O tamanho do balde troca BFS reversa por DFS; no aml, balde = δ deixa a GPU 6× mais rápida
+| balde (aml-hi-medium 720 h) | arestas na BFS reversa | 16 threads | GPU
+| 1 min | 19,7 bilhões | 11,7 s | 13,8 s
+| 10 min | 15,3 bilhões | 9,29 s | 10,7 s
+| 1 h, o padrão | 8,7 bilhões | 5,40 s | 6,12 s
+| 4 h | 7,8 bilhões | 4,93 s | 5,47 s
+| 1 dia | 4,9 bilhões | 3,14 s | 3,43 s
+| δ = 720 h | 1,3 bilhão | 0,71 s | 0,98 s
+[p28_i5] Balde menor deixa R∞ mais justo, mas repete mais BFS reversas. O melhor balde depende da instância: 1 dia no wiki-talk 72 h, 4 h no stackoverflow 24 h; no bitcoinotc, 1 h fica a menos de 2% do melhor. Só tempo de contagem.
+[p28_i6] 30
+=== 31 p29
+[p29_i2] Reserva
+[p29_i3] Ablações da GPU: escolher bloco ou warp por instância evita perdas de até 1,43×
+| Instância | auto (tempo) | só bloco | só warp | sem orçamento | sem orçamento, prazo 1 s
+| wiki-talk 72 h | 0,44 s | 1,26× | 0,84× | 1,27× | 1,12×
+| stackoverflow 24 h | 1,48 s | 1,43× | 0,95× | 1,03× | 1,10×
+| aml-hi-medium 720 h | 6,09 s | 0,99× | 1,36× | 1,00× | 1,08×
+| bitcoinotc 1000 h | 9,54 s | 1,00× | 1,00× | 1,02× | 1,11×
+| nlwiki 1000 s | 46,9 s | 1,00× | 1,00× | 1,00× | 1,02×
+| email-eu 144 h | 11,7 s | 1,06× | 0,99× | 1,00× | 1,28×
+| higgs 72 h | 4,19 s | 1,00× | 1,01× | 1,03× | 1,19×
+[p29_i5] Tempo de contagem da GPU (mediana). Demais colunas: tempo ÷ tempo do auto; acima de 1, pior que o auto. No wiki-talk, a amostragem do auto pesa numa instância de menos de meio segundo.
+[p29_i6] 31
+=== 32 p30
+[p30_i2] Reserva
+[p30_i3] No wiki-talk, a GPU só passa os 16 threads a partir de δ = 72 h
+[p30_i5] Com janelas pequenas, a cópia para a GPU (cerca de 0,26 s) domina. Com 144 h, a GPU é 3,1× mais rápida que os 16 threads. wiki-talk: 6,1 milhões de arestas.
+[p30_i6] 32

@@ -1,0 +1,62 @@
+/home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 259200
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 env {}
+
+Grafo: n = 1140149 (ativos 1094018), m = 6100538 | k = 0 (todos os ciclos), delta = 259200 s | modo dfs, poda 1, balde 3600
+Tempo leitura: 1.163 s | copia para a GPU: 0.196 s | contagem: 1.740 s (fase 1 0.519 s, fase 2 1.220 s)
+Contadores: grupos=2687713, bundles=0, prof_max=27, avanco=13759458437, reverso=398899470, rotulos=122992647, dp=0
+BFS reversa: rodadas 11792680 (4.39 por grupo), vértices na fronteira 135072235 (11.5 por rodada)
+Arestas examinadas no avanço: 13759458437 (7.91 G/s) | lanes ativas 0.0% | passos 2385424397 | sementes 0
+Fase 1 auto → warp: vagas S = 1274, S2 = 1274 (5.4 MB cada), lançamentos 5, ociosidade 27.6% | fase 2: drenagens 1, grupos quentes 4235, tarefas iniciais 37339, lotes 4, ondas 135 (sem fatiar 111), tarefas pegas 662018, reverso recalculado 6788092
+Preparação: init CUDA 0.127 s | compactação 0.010 s | grupos 0.029 s | subida 0.010 s | alocação 0.019 s (16 threads no host, lote de grupos 1)
+Memória da GPU em uso: 8.93 GB de 12.43 GB
+# cycle_size, num_of_cycles
+2, 3163599
+3, 1317524
+4, 1482526
+5, 1775798
+6, 2889490
+7, 4559836
+8, 7360177
+9, 10835297
+10, 14074280
+11, 16880012
+12, 21349371
+13, 22296335
+14, 22312869
+15, 22925164
+16, 21448188
+17, 21654494
+18, 12491176
+19, 8039373
+20, 6776078
+21, 3486761
+22, 572156
+23, 114994
+24, 30812
+25, 9632
+26, 576
+27, 192
+Total, 227846710
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 259200"
+	User time (seconds): 3.18
+	System time (seconds): 0.48
+	Percent of CPU this job got: 114%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 399976
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 205242
+	Voluntary context switches: 158
+	Involuntary context switches: 130
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

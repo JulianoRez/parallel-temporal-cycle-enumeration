@@ -1,0 +1,97 @@
+\section{Resultados}
+
+\begin{table}[t]
+\centering
+\caption{As 16 instâncias: tempos de contagem (mediana); GPU = preparação + cópia + contagem; IBM 1t = melhor
+sequencial medido da IBM. $^\dagger$\,$T_1$ de uma só versão sequencial. $^\ddagger$\,Binário original da IBM (no
+wiki-talk 144\,h, total errado; o tempo vale como estimativa). $>$: passou do limite de tempo. ---: não medido.}
+\label{tab:instancias}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\input{tabelas/tab1_instancias}
+\end{table}
+
+\subsection{Ganho do algoritmo e comparação com a literatura}
+\label{sec:res-alg}
+
+Para separar o ganho do algoritmo do ganho do paralelismo, comparamos em 1 thread o nosso $T_1$ com o mais rápido dos programas da IBM que medimos em cada instância (coluna IBM 1t da Tabela~\ref{tab:instancias}), em geral o 2SCENT. Na mediana das 7 instâncias com IBM 1t e sem $^\dagger$, o nosso é 10,8\x{} mais rápido, de 1,3\x{} no aml a 175\x{} no stackoverflow (24\,h). O
+ganho é maior quando quase nenhum caminho volta à origem. Para cada aresta que examinamos, um porte do código da IBM com as mesmas visitas dá 245 passos (testes de aresta e de desbloqueio) no wiki-talk e 1.569 no stackoverflow. No aml, quase
+todo o nosso custo está na busca reversa (Seção~\ref{sec:poda}), que examina 10 vezes mais arestas do que a IBM dá
+passos. Com 16 threads, cada código acelera sobre o próprio sequencial de modo parecido (de 4,9\x{} a 11,1\x{} na
+IBM e de 7,0\x{} a 9,6\x{} no nosso), e por isso a vantagem em tempo, de 1,8\x{} no aml a 121\x{} no stackoverflow,
+vem do algoritmo.
+
+\subsection{CPU: escala, balanceamento e contenção}
+\label{sec:res-cpu}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_escala}
+\caption{Escalabilidade forte da versão OpenMP sobre $T_1$ (fundo cinza: SMT).  Tracejado: o bitcoinotc com um grupo por vez para em 3,5\x{}.}
+\label{fig:escala}
+\end{figure}
+
+Com 8 threads, uma por núcleo, a eficiência vai de 71\% (stackoverflow) a 90\% (higgs), e a fração serial de
+Karp--Flatt~\cite{karp1990}, calculada só até 8 threads, vai de 1,6\% a 5,7\% (Figura~\ref{fig:escala}). O SMT, que divide cada núcleo entre duas threads, acrescenta de 6\% (aml) a 42\% (bitcoinotc), e por isso
+os até 9,7\x{} com 16 threads em 8 núcleos não são superlineares. Ainda não medimos com contadores de hardware a causa dessa variação. O stackoverflow fica abaixo porque monta em série os seus 32 milhões de grupos e inicializa
+os vetores de cada thread, e com 16 threads 1,07\,s dos 5,95\,s ficam fora da busca paralela.
+
+% Tabela 2 inteira (com a legenda) em tabelas/tab2_estrategias.tex, gerada a partir das medições
+\input{tabelas/tab2_estrategias}
+
+Distribuir grupos inteiros funciona quando os grupos são parecidos e falha quando um deles domina
+(Tabela~\ref{tab:estrategias}, com 14 estratégias medidas em 7 instâncias). Nas instâncias equilibradas (wiki-talk,
+stackoverflow e aml), vence \texttt{dynamic} com lote 256, e a doação fica no máximo 1,07\x{} atrás. No bitcoinotc,
+sem doação, a thread mais carregada trabalha de 3,1 a 8,5 vezes a média e o speedup não passa de 3,6\x{}. Com doação,
+o desbalanceamento cai para 1,01 e o speedup sobe para 9,6\x{}. No higgs, a doação alcança 8,2\x{}, contra 5,8\x{} da
+melhor opção sem doação (lote 64). A doação se ajusta sozinha à instância, com 25.441 subárvores doadas no bitcoinotc,
+15.666 no higgs e nenhuma nas equilibradas. O principal ponto de disputa é a fila de grupos. No stackoverflow, com 32 milhões de grupos, a
+contagem leva 7,9\,s com um \texttt{fetch\_add} por grupo e 6,0\,s com lotes de 16.
+
+\subsection{GPU}
+\label{sec:res-gpu}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_gpu}
+\caption{(a) Stackoverflow conforme a janela $\delta$: a vantagem da GPU sobre as 16 threads vai de 2,1\x{} (12\,h) a
+3,9\x{} (72\,h). (b) Tempo da GPU em cada fase e lanes com aresta a examinar por passo (perfil instrumentado).}
+\label{fig:gpu}
+\end{figure}
+
+A GPU é mais rápida que as 16 threads em 14 das 16 instâncias, por 1,25\x{} a 3,92\x{} (Tabela~\ref{tab:instancias}).
+Ela perde no collegemsg (0,52\x{}), em que a CPU conta em 0,11\,s e a cópia pesa mais, e no aml (0,79\x{}), dominado
+pela busca reversa. A vantagem cresce com a janela (Figura~\ref{fig:gpu}a). Com $\delta=72$\,h, os $3{,}1\cdot10^{15}$
+ciclos do stackoverflow levam 5\,h\,31\,min em 1 thread, 38\,min\,38\,s com 16 threads e 9\,min\,52\,s na GPU.
+
+\begin{table}[t]
+\centering
+\caption{Nsight Compute na fase 1 (bloco e warp) e nas ondas, faixa entre lançamentos; instruções de thread por byte
+da DRAM; esperas em ciclos/instrução; $^*$\,modo bloco (no warp, até 1). Lanes exec. inclui todas as instruções.}
+\label{tab:ncu}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\input{tabelas/tab3_ncu}
+\end{table}
+
+O perfil do sequencial e da GPU (Tabela~\ref{tab:ncu}) mostra dois regimes. No wiki-talk, no stackoverflow (24\,h) e
+no aml, calcular e limpar \Rinf\ leva de 78\% a 99\% do sequencial, e a GPU fica quase toda na fase 1. No bitcoinotc e no
+higgs, a busca em profundidade leva mais de 99\%, e nas instâncias pesadas as ondas da fase 2 ocupam de 73\% a 99,9\%
+da contagem na GPU (Figura~\ref{fig:gpu}b). Os kernels perfilados não executam ponto flutuante nem passam de 26,1\% da
+banda da DRAM. A fase 1 é limitada pela latência, com menos de 0,2 warp pronto por ciclo em cada escalonador, espera de mais de 100 ciclos por instrução no aml e, com feixes, ocupação teórica de 41,7\% por causa dos 96 registradores por thread. Nas
+ondas do bitcoinotc, com o grafo na L2 e a DRAM quase parada, a emissão passa de 63\% do pico, mas só 14\% das lanes
+têm aresta a examinar por passo, porque as faixas de arestas com instante válido são curtas. Como a banda está longe do
+limite, o próximo ganho depende de reduzir ou esconder a espera da fase 1 e de dar mais arestas a cada passo nas ondas.
+
+\subsection{Limites, ponta a ponta e o que não funcionou}
+\label{sec:limites}
+
+\paragraph{Leitura.} Ler o arquivo do stackoverflow (1,2\,GB, em 1 thread) leva 11,2\,s, mais que a contagem com
+$\delta=24$\,h com 16 threads (6,0\,s) ou na GPU (2,1\,s). Contando a leitura, o speedup com 16 threads cai de 7,7\x{} para 3,3\x{}, e o da GPU sobre $T_1$ cai de 22\x{} para
+4,3\x{}. Com $\delta=72$\,h, a leitura é menos de 2\% do tempo da GPU. Paralelizar a leitura é o próximo passo (lei de
+Amdahl).
+
+\paragraph{O que não funcionou.} (i) A primeira versão para GPU expandia uma fronteira de caminhos nível a nível, como uma busca em largura
+paralela~\cite{wang2016}. Sem feixes e com fronteiras estreitas e profundas, ela superava as 16 threads por no máximo
+1,27\x{} e perdia no wiki-talk, no stackoverflow e no aml (87\,s contra 5,3\,s). (ii) Para separar algoritmo de
+hardware, portamos para a GPU a versão grossa da IBM, com uma busca por thread (ou uma thread ativa por warp, nas instâncias menores) e as mesmas visitas de vértice. Ela ficou de 11\x{} a 418\x{} mais lenta que a nossa e passou de 30\,min no bitcoinotc ($>186\x{}$). A exceção é o aml (0,5\x{}), em que o nosso custo está na busca reversa.

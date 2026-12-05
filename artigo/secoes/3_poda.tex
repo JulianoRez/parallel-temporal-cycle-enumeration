@@ -1,0 +1,37 @@
+\section{A poda estática \texorpdfstring{\Rinf}{R-infinito}}
+\label{sec:poda}
+
+\paragraph{Definição.} Agrupamos as arestas iniciais pela origem $s$ e por um balde de 1\,h do instante $t_1$. Num
+grupo, sejam $lo$ o menor $t_1$ e $T$ o maior $t_1$ somado a $\delta$. Toda aresta de um ciclo do grupo, exceto a
+primeira, tem instante em $(lo,T]$. Para cada vértice $x$, $\Rinf(x)$ é o maior instante $t'$ tal que existe um
+\emph{passeio} de $x$ até $s$ que começa no instante $t'$ e cujos instantes crescem estritamente dentro de $(lo,T]$; se
+não há passeio, $\Rinf(x)=-\infty$. Como o passeio pode repetir vértices, \Rinf\ é um limite otimista.
+
+\emph{Lema.} Se $w\ne s$ e $\Rinf(w)\le t$, a aresta $(u,w,t)$ não pertence a nenhum ciclo do grupo. \emph{Prova.} Num ciclo que
+use $(u,w,t)$, o trecho de $w$ até $s$ sai de $w$ num instante $t'>t$ e termina até $T$; esse trecho é um passeio, logo
+$\Rinf(w)\ge t'>t$. \hfill$\square$
+
+\paragraph{Cálculo e busca.} \Rinf\ vem de uma busca reversa a partir de $s$, cujos rótulos começam em $-\infty$ e só
+crescem, relaxando arestas de entrada até o ponto fixo. A busca em profundidade de cada aresta inicial só lê esses
+rótulos. Num vértice $u$ alcançado no instante $a$, ela percorre as arestas de saída com instante em $(a,\,t_1+\delta]$ (o
+grafo fica em CSR ordenado por instante), conta um ciclo quando o destino é $s$ e desce para $w$ só se $\Rinf(w)>t$ e
+$w$ não está no caminho (Figura~\ref{fig:exemplo}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_exemplo}
+\caption{Exemplo com $\delta=4$, aresta inicial $(s,a,1)$ e ciclos em azul; $c$ volta a $s$, mas só saindo até o
+instante 4. (a) O 2SCENT desce em $c$ por $(b,c,4)$, não fecha ciclo e anota que $c$ é inútil a partir de 4; a anotação
+é desta busca e deixa passar $(a,c,3)$. (b) Como $\Rinf(c)=4$, $(b,c,4)$ é podada sem descer.}
+\label{fig:exemplo}
+\end{figure}
+
+\paragraph{Limite mais frouxo.} \Rinf\ ignora o caminho atual, que a poda do 2SCENT considera, e por isso é mais
+frouxo. Baldes maiores repetem menos buscas reversas, mas afrouxam o limite. Com um balde do tamanho da janela, o bitcoinotc ($\delta=1000$\,h) examina $1{,}7\cdot10^{11}$ arestas, em vez
+de $4{,}9\cdot10^{10}$, e fica 4,6\x{} mais lento. No aml, em que quase todo o custo está na busca reversa ($8{,}7\cdot10^{9}$ arestas,
+contra $3{,}7\cdot10^{6}$ na busca em profundidade), o mesmo balde reduz a contagem com 16 threads de 5,3\,s para 0,76\,s. Sem poda, a contagem com 16 threads fica 6,0\x{} mais lenta no wiki-talk ($\delta=72$\,h) e 5,2\x{} no aml.
+
+\paragraph{Arestas paralelas.} As arestas de um mesmo par formam um feixe. A busca segue só a primeira aresta do feixe posterior ao instante de chegada e, ao fechar um ciclo, uma
+programação dinâmica conta as sequências de instantes crescentes ao longo do caminho, com detecção de transbordamento
+de 64 bits. Os feixes aceleram a contagem 51\x{} na CPU no email-eu ($\delta=72$\,h) e 93\x{} na GPU no higgs. Nos
+grafos bitcoin, que não têm arestas paralelas, os feixes só acrescentam custo (22\% a 24\% na CPU) e ficam desligados.

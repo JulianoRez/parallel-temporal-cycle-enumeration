@@ -1,0 +1,72 @@
+% Tema da apresentação: limpo, fonte sem serifa grande (TeX Gyre Heros), títulos como conclusão, paleta Okabe–Ito.
+\ProvidesPackage{tema2}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{textcomp}
+\RequirePackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage[brazil]{babel}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.misc}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+
+\DeclareUnicodeCharacter{00D7}{\texttimes}
+\DeclareUnicodeCharacter{00F7}{\textdiv}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+
+\definecolor{tinta}{HTML}{1A1A1A}
+\definecolor{tinta2}{HTML}{555555}
+\definecolor{grade}{HTML}{E6E6E6}
+\definecolor{azul}{HTML}{0072B2}
+\definecolor{azulclaro}{HTML}{56B4E9}
+\definecolor{verm}{HTML}{D55E00}
+\definecolor{laranja}{HTML}{E69F00}
+\definecolor{verde}{HTML}{009E73}
+\definecolor{roxo}{HTML}{CC79A7}
+\definecolor{marrom}{HTML}{A6761D}
+\definecolor{cinza}{HTML}{8C8C8C}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=tinta,bg=white}
+\setbeamercolor{frametitle}{fg=tinta,bg=white}
+\setbeamercolor{title}{fg=tinta}
+\setbeamercolor{structure}{fg=azul}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+
+\setbeamertemplate{frametitle}{%
+  \vskip3mm\begin{minipage}[t]{\textwidth}\raggedright\usebeamerfont{frametitle}\color{tinta}%
+  \linespread{1.0}\selectfont\insertframetitle\end{minipage}\vskip1.5mm}
+\setbeamertemplate{footline}{\hfill{\scriptsize\color{tinta2}\insertframenumber}\hskip7mm\vskip4mm}
+\setbeamertemplate{itemize item}{\color{azul}\textbullet}
+\setbeamertemplate{itemize subitem}{\color{tinta2}--}
+
+% números calculados pelos scripts de figura (figuras/numeros.tex)
+\newcommand\nmdef[2]{\expandafter\def\csname nm@#1\endcsname{#2}}
+\newcommand\nm[1]{\csname nm@#1\endcsname}
+
+% frase de conclusão embaixo de cada gráfico
+\newcommand\frase[1]{\par\vskip1.5mm{\small\color{tinta2}#1\par}}
+
+% marcador de dado que ainda está sendo medido
+\newcommand\emexecucao[1]{{\color{cinza}[aguardando medição: #1]}}
+
+% figura ocupando a largura útil com altura máxima
+\newcommand\fig[2][]{{\centering\includegraphics[width=\linewidth]{#2}\par}}
+
+\newcommand\fonte[1]{{\par\vskip0.5mm\raggedleft\scriptsize\color{tinta2}#1\par}}
+
+% rótulo pequeno da seção, acima do título (orienta a plateia: problema, ideia, CPU, GPU, resultado)
+\newcommand\secao[1]{\vskip-1mm{\footnotesize\bfseries\color{tinta2}#1\par}\vskip-3mm}
+\setbeamertemplate{frametitle}{%
+  \vskip5mm\begin{minipage}[t]{\textwidth}\raggedright{\footnotesize\bfseries\color{cinza}\insertframesubtitle\par}\vskip1mm
+  \usebeamerfont{frametitle}\color{tinta}\insertframetitle\end{minipage}\vskip3mm}

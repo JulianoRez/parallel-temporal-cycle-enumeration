@@ -1,0 +1,40 @@
+# cycle_size, num_of_cycles
+2, 112933
+3, 21572
+4, 189296
+5, 508696
+6, 3091026
+7, 12133977
+8, 36305193
+9, 207438175
+10, 387352831
+11, 3641151697
+12, 2724149651
+13, 12516934146
+14, 27114880310
+15, 37597552798
+16, 92803340044
+17, 180609054674
+18, 221672961178
+19, 473362003825
+20, 354399156335
+21, 608656999458
+22, 669264748042
+23, 1234112874997
+24, 747660291846
+25, 795520134783
+26, 290480664630
+27, 73319518452
+28, 1272079820
+29, 1675089640
+30, 16204800
+31, 97297200
+Total, 5829164242025
+Grafo: n = 1900, m = 59835, pares = 20296, delta = 172800 s | vagas residentes 29440 (uma por thread)
+Passada 1: 59835 arestas iniciais | 29440 vagas de 0.096 MB (H = 1024, P = 2048) = 2.84 GB
+  2.828 s, 15 lançamentos | buscas terminadas 59683, estouradas 0 | visitas 16640398 | passos 845968808 | ativas no fim: 0
+Tempo leitura: 0.009 s | copia para a GPU: 0.115 s | contagem: 2.829 s
+IBM na GPU: passadas 1 | buscas 59683 | refeitas 0 | Vertex visits: 16640398 | passos 845968808
+Estado por busca: até 418 vértices, 1096 pares, pilha do unblock 17 | busca mais longa 2.821 s
+Ocupação: 2.821 s com menos de 50% das vagas ocupadas, 2.821 s com menos de 10%
+Buscas por nº de vértices no estado (até 2^b): 1:17734 2:6531 3:4266 4:3258 5:3304 6:3695 7:5928 8:10303 9:4664

@@ -1,0 +1,11 @@
+--- a/src/CycleEnumeration.cpp
++++ b/src/CycleEnumeration.cpp
+@@ -56,7 +56,7 @@
+ 
+         for (auto it = tg->begin(); it != tg->end(); ++it) {
+             currQueue = new queue <pair<int, long>>;
+-            int n = 0, prev = 0;
++            long n = 0, prev = 0;  // CORREÇÃO (ciclos-temporais): era int e transbordava acima de 2^31 combinações
+             for (auto it2 = it->it_begin; it2 != it->it_end; ++it2) {
+                 int ts = *it2;
+ 

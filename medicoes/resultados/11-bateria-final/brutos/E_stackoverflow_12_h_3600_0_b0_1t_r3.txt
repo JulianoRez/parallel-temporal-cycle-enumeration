@@ -1,0 +1,53 @@
+/home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 43200 -balde 3600 -n 1
+# cpus 0
+
+Leitura: 11.216 s (n=6024271, m=47903266)
+Contagem: 14.961 s (threads=1, k=0, delta=43200, poda=1, balde=3600, grupos=32425066, prof_max=24, avanco=40485238, reverso=165292659, tarefas=0)
+# cycle_size, num_of_cycles
+2, 10958779
+3, 364700
+4, 220559
+5, 122966
+6, 154191
+7, 116267
+8, 123237
+9, 101711
+10, 98295
+11, 107094
+12, 78566
+13, 51464
+14, 49976
+15, 42759
+16, 26794
+17, 15426
+18, 5906
+19, 5417
+20, 1407
+21, 1050
+22, 1172
+23, 520
+24, 32
+Total, 12648288
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 43200 -balde 3600 -n 1"
+	User time (seconds): 23.53
+	System time (seconds): 2.80
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:26.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2905092
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1888623
+	Voluntary context switches: 1
+	Involuntary context switches: 234
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

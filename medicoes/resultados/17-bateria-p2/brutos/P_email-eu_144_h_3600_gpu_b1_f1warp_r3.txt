@@ -1,0 +1,70 @@
+/home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/email-eu.txt -tws 518400 -bundles 1
+# cpus 0 env {'CICLOS_F1': 'warp'}
+
+Grafo: n = 1005 (ativos 986), m = 332334 | k = 0 (todos os ciclos), delta = 518400 s | modo dfs, poda 1, balde 3600
+Tempo leitura: 0.066 s | copia para a GPU: 0.137 s | contagem: 11.491 s (fase 1 0.766 s, fase 2 10.725 s)
+Contadores: grupos=145542, bundles=1, prof_max=35, avanco=36179751934, reverso=128193319, rotulos=18725543, dp=648465227
+BFS reversa: rodadas 1263291 (8.68 por grupo), vértices na fronteira 23465575 (18.6 por rodada)
+Arestas examinadas no avanço: 36179751934 (3.15 G/s) | lanes ativas 0.0% | passos 10306011934 | sementes 0
+Fase 1 warp: vagas S = 920, S2 = 4096 (0.0 MB cada), lançamentos 6, ociosidade 0.0% | fase 2: drenagens 1, grupos quentes 10362, tarefas iniciais 90580, lotes 3, ondas 191 (sem fatiar 173), tarefas pegas 1148556, reverso recalculado 27357653
+Preparação: init CUDA 0.125 s | compactação 0.000 s | grupos 0.003 s | subida 0.005 s | alocação 0.004 s (1 threads no host, lote de grupos 1)
+Memória da GPU em uso: 1.73 GB de 12.43 GB
+# cycle_size, num_of_cycles
+2, 949336
+3, 1913571
+4, 8042015
+5, 32451450
+6, 121634859
+7, 414747450
+8, 1269127175
+9, 3490432620
+10, 8638428164
+11, 18730816646
+12, 34023695961
+13, 54181445580
+14, 83427866992
+15, 136702778311
+16, 254411068399
+17, 502058533082
+18, 963816961762
+19, 1791020094281
+20, 3551264046625
+21, 7342543493359
+22, 13205711500595
+23, 17286075231064
+24, 13363613279308
+25, 4219945461491
+26, 233986255507
+27, 3623091698
+28, 1372949268
+29, 377823323
+30, 165258783
+31, 62210046
+32, 18271613
+33, 3432014
+34, 305116
+35, 10816
+Total, 63061113608280
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/email-eu.txt -tws 518400 -bundles 1"
+	User time (seconds): 11.55
+	System time (seconds): 0.18
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.77
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 127420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16436
+	Voluntary context switches: 342
+	Involuntary context switches: 424
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

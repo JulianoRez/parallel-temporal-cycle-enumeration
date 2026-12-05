@@ -1,0 +1,81 @@
+/home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 129600 -bundles 1 -n 16
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 env {}
+
+Leitura: 11.153 s (n=6024271, m=47903266)
+Contagem: 14.879 s (modo=tasks, n=16, sched=dynamic, chunk=16, sort=0, delta=129600, poda=1, balde=3600, grupos=32425066, bundles=1, dp=15625638, prof_max=51, avanco=807143321, reverso=2535272344)
+Balanceamento: t_min=13.810 s, t_avg=13.811 s, t_max=13.812 s, imbalance=1.000x, tarefas_doadas=1, lb_groups=0, lb_max_f1=0, lb_max_f2=0
+# cycle_size, num_of_cycles
+2, 13163100
+3, 716738
+4, 976717
+5, 1071245
+6, 1995540
+7, 2666378
+8, 4405352
+9, 6122770
+10, 9421305
+11, 13059283
+12, 18893921
+13, 25703583
+14, 36800938
+15, 49499118
+16, 68256427
+17, 94094150
+18, 125484607
+19, 166077841
+20, 206376577
+21, 233143027
+22, 267432879
+23, 282832858
+24, 318110005
+25, 336602096
+26, 372018091
+27, 372274200
+28, 345238037
+29, 361641891
+30, 367264681
+31, 380495145
+32, 350757514
+33, 361888138
+34, 367293576
+35, 325876017
+36, 149675225
+37, 116427775
+38, 80017196
+39, 58480827
+40, 43758456
+41, 16559456
+42, 11365256
+43, 6779360
+44, 2156312
+45, 483496
+46, 495656
+47, 175168
+48, 5440
+49, 4352
+50, 256
+51, 256
+Total, 6374038232
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 129600 -bundles 1 -n 16"
+	User time (seconds): 229.37
+	System time (seconds): 3.55
+	Percent of CPU this job got: 887%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:26.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3360852
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2156262
+	Voluntary context switches: 74
+	Involuntary context switches: 21095
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

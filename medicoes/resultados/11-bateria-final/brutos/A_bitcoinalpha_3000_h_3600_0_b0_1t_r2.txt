@@ -1,0 +1,76 @@
+/home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/bitcoinalpha.txt -tws 10800000 -balde 3600 -n 1
+# cpus 0
+
+Leitura: 0.003 s (n=7605, m=24186)
+Contagem: 348.996 s (threads=1, k=0, delta=10800000, poda=1, balde=3600, grupos=18584, prof_max=47, avanco=117680938437, reverso=9970042, tarefas=0)
+# cycle_size, num_of_cycles
+2, 2213
+3, 3743
+4, 13265
+5, 40411
+6, 113645
+7, 284536
+8, 656331
+9, 1421255
+10, 2945560
+11, 5880389
+12, 11309108
+13, 20807224
+14, 36348391
+15, 59951516
+16, 93096340
+17, 135920707
+18, 186736699
+19, 241878709
+20, 296067415
+21, 343440903
+22, 378410283
+23, 396731727
+24, 396203270
+25, 376929689
+26, 341383259
+27, 294091366
+28, 240615802
+29, 186606634
+30, 136897923
+31, 94796365
+32, 61796628
+33, 37837681
+34, 21688451
+35, 11618788
+36, 5803465
+37, 2698546
+38, 1167980
+39, 467068
+40, 172736
+41, 58373
+42, 18005
+43, 5085
+44, 1288
+45, 345
+46, 67
+47, 10
+Total, 4422919194
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/bitcoinalpha.txt -tws 10800000 -balde 3600 -n 1"
+	User time (seconds): 348.96
+	System time (seconds): 0.00
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:49.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6196
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 991
+	Voluntary context switches: 1
+	Involuntary context switches: 3044
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

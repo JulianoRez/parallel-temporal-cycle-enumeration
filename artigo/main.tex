@@ -1,0 +1,50 @@
+\documentclass[12pt]{article}
+
+% babel antes do sbc-template: na ordem inversa, o hyperref quebra a compilação
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{sbc-template}
+
+\usepackage{graphicx,url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figuras/}}
+\sloppy
+
+\newcommand{\x}{\ensuremath{{\times}}}
+\newcommand{\Rinf}{\ensuremath{R_\infty}}
+% espaço entre floats e texto um pouco menor que o padrão do article 12pt (20pt e 12pt), para caber em 8 páginas
+\setlength{\textfloatsep}{14pt plus 2pt minus 4pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
+
+\title{Contagem paralela de ciclos temporais\\com uma poda estática e compartilhada}
+
+\author{Juliano Gomes de Rezende\inst{1}, Miguel Bertussi Carneiro Moreira\inst{1}}
+
+\address{Departamento de Ciência da Computação\\
+  Universidade Federal de Minas Gerais (UFMG) -- Belo Horizonte -- MG -- Brasil
+  \email{juliano.rezende@dcc.ufmg.br, miguelmoreira@dcc.ufmg.br}
+}
+
+\begin{document}
+
+\maketitle
+
+\input{secoes/0_resumo}
+
+\input{secoes/1_introducao}
+\input{secoes/2_problema}
+\input{secoes/3_poda}
+\input{secoes/4_paralelizacao}
+\input{secoes/5_metodologia}
+\input{secoes/6_resultados}
+\input{secoes/7_conclusao}
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}

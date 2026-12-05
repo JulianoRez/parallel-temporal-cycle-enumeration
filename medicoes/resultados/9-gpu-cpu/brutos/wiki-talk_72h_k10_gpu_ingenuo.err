@@ -1,0 +1,4 @@
+Grafo: n = 1140149, m = 6100538 | k = 10, delta = 259200 s | modo ingenuo, poda 0, fusao 1, C = 2^23
+Tempo leitura: 1.040 s | copia para a GPU: 0.130 s | contagem: 62.974 s
+Arestas examinadas no avanço: 51732117459 (821.5 M/s) | pedaços: 7006 | lotes: 1
+Memória da GPU em uso: 4.28 GB de 12.43 GB

@@ -1,0 +1,691 @@
+Na cada um tempo que a gente faz, nós temos uma fideração, a gente processo de três anos e alguém mais comparto. Social fideração, Então, pessoal, vantagem que ele encontrou o óleo O modo melhor de terra, tem um valorizado, cada essa valorização fala.
+
+Então, igual o fundo fala, o artigo 500 para fazer uma paralização ranking. Eu não fiz por ranking por falta de primeiro eu achei que estava fazendo palestra.
+
+Por exemplo, você pega um gráfico, comecei aqui, por exemplo. Esse aqui é o gráfico é espaço. Então você tem uma extra que ela pode tomar pontos, meses, depois.
+
+Para mim, o momento eles ensinam paralisar uma coisa em vários meses para eu conseguir fazer o balanceamento de carga aí eu deve fazer dessa forma inicialmente então falando sobre o carga na liberdade do modelo que o delta sempre mete mesmo, que foi a versão do B0, foi mais para tentar paralisar os ventes e normalmente para fazer o cálculo judío, menos o delta.
+
+O que tem que ver? Você tem vários verdes aqui, aí você precisa calcular todos esses verdes aqui melhor do que o delta. Então eu vou comer assim, só que eu acho que eu fiz errado, o dia que esse problema disse é mais quem são o que isso.
+
+Então às vezes as pessoas veem um desenho que ele não foi essa foto. Aí ele fala sobre o grafo menos e um gráfico no espaço. Ele ficou no gráfico, um gráfico mais eléctrico.
+
+Mas eu fiz um gráfico simético, com vários objetos, várias áreas, várias áreas complexas. Aí eu devia usar dois modelos, tanto por prédio quanto por embaixo.
+
+Vivianes é o quê? Você pega, por exemplo, viventes de ambos, você pegaria oito, porque os movimentos foi o Quatro carinhas só o região capacitando seu.
+
+Para tentar extrair o máximo de localidade espacial da creche, eu fiz uma estrutura mais. Duas estruturas. Uma estrutura carregada dos pesos das arênstas e a nossa estrutura carregaria a localidade onde ela está para tentar extrair o máximo uma localidade espacial.
+
+Por exemplo, está aqui, quer dizer, ia estudar aqui, mas o sal já vi vários botes já de uma vez, tem que escutar esse aqui de uma vez.
+
+Aí eu fiz um arreio aqui e um arreio aqui. Está bom te enfim. Está com de limpeza, então está muito vestido. A minha primeira versão eu usei a TV antes, que é você usar oito carne de uma vez, oito lentes de uma vez, você pegar ele de 8 aqui e o Mario mesmo te atuou.
+
+E a segundação, ao invés de usar MX, eu usei prédio, para o lado do mundo. Só que a minha teste, no início, eu preciso colocar prédio.
+
+Deu muito errado porque eu, dependendo do gráfico, gráfico com poucas arestas, ficaria mesmo porque você gastaria mais tempo criando crédito do que necessariamente fazendo os cálculos.
+
+Aí foi a minha versão D2. A pessoa tentou estimular o que um dado sintético de ter várias arestas. Não pode passar. Aí quais os tempos que eu estou conseguindo?
+
+O segundo inicial ele deu esse resultado usando o Cinge com o Singe fazendo cálculo só com a extra, com esse resultado aqui, que é aqui, ó, tem um zoom do Singe e usando W, quatro L's.
+
+Aí que eu fiz no síndico 4, 8. Os resultados não foram melhores do que os sequenciais, como vocês podem olhar aqui. Foram inferiores, inclusive. A dificuldade de você fazer isso aqui em delta é porque, por exemplo, você tem aqui, você tem aqui os seus pesos e você tem aqui a localidade do peso.
+
+Para você mapear onde é que está o peso, você gasta tempo. Você não está tudo vendo com uma rede só. E depois você calcula o mel que você tem que falar, ah, isso aqui é menor que o meu.
+
+Aí eu usei um papel chamado Gether, do CID. Não deu certo, o tempo foi uma bosta. Depois eu usei um fixo com prédio, tem prédio mesmo, melhorou o tempo, melhorou com o sequencial, inclusive.
+
+Isso usando o... Aí eu coloquei mais thread, coloquei três threads, melhorou bastante, só que eu coloquei quatro threads e ele ficou napelada. Coloquei cinco threads e aí ficou mais ou menos a mesma coisa.
+
+Aí esse aqui é o gráfico explicando. Aqui é a versão sequencial, aqui é a versão do simples, do elemento, com uma bosta dele. Aqui ficou famoso também.
+
+E começou a melhorar mesmo foi quando eu conheci os atletas. Aqui é a corte, criando mais sede só, atleto. Essas versões aqui tem os atletas junto com o CINES.
+
+Eu usei a biblioteca um elemento do C, há um pouquinho do meu certo, mas gravar a experiência de fazer.
+
+Aqui mais um comparativo. Aí aqui é mais ou menos a minha explicação, a limitação do sentido é essa, de que, por exemplo, você tem um acesso antigo ao gráfico. Primeiro você bate aqui, porque o dedo esse tempo você tem uma array de tentativas, aí você vai lá.
+
+Aí você tem que mapear essas arrayes tentativas com o seu array de vértices. Você fica fazendo essas coisas assim. E acaba que gera um cargado que piora o tempo.
+
+Uma segunda tentativa que eu fiz não deu aquele ator desse, deu um resultado bom, deu bastante o resultado usando o thread e aí aqui é só explicando mais ou menos que uma thread vai bem, duas vai bem, o três ficou bom mesmo, mas depois daí ele já não já não se adianta muito. explicando aqui para o EPS is isolado que não compensa muito, porque assim, de fato, eu errei nisso de ter feito o cálculo com o mound, não com as arestas.
+
+É o que o algoritmo se propõe, tem uma abordagem diferente. Mas aqui eu digo que usando o vértice aleatório deu uma corregunção de tempo, de 42 segundos para 2 segundos, 14 vezes mais tempo, maior atrasado.
+
+Bom, como a gente funciona essa recomendação que você me levou, eu fiz só de recomendações. Aí também faz o deciso.
+
+O implícito, ele achei a residência, o carteiro de dele, ele não usou um princípio de dados para apresentar os produtos. Então, já sabia se não tem uma ideia que ele se não tem uma coisa, então aí é o que eu não sei a cada passo no Brasil.
+
+É, naqueles vantagem dos dois profissionais, mas a cada passo é muito a gente ter alguns interessantes da estrutura. Por isso, isso é um pouco mais que a gente não temos essa foto.
+
+A gente evita ter o evidenciário de distância e só tem muito salí Aí uma limitação da hoje, qual que é a diferença?
+
+No trazer normal, ele pode ter até um produto. Ele deve ser um título da versão física e a versão explícita. Por quê? Porque ele só tem dois planetas, coletinhas e seus fatos.
+
+Uma coletinia, que depende outros déficits, o bloqueio de artificação do pessoal, o bloco de facilidade, a gente tem outro bloqueio de fato e acaba passo para a gestão de pulo médico, dá um pulo, como o presidente fala, e por seus próximos pé da licória que a gente vai ter um lugar.
+
+Por exemplo, a gente está atacado médico. Ou quando começou os tesis que desamutos, o próximo passo é a gente buscar fazer uma pergunta do fato para mostrar todos os técnicos que têm influência que a gente vai ter que ser com o meu.
+
+E aí é o primeiro passo. Eu tentei, na minha falei, existem algumas citações de fato com, mas eu tentei fazer, por exemplo, com Marcus, que é usar uma estrutura de fila seriadas, que foi o caso, fazendo a palavra militar de ter o 2014.
+
+Anaticamente não usou a sua bloque para fazer o pensamento. Então a gente tem uma cooperação de pensamento praticado. E a gente consegue fazer bloques dos valores do pensamento praticado e dentro de um pé, a gente faz colocar as fotos até quando sincronizar o vídeo e conseguir um bom escritor.
+
+E aí eu fiz uma gira, eu trousei cinco grafos, com bastante mundiais interesse. São dois grafos econômicos,  um1 de00 mil de AS, outros 300 milhões.
+
+Um junto com uma diária dos 300, aí eu acho que esse gráfico é o máximo muito baixo. E um gráfico de rede social e um gráfico do PSP.
+
+O NGC mais 25% era um 4%, estudou em Santo E7, estudou as medias de mín Eu usei uma origem fixa por implementação do caixa do CSE e uma lágrima do PNC que foi buscar pela buscar o pré-extração processado as minhas ideas.
+
+O meu gráfico aqui é um equipes e temos realmente, quero mostrar qual tem a influência de delta em relação ao mundo nas requisitas que ele faz.
+
+Porque quando é o modelo, depend temência que ser trabalho, mas quando a gente não tem um golpe, a gente consegue ter que funcionar precisar. Então só vai entender que realmente o Y é único de nós conseguir isso.
+
+O quadrado dividido pelo interés para salvar. É ideal, para ser justo, o mesmo gráfico, eu deixei ele em função do mesmo médico daquele gráfico.
+
+Então, na verdade, a gente precisa no motor gráfico e a gente tem o peso método gráfico e faz grafos. Esses sketches com 140 boxes e as pessoas quet.
+
+Aí aqui é só para ter uma referência, como o número de pressão de família a gente não aguenta real. A gente consegue ver também que os gráfos são anos, ele tem um trabalho bem parecido.
+
+Os gráficos sintéticos e o reficiel têm o rápido parecendo um gasto sem ótimo e o democrador de área parece instancial.
+
+Então tem esse processo de fala que todos eles não podem ser. E aqui daí também se eu mesmo, a minha planta dela, e deu que eu eu penso aí de cada programação, mas deixa de todas as programações nem aí esse formato de parágrafo, então aproximaria de 1 a 2K relação ao 3 metros, a gente tenta um objetivo de precisamente.
+
+Claro que isso não se uma padrão muito caro, você tem a gente posso ter esse padrão. Então a única diferença é a planta de área que a gente está com legal de instalarmente porque ele é até aumentamento análise de 4K porque a gente tem que fazer um comportamento enriquecido.
+
+Além disso, a gente consegue enxergar que o explícito tem um tratamento parecido, desempenho, se refar com a segunda família resultados e me refazem uma capa de um cidade, eu também tenho um grande sacar para o jogo o caso do que está de vários área e que o visto foi usado em testa, que nosso condição aí é muito por conta do testes e ouvir um grau baixo, então começando essa visão o tempo que ela gosta muito mais tempo, para ela perder todos os testes do que fazendo um desafio mais intermittivo.
+
+Esse gráfico aqui eu tentei fazer o gráfico que está escalar cuidado e eu fixei 512 reais por loco e tentei aumentar o número de boxes em função do RGSM da energia, o óculos de 405, exército 5, 24, 42, 25.
+
+Aí eu tive um interpretamento, eu lógico, acabei usando essas diferenças diferentes implementações, mas a gente olhar só para uma implementação a gente para ver o papel também dela.
+
+Acho que aqui o principal ponto pensado é que a reciente vista, ela tem estudar legal, ela deixa muito gosto. Eu tenho um parabéns que é aquele risco, eu imagino que seja uma questão de relação relatório, se eu não imagin queista esteja com um rejuvenor com esse caso que tem a questão de fazer a pergunta que muitas vezes faz o perguntamento de peças dentro de servidores, aumentar um problema de a gente pode ser nossas pensamentos.
+
+Os outros designos de implantações eram a gente primeiro na cabeça com a gente no máximo de centro e estudado, com exceção do aluno, que é um estudio estudado em Panamá, e o espelho estudo do lado de estudado primeiro, mas não é o número de negócios.
+
+Eu levei coletar um médico de uma juração da transformação global e deu a quantidade de relaxamentos, de relaxamento que a gente faz.
+
+Também tem uma relação muito clara, muito mais uma competração dele dele, o relojamento dela, principalmente com o trabalho de trabalho, para a gente teve um tratamento mais simples aqui é para o começo físico.
+
+Ela tem um número de coração para o muito grande, muito melhor, e ela tem que diminuir bastante, a gente já pode estar passando a direção mais física. E a gente tem isso, porque a gente vai aumentar a velocidade de relação, se a gente vai mudar ela, e esse valor de velocidade atômica, se também foca sempre o mesmo gráfico, a degravação interesse é constante.
+
+Um outro comportamento também interessante é que a aviação explícita, justamente pelo custo de região pelo passo, ela tem que acima ver constante.
+
+Ou seja, a gente dessa linha, o número de recuperações autônicas aumenta proporcionalmente ao número de detalhes. E aquilo demora em todas as pessoas de fato tiveram uma tendência de 205 como a mesma comunista, só que a defender se está Bom, concluindo, a gente mostrou que somente a influência mundial você teoria viu, falar necessariamente na parte as questões que eram esperadas serem melhoras prioridades, inclusive a preventação lunar, através do nome mais adorno, coloca uma informação com a tendência da gente que poderia experimentar mais as pessoas implementações para ele estar chegando com problemas concretas e menos.
+
+Perfeito, obrigadinho. Algumas dúvidas. Primeiro, a base de dados tem que usar tipo se fizeram grande problema, beleza?
+
+Mas cada um pensou uma base de dados diferentes. Mas teste, como o pessoal grava? Eu confesso que inicialmente, eu não fudei a página de base que a gente tinha concurso inicialmente, porque o gráfico poderia dar certo.
+
+Eu estava usando 500 e 500, precisava depois de palestra, mas o lugar foi palestra, descartei. Temos esse tempo. É, mas parece que é dois trabalhos separados, sabe?
+
+Aí seria como nada. Só até qualquer pedido gráfico lá no espirrão aqui de SMT, por favor. Perfeito.
+
+Cara, esse 14x tá bem estranho. Porque, beleza, se quiser se render, eu tenho uma vontade. Ok, para justificativas, você é bom colocar no relatório porque falta o que aconteceu, sem problemas.
+
+Aí você rodou com três vezes mais recursos. O esperando foi de 15x. Tipo, o que aconteceu neste caso aí?
+
+Nesse caso, 1x0. Não, mas o problema é o sequente mesmo. Esse hoje não. Esse aqui é um sequencial. O sequencial está normal, né? Sequencial.
+
+Esse aqui é um MX, só que tentando paralelar só o tal delta paresta. Esse outro aqui já é paralelizado com o delta paresta e o peso.
+
+Você vê que não ganhou, entendeu? Sem problema, você pode esquecer esse aqui. Mas esse aqui é um usando dano. 64 bits. Esse vídeo é 32. Então ele faz quatro pistas recorrer.
+
+Esse aqui já não ganhou mais o quê. Só que como você tem um problema nesse caso aqui, que você tem que fazer, você tem um OBM de fazer, porque...
+
+Não, mas não pode demorar por equipes, você pode jogar só aquele que lhe interessa. Então, eu vi que você criou um V2 fixo, certo? Se pensar que o P2 fixo tem um 3 aqui sim.
+
+Se a gente comparar o V2 fixo com o V2, com 3 treques, por exemplo, dá mais 3x. Ah, sim, certo? Tipo, você fez uma mudança. E eu vou fazer 3x de branco.
+
+Sem sempre isso. Beleza, eu estou voltando para o preço paralelo. Tem um banco sobrecreado. Você pegou mais do que o mundo céu de novo. Então de onde apareceu esse teste dado que eu esperava ser o próximo mundo da 2016 coisa?
+
+Mas beleza, vai sair, dá um analisado do meu relatório, porque isso aí é uma questão bem importante. Beleza? Só mais alguns detalhes, só nesse terminho de apresentação, se você desenhou, podia ter voltado com o gráfico ali.
+
+Às vezes eu acho mais fácil gráfico desenhando, mas eu acho que devia ter ensaiado o desenho. Aí fica melhor. E o último detalhe, quando você vai ter detalhes, ficar falando que isso aqui é uma roça de uma roça, também vai ser melhor.
+
+Tá bom? Mas vamos ver a partir de que a gente viu agora, teve umas análises que eu achei que foram bem legais, então o cara vai ao dela interessante, porque é um paralel importante, então ver o que acontece é interessante, se animou também o auto-suffreciente que é importante quando a gente está no perú legal.
+
+Nesse gráfico você colocou agora nesse aqui. O que você tirou de conclusão nesse permiso? Tem seus gráficos ou seus, pode dizer nos seus vários algoritmos, o que você aprendeu dentro do curso.
+
+É, você calculou esse WS segundo dias. Será que é explorador de fácil de curtir o que a situação está tudo?
+
+O que você aprendeu nesse resultado? Depois a gente é um trabalho melhor, a gente tem que fazer uma tela de anúncio mais. O gráfico é uma forma muito importante, através de informação, vocês estão muito mais simples Assim como a sintética.
+
+Mas aí você tem que contar que tem uma coisa para você dizer. Ele é proporcional. Tranquilo. Isso aí você pode mostrar logicamente promocional. Outra coisa é você dizer que não, é um crescimento exponencial, só que ele entra criando qualquer projeto.
+
+Outra coisa é você dizer que não, o cliente é de boa, aí depois ele tem que ir com a partir de certo e dela, que eu estou ante, entendeu? Esse tipo de comportamento, essas não comportam quais descontinuidades, isso não é interessante, porque aconteceu isso.
+
+Esse é o tipo de coisa que é interessante explicar. E vou tentar que você articula uns dois slides aí, que é um esquisito. Só para confirmar, por exemplo, aquele gráfico do list que foi o algoritmo, certo?
+
+Você que está fazendo isso de dúvida, o list. Por exemplo, isso não é legal. Porque, por exemplo, olhando para isso aí, qual é o digo, cada um experimento da hora, ele estava aqui no meio.
+
+Não é isso. Porque, tipo, ele é o que é o bonito, sabe? Então, é assim, só para o que eu entendi a cabeça, a partir da menor quantidade de terceiros, como está o livro.
+
+A partir dele mesmo. Não, o melhor. E o canal que é legal, você tentou buscar outras médicas que quiserem também no estúdio de atores. Isso é legal. Isso aí é alguém de mais alguma pergunta do detalhe.
+
+Se vocês fizerem conhecimento essa interior, eu vou sentir muita falta da preparação de uma com a outra, tem isso lembra que acabou que eu fiz com a pública base de dados para mim, porque eu comecei achando, quando eu comecei a ter um algoritmo, eu errei achando que o almorífio fosse para usar o VES, por exemplo, os baldes.
+
+Aí eu amei, ele perdeu porque Mas eu não tenho coração. É um pouco complicado essa questão desse país. Mas é isso, obrigado.
+
+Agradecer, pessoal. Agora, Matheus e Gabriel. Vem lá, os alunos. Então você vai ser muito livre e eu quero dizer que bagulho esses subtex estão costumos da única depois que eu faço um suporte mínimo.
+
+Depois eu faço um suporte 3, eu quero ter pelo menos três vezes que esse grupo aparece lá. E ele tinha três funções. Primeiro, vou imprimir a base de dados do árvore de prefeitos, com contadores de quantos aparecem cada prefeito, chamado de FP, depois eu vou integrar isso recursivamente, criando um marco condicional a partir de cada quem e cada um desses caminhos na arma condicional a forma de cardenal representa um padrão frequente. os que seria obstáculos para implementar essa GPU?
+
+Primeiro que a gente tem iniciações disputadas, então a gente está entrando com várias coisas, ao mesmo tempo, na mesma arte, relacionalmente logo da Alice, o que faz uma pergunta de muitos conseguidos, muitos problemas que está lá no Salam, por exemplo, no outrado, a mineração é indequada, já faz uma redução, então poucos itens vão acabar concentrando todo o trabalho de todos nós e não vale do mesmo tamanho.
+
+Então eu não sei quanto de memória e quanto eu tenho que reservar para cada minhas situações. E o que eu vou usar para o passete de trabalho? Eu estou usando quase três filtrações mais lugares dos datasets.
+
+Primeiro eu teria alguns datasets clássicos da literatura, usando esse corte diário de Jesus, 3,7 de a dois segundos no sequencial, depois diminuir o caminho do suporte, o que faz é a gente ter mais pontos para a crência, também foi de 173 milissegundos a 3 milissegundos, realmente bastante 2 minutos, e também algumas bases maiores, que são outros minutos.
+
+Terapeutas também são bem maiores, que levam de até 109 segundos no alumno sequencial. E eu sei uma 54 mil, tem uma raiz com 12 minutos e 24 anos e confirmei com todas as minhas saídas por iguais algum livro sepacional.
+
+Vem entender onde a gente tem a oportunidade de ganhar em cima dessa execução. Se a gente olhar uma execução sequencial, na verdade, qualquer execução da Playfactors Group, a gente teria que fazer os exemplos, primeiro leitura, depois fazer um contrário de próprio suporte, que está bem com a gente ver se aparece da completa.
+
+Depois o passo de pré-plaçamento deve é fil flumarcto, o que porque ele está acima do linear, de ordenar isso, depois eu construí a FB, depois faço eliminaração e por fim eu escrevi uma distância.
+
+Esse trabalho eu vou focar só nesse modelo de valor de maravilhoso, mas por padrão de trabalho que a Perú e é o que seria muito mais difícil de ela tratar. Mas é interessante a gente ver que em todas as nossas cidades o que nós levar a geração, principalmente, é a construção e ela vai ficar a maior parte do meu trabalho no foco para a gente melhorar, mas tive algumas estratégias para prevenir o estado.
+
+Primeiro em relação à contagem do pré-plaçamento, na contagem Switching, adicionar o Instagram por blocos para diminuir o número de conflitos e facilitar as contagem, eu faço o Instagram, cada bloco da GPU, e eu conheci um bloco de outros.
+
+Isso já teve ganhos muito consideráveis nessa etapa, na relação de a separal de 8 a 25 vezes, basicamente, depende da base de dados, principalmente, e para processamento eu utilizei um conjunto primitivo para poder analisar no peru.
+
+Isso também consegue de 10 a 36 vezes maior nas segundas, mas o padrão 13 a 35. E aqui, o resultado mais interessante é como fazer a construção evitando inserção, ou seja, eu quero evitar os atômicos para manter ascensos seja conhecido novo nome.
+
+Então, as primeiras boas manualizações são adequadas e os prefixos são distintos, quando se colocaram LCT, que é o longo desse ponto prefixo, para descobrir quantas notas essa nova transação está criando e qual se é uma.
+
+E também está partir dos prefixos. Então eu vejo o caminho da transação diminuo o tamanho perfeito por 20 km com a quantidade de novas aulas. Depois eu faço uma ensinando contra o mentira para algum desiderei e eu consigo principais contadores olhando para a CD também.
+
+Isso tudo sem usar os atômicos. E essa alteração, eu faço para o início, eu testei antes com a Gisoft, ou quase quatro vezes mais tempo, ele acabou com a Gisoft ou Spress.
+
+E o que a gente tem aqui de dato quatro 28 vezes, também os botos básicos, mais quase mais 318 vezes, e os conjuntos grandes é 2, 2, 117, no caso mais grande, foram de 258 dias.
+
+E a parte de numeração, que esse é o maior cargado, o maior uso de termos sobre execução, a gente vai fazer uma fila de tarefas. Então, basicamente, vou ter blocos perfect simples, vão ser dois blocos por acima, no padrão, isso é uma coisa, vai dar um PSD, ela vai num outro bloco por assim, mas então eles vão ter esses blocos que eles vão ficar consumindo uma fila global e resolvendo o casado exemplos dela.
+
+Então, cada um vai construir uma extremidade na árvore funcional, a partir da setada, e vai usar isso para isso como embora para colocar também no caso extremo, eu vou ter para a gente o usar muito blocos para processar.
+
+Mas acaba acontecendo poucas vezes. Uma coisa que a gente tinha testado anteriormente também. Em vez de ter esses blocos consumidos, cada bloco vai resolver o seu próprio.
+
+E isso teve custo muito alto. Comparado a essa fita ou com uma dessas cidades, acho que sai de 3 a quase 10 vezes mais rápido. No caso mais tempo de 10 vezes mais rápido.
+
+E o que a gente tem que estudar primeiro é lista que dele quatro se engano, no caso mais. E onde que mais grande? Onde que está essa vantagem de usar essa fila de usaris.
+
+O principal ganho está aqui, porque quando a gente não usar essa fila, a gente acaba tendo o toque de causa que esses pontos azuis seriam o tempo que levou um caso estático.
+
+O caso estático para os toques. Enquanto ladrange seria o nosso dinâmico, o quanto terminou a casa dos toques. Então a gente vê que os ladrões ficam concentrados.
+
+Então não tem uma variação grande de estómago de nativo dessa operação enquanto está dependendo de outro aí as opções vai ser quilômetro até 1,5 vezes o micro em outros casos.
+
+Uma coisa que eu varia para testar seria qual foi a melhor linear para decidir quando uma subirá, uma condicional criada, vai para sentir e ia ser resolvida dentro do próprio bloco e já está resolvendo o resto, já que isso tem tudo de memória, de próprio dado.
+
+E que eu analisei esse gráfico aqui, é o tempo de mineração comparado com o tempo se eu tivesse o melhor pre-fixo, ou seja, pesquei todos esses, eu estou comparando sempre.
+
+Se você quiser comparar o melhor possível na participação, quando ficar o previsto. E a minha cisão não fui o X não curar e fixo, só apesar de fazer 16 anos e tem muito bom, foi fazer algo automático.
+
+Então, eu faço um sistema de adaptativo em que eu divido só se atrás eu tenho menos duas tarefas que eu que fica a 1,2 vezes do metro, deu o valor fixo.
+
+Então, eu fico muito próximo de um horário servidíssimo, ou melhor, para mim. E olhando nós estamos somando todas as operações CEO 12GP, com a CP, o Sport 4 na última 712 que você tem, o Sport 4 153 e nas bases grandes 5, 25, 13, 45 6.
+
+E eu também fiquei comparado com uma operação paralela na Superior, que foi a simbolização de um livro. É a globalização mais simples, mas aquela conteúda, né? A contagem de pré-plaçamento de forma paralela, faço a construção sequencial, aí a alteração eu vou fazer para cada cabeçar em uma tese, 24 veces.
+
+E eu tive que a gente se manter, porque ela escola faz aparentemente, ela não teve para a gente ver nenhuma sequencial, sequencial da Brasil, mas pode fazer quatro vezes sequencial e umas três vezes sequenciais das três.
+
+Mas a gente coloquei um poderas, mas também perguntou muito poderosa, esquece de paralelista. Então é um pouco difícil de comparar. Aí uma coisa é isso que quando a gente considera de leitura e descrita, esse nosso momento diminui bastante.
+
+De 12 vai para 3, de 25 vai 3,5 e o de 55 vai para 11. E existem algumas figurações que a gente perto que vai ser configurações de 30 público, é a parte de 12 e 25 Isso está muito envolvido com os duas inerentes da GMI e é um pouco difícil de vincular.
+
+E eu também tenho que comparar com alguns outros algoritmos da Gil. Eu achei dois algoritmos que eram o a pior que o metado de GB vai se implementar de G3.
+
+Não achei a implementação do aplicador, de G3, do parado, então acabei não olhando bem o que você vai criar uma situa estratégias, mas não dessa forma completa tornam olhavelas.
+
+Mas o nosso ganho em relação a esses outros alguns políticos, nas bases quadrantes, com sete vezes mais rápido, com quadrilhos com melhor do 3, 32 embaixo e 12 nas frutas.
+
+Ou seja, eu já tive cabergando de conta constante em relação a isso, mas também eles acabam focando em partes específicas do vídeo, talvez se estivesse focado em todas as que eu fiz que fosse mais próximas a uma sessão.
+
+E analisando escalabilidade das operações, no de setembro a gente vê que ela escala sublinhar, mas ela escala bem, só que em 6 reais ela 12 reais ela acaba sacando, ela até pior está 24, enquanto a nossa GPU escala dentro de 64 até 64 horas na DNA, 128 nas casas supremas acaba mais um pouco, mas aparentemente se ele estiver mais assim, só continuar teoria escalando bem, que mostra que a fila não consegue distribuir bem essa influção para a gente poder estar bem os paralelos.
+
+E como conclusão, a área utilizando a LCP traz gentes muito grandes, a gente consegue evitar as inserções com quatro contratos. A mineração adaptativa dos povos balanciados também é outro parte importante, eu acho que essa faça contribuções críticas E o nosso tamanho vai de uns 33 a 36 vezes, dependendo do nosso número de dados.
+
+É isso? Obrigado. Sim, pessoal. Excelente. Primeiramente, parabéns aí o trabalho excelente, com alguns detalhes sobre a presentação micro perfeita, num dois minutos, apresentou tudo o que eu precisava apresentar e já conseguiu uma parte interessante, que é a experimentação.
+
+Gostei da parte de profile, que deserve até para todo mundo também, cara. Se você não sabe onde está o problema, não tem o que resolvê-lo. Eu vou te perguntar aqui se você justificou algumas vezes, mas você acabou fazendo alguns profiles, mostrando de onde estava o que estava acontecendo.
+
+Vocês não me sair para eles? Não, foi uma coisa, não tinha como utilizar ela. Se a mensagem seria curta, né? É exatamente, porque era um problema de mensagem. Então como você fez aqui, só que o contado mesmo foi computador país.
+
+Uma coisa que também o Covid, o algoritmo de Lúcia fugiu do Microsoft e para a Libsoft, mas a Libsoft é país, vem da década de 2015 Eu fui o primeiro primeiro de software, ele crescei, só que ele quase teve muitos cartados lá atrás do mundo, aí fui testando outros aliens e acabou sendo melhor, depois de quatro vezes mais rápido.
+
+Está pensando que o impresso a gente tem esse padrão de acesso muito acessado a fob, né? Realmente para a gente não faz certo. Deixa eu ver que o melhor deles é bom que eu sinto a fim, então posso fazer mais que a aplicação das pessoas acesso o serviço, ou seja, ou em mim mesmo.
+
+Não sei se você está precisando. 6 milhões em total e a excepção de leitura no fica um por cima de saúde.
+
+Sim. Se der estar aí, claro que a gente vai conseguir, né? A gente também vai dar uma comparação que você fez lá na literatura, você mostrou ali em anos, e você coloca na escalabilidade no igual.
+
+No caso a pacolíria, sempre quando você vai apertando é muito espalhando o corpo, realmente a gente faz isso. Tem algum propósito para o DSPC, ele não funciona mais que isso, foi mais porque eu tinha deixado fixo o número de blocos que eu tinha teu no HC, como é que era 128 HCI, e explicar pelo paramento dos franceses.
+
+Mas eu acho que algo estaria para adicionar é aumentar esse número de votos para o SL e ver se isso é um cardado ou votos, se isso não é mais. Então essas marcas linhas na CPO na questão de são as équilibrias diferentes, sabe?
+
+Esse valor ali é de outros que você vê que a gente tem, só que está mais concentrado, tranquilo. Eu tenho mais outras vezes respondidos, alguém quer um aluno ou comentário, você conseguiu uma versão curta ou seja mais mais do mundo Eu até achei que não tinha abordado.
+
+Então a parte a gente comeu, mas tinha algumas implementações, mas eu fui explicar elas de pessoas que estava tentando não olhar tanto para os trabalhos, precisava ser mais original, mas acabei de explorar para elas mais tão usa de uso, outro dia híbrido, outro que são réunions, cada um de uma estratégia que eu tinha estava focando em uma parte só.
+
+O processo de ter falando alguma dessas abordagens que eu já não preciso vontade Acho que é isso.
+
+Obrigado, obrigado. Obrigado. Demanda e parece. Então vou passar aqui exatamente o conteúdo do nosso trabalho. Então, vai ser para o de problema de algoritmos que eu vou resolver, é dar um vetor de consulta quais são os carretores mais próximos dele numa base um milhão de pontos.
+
+Quando a gente tem casamento de bases muito grandes, fazer a comparação de todos os outros forçamentos, é indicar. E aí vem o LSH. O LSH vai trazer uma resposta aproximada e vai criar só uma parte dos dados para chegar nessa resposta.
+
+O nosso trabalho, a gente trabalhou especificamente com o IRSH, que é uma direção que tem uma versão de parábola muito mais interessante para a gente.
+
+E aí basicamente a autorização de um individuador, a gente tem o índice de busca na mão e os vetores mutos no CSD.
+
+Então, basicamente, a gente tem ele na frente de comunicação e aí ele chega um candidato e aí ele fala, ah, eu preciso do ponto 42, por exemplo.
+
+Aí sim eu vou buscar o ISD e eu obtei esse vetor completo, que vai ser um pouco mais lento, e assim eu consigo ocupar um pouco de espaço na minha mão, mas aí vai ser alguns também.
+
+E a pergunta que a gente quer resolver é como diferença fora de paralelismo através da evasão, a latência e a estabilidade da rústica.
+
+Explicando um pouquinho melhor com o funcionamento do algoritmo em cima, basicamente a gente projeta N retas aleatórias e aí a gente pega todos os nossos vetores e vai projetar eles em todas essas elementas.
+
+E aí para isso a gente transvoluciona o retorno escalar. E aí a gente começa a partir do redor de consumo e vai abrindo uma janela em volta dele, como nesse exemplo aqui da imagem.
+
+E aí essa janela vai crescendo aos poucos a canferação. E aí, basicamente, a caniveração a gente vai contar em quantas retas cada ponto apareceu.
+
+E aí a partir do momento que ele aparece em R retas, que sendo a sua alta, ele vira um candidato aos nossos vizinhos mais próximos.
+
+E aí, se eu entender o candidato, aí sim a gente vai para o SD, lê esse diretor e pede a distância real dele. A gente vai fazendo isso e no final a gente oferece buscar melhores dentro dos nossos candidatos.
+
+E a erva parada acontece quando está bom suficiente, mas como que a gente sabe que o número é bom suficiente? Então basicamente a gente vai ter duas produções de parada.
+
+A produção é basicamente um beta, então se já tiver beta N mais K menos ou muito dados, o algoritmo para.
+
+Mas essa é que é a condição do ILSH, que vai ter uma função que vai basicamente parar sem entender que o estado já está bom o suficiente.
+
+Essa função eu vou usar essa formulazinha aqui, que vai comparar a distância do país do cresimentoc alto, o país do crescimento alto seria na prática o pior princípio que nós temos até o momento.
+
+E vai comparar isso com o tamanho da flor daquelas cedas. E aí para isso a gente vai usar o ângulo que utiliza essa fórmula aqui, que vai representar como se fosse o quão seria o ideal como daquela janela crescer.
+
+Então eu entendo que se essa condição já foi atingida, funcionando como o intervalo de confiança aqui, a gente já chegou em vetores que são outros o suficiente, as contrárias estão sempre sentígenas.
+
+E além dos parâmetros, a gente, como o artigo do IELS, não é aberto, a gente pegou da tese de doutorado regional da autora, que faz mais um reídeo, e aí ela usa esses parâmetros aqui, o Beto a gente pegou no Pauch.
+
+E a Ecoscite, que foi a principal base que a gente usou, a gente usou o iPhone de confiança 2 e a gente obteve, de acordo com os cálculos, 95 retas e era igual aqui o que?
+
+Então basicamente por um ponto melhor candidato, ele deve aparecer em 81 das 95 redes. E aí o ônibus foi o bloco de número 38. Então agora eu vou falar das versões de paralelismo que a gente vou para fazer com o algoritmo para poder comparar elas.
+
+Então, a gente tem a versão zero, que é a versão sequencial, ela vai servir de referência tanto no resultado quanto na performance de todas as outras versões.
+
+Na P1, a gente faz várias consultas em paralelo. Na P2, o paralelismo acontece dentro da própria consulta. A P3 tem um mecanismo de não esperar o SSD, então nós não estamos com o SSD, eu continuo a comentar sobre alguma outra forma.
+
+E a SB4 é basicamente a V3, só que com uma pré-bus. E aí, para que a gente conseguisse manter a qualidade entre todas as versões e conseguisse comparar de fato a performance sem mudar a qualidade do resultado, a gente estabeleceu a regra que o resultado tem que ser sempre igual ao deserto, só que não só nos cabezinhos ou mentivos, então tem que ter os mesmos vizinhos, mesmas distâncias, mesmos candidatos, na mesma obra, mesma visita, mesma parada, etc Querendo verificar isso, nós fizemos testes referenciais escenários diferentes, muito baratos e embaixo demais, e introduzimos alguns erros e propositalmente para garantir que esses erros pegadas.
+
+Então aqui na nossa reserva de referência, como eu disse anteriormente, a representação sequencial, ela funciona como se fosse uma máquina de estado. Então, ela vai pedir, ah, eu preciso desse vetor aqui.
+
+E aí ela vai receber esse vetor em seguida. Ela não sabe necessariamente de onde esse setor está vindo. Isso foi importante para a gente conseguir implementar a D3 e a D4 sem precisar mexer muito na implementação para o algoritmo.
+
+E aí a nossa D1, que é o primeiro formulário, de várias consultas ao mesmo tempo. E aí basicamente cada FED vai executar uma consulta inteira, percebe que vão ter primeiras colegas de dinâmico.
+
+E aí ela vai compartilhar somente se visualmente em modas de preventivo. O estado de busca em si vai ser privado ou separado de cada um para não gerar muita interformência entre elas.
+
+Agora falando um pouco da V2. A V2 busca lá dentro dentro da parte do consumo. Não é tão intuitivo a princípio, porque na V0 tudo dentro da consulta foi feito de forma sequencial, só que o objetivo é somar a quantidade de colisões, como se trata de uma soma, a ordem não vai atregar a esse resultado.
+
+A ordem só encontra em dois momentos, que é ou quando tiver uma função de parado ou quando o vetor se dá um candidato. Então, basicamente, na B2, a gente, a cada rodada, escolhe um G, que vai ser basicamente o nosso prending, e aí em paralelo, aliás, a gente vai dividir as retas das treves e aí em paralelo essas redes vão visitar tudo que tem até essa distância G, que seria mais ou menos equivalente do próximo trecho para ver zero, e vai encontrar as colisões em cada thread.
+
+Aí a gente vai achar em que princíp exioatamente cada ponto chegou em horizões. Aí em paralelo a gente vai calcular esses três candidatos e aí por último, só aí que a gente faz em ordem, a gente vai repetir as decisões da preserva.
+
+Então, por exemplo, se acontecer uma pressão de parada no meio dessa rodada, a gente vai constituir isso para obter o resultado idêntico. E aí todo o trabalho que veio acontecer depois dessa função de parada estava sendo descartada.
+
+E quando a gente começou a implementar esse P2, a gente percebeu que estava acontecendo ao início problemas que estavam causando aqui, quanto mais créditos a gente usava, pior era a performance do algoritmo.
+
+E aí a gente conseguiu corrigir isso de duas formas. Primeiro, computadores compartilhados. Então, como todos os pontos estão em todas as retas, e essas retas estavam divididas entre retos diferentes, usando operações atômicas, essas retas estavam concorrendo para esse computador do circuito todo e isso causava um guerreno de performance.
+
+E aí, a medida sabia que cada atleta teve dono de alguns pontos e aí quando uma thread diante dela contabiliza a lesão com um ponto, ela avisa para a thread dono e ela sim faz o incremento desse computador.
+
+E aí a segunda questão foi o nosso share. Então o professor de retas vizinhas na mesma linha de cache era altero para visível.
+
+Então, basicamente, apesar de essas trés estarem em higiene variáveis diferentes, a linha desse teste ficava andando de núcleo lá na CPU muito frequentemente, muito também causava uma vila de performance.
+
+E aí para isso a gente alinhou organizados sempre rituais, então uma linha de cache futuro. Agora o sea que eu tô aqui melhorar a questão 3.
+
+Basicamente o nosso objetivo é não deixar se preocupar enquanto a gente está acostumando esse recebido. Então na D0, como a gente pode ver aqui, basicamente estou fazendo uma computação entre o CP1, encontrei um candidato.
+
+Aí eu vou na SSD e nesse primeiro evento se eu fico ociosa. A nossa proposta para D3 é que a consulta vai pedir o vetor, só que ela vai continuar explorando enquanto esse vetor vai se me consultar com o SSD.
+
+Reculando que os vetores chegam fora de ordem e isso poderia afetar o resultado de você tiver onde descer, então para isso que a gente meio que anotava quais seriam as decisões futuras, que é o valor do consultante SD, para depois aplicar tudo corretamente.
+
+E aí para isso a gente usa o aglô, então foi o prédio para te falar várias consultas e limites separados. Então, o limite de consulta de créditos, de cursos dos ativos e leituras pendentes é separado um dos outros.
+
+E aí, por último a nossa versão 4, ela basicamente tem a mesma ideia do D3, só que ela vai utilizar ela para a busca. É uma espécie de aposta, então assim, a gente vai ter um valor que vai ser um pouco menor que o L. Então assim, no nosso exemplo do CIP, são 95 metros e o nosso L era 81.
+
+Então, antes de chegar nesse evento, eu já sei que aquele vetor é um candidato muito provável. Então eu já tinha muito essa consulta com o SSD para tentar aproveitar o máximo dessa leitura realmente.
+
+E aí se eu construí é realmente o candidato, a leitura é aproveitada e a gente consegue desempenho melhor. Mas pode ocorrer com a gente ele não se tornar candidato e a gente perder essa consulta.
+
+E aí as consultas obrigatórias, ou seja, que viraram candidatos de fatos têm prioridade e as preguntas que não são pensamento próprio, separado das músicas necessárias.
+
+E elas não são colocadas como desperdício, especialmente, e o lineado candidato continua sendo eco, não só vai adiantar a leitura.
+
+Beleza, aí aqui a gente só sumarizou ainda a nossa estrutura, sobre que nós cada faria diferente, mas em termos específicos que a gente estava fazendo lógico.
+
+Então, na B0 e depois a gente só usou o evento para o vídeo e o tempo para esses ideios para o chegar que apareciam para os salantes.
+
+E aí na síntoma, a na V3 a gente usou o período, só que a gente foi uma prédica de carta e faz discutido enquanto o aprédio que está na busca faz outras buscas, enquanto mostra uma terça de premissa.
+
+E a gente também teve um teste usando esse que seja de preciso direto para o que é uma transação do China SCD. E a obstetra em si é continua independente da pessoa que está esperando.
+
+E aí ele pergunta as funções que a gente utilizou para pegar o revolver e entregar os que já pegou esses ideias. E aqui a gente já falava também o que era esse corpo toda época, a gente comparou para ver se só as coisas são todas iguais, porque a gente tem um benchmark de avaliação para ver se isso não vai retornar diferente, isso não vai impactar, porque garantir a gente que todos os resultados são iguais em processo social.
+
+Aí tem uma coisa que até o concluído de uma solução também também perguntatei, mas acabou de comer muito similar ao que a gente conheceu de médico, que a gente não passa esse parâmetro que ele que obriga para você ver inicialmente o conjunto de acceso.
+
+Porque nesse sítio específico que a gente só falou que vê, ele vai ver, ele tem esse sentido de interesse. Então não poderia só simplesmente carregar ele inteiro na quest e ficar lendo, ao invés de carregar só o índice e deixar a base original da SSD para a gente queria analisar.
+
+E aí eu usei esse projeto para comunidade de fundo para publicar ele a ler directo da SSD. Obviamente que se ele lê o letor e depois em outro curso, ele vai o mesmo índice, que é o mesmo melhor, eu conto o contexto que ele precisa, ele não parece que seja confío, ele não vai ter uma teste produzida nesse sentido.
+
+E aí tem um problema de sinistro por conta de fogo. Pode ser que a lei dos vezes não pode entregar blocos quatro mais.
+
+Então, tipo, pode ser que a lei do presencedor esteja entre blocos. E aí eu vou ter que acabar puxando dois blocos, depois mais outros, mas isso acontece de um a cada 2x2 e a gente vai puxando esses termos na nossa análise.
+
+Isso aí aqui é formação de transmissão, aqui só a minha máquina, só se perguntou, escreve como escreveu o conteúdo, essa escreva é PNF, essa base que eu falei.
+
+A gente está usando para análise, mas a gente também está usando um monte, que é bem maior, que seria mais de 20 gigas. E aí realmente não daria para pegar um interpretado de qualquer forma na minha máquina do menos, só que eu tinha feito duas coisas erradas algum dia da interpretação.
+
+E ele é um arco que muito menos de a volte dele. Então eu prefiro não deixar os resultados preliminares aqui para a função relatório para vocês dados errados na área. Mas se a gente vai nos quaroções dois mal.
+
+E aqui a gente fez outras consultas no esquerdo, no nosso canal, e fazendo uma situações, então, para garantir que a proposta de alegrialidade para você para a escola se garante casos diferentes e os agradecimentos e a gente falar e a gente fez as inscrições de rec realalca para de esse nosso audição bem também.
+
+A audiência, na média, a 89 março e a espera para o very quiet. We are still um as a feature, so comum isso.
+
+Aqui, tanto de erro que a gente aceita como o algoritmo. Então, quanto menor for o C aqui, significa que o suficiente está menos tolerante ao quão próximo o vizinho está da nossa consulta.
+
+Então a gente quer algo bem mais preciso. Então, a gente vê que, tipo, óbvio que quanto menor o nosso centro, quanto mais rigoroso a que gente for, ele vai ter que fazer muito mais consumo.
+
+Eu acho que assim, ela aumenta bem rápido o mesmo. Ele vai ter que fazer até a gente chamar o ensino suficientemente. ser aceitado como um linear de nossos parâmetros.
+
+E aqui, tipo, ainda se a gente usar um linear de dois, o recorde fica meio baixo, considerando os nossos top 10 de estudos governados.
+
+Então, isso vai ser interessante com a análise do segredo para mostrar que a gente vai escutar mais rigoroso em relação a essa meta. Aqui não importa a versão, esse aqui vai ser um modelo mesmo, porque todas as versões nossas vão perdendo basamente o mesmo total, a mesma performance, tem a gente legal.
+
+Pode ser. Aqui a gente primeiro comparou a versão número 2, que é a 12, versão as que a gente fez através de uma aula escalada. Então aqui a gente vê o perú deles e mais rápido do Besão, ele prevalece, que é o programa social, o problema direito.
+
+Só que cada um que vai fazer um retorno cada vez mais grande, tanto que o nosso V2, ele já é sete vezes mais rápido que o mesmo maior. E também não tem esse problema de o tempo que ele diminuir, se não está certo.
+
+Ok, é agora comparando o V3 e o V4, porque é nosso primeiro programa, deu falar. E tipo assim, é muito bom tempo que eu fico esperando ela SSCD, do quadro de inicial consentista, estabeleceu, vai fazer educativo.
+
+E esse aqui é o dia os 10 primeiros pesquisos. Por isso que depois eu fiz a matar o monte deles nossos parênteses, que são realmente o cinto. Não fica mais muito tempo.
+
+Isso é o que a gente fez muito poucos resíduos. Então isso acaba no final faz muita diferença até. Fiz uma vagação usando duas ferramentas que eu criei durante ler essas ideias e nem paradas, porque é o período de.
+
+Mas basicamente qual é a diferença nesse caso por conta da nossa base de dados e também da natureza do problema que a gente sabe, até com parâmetros que a gente sabe o cerco de 10 miles.
+
+Então, acho que nesse caso, o B3 e do P1 praticamente não faz diferença de você esperar ou não, mas ele retornar o valor que você quer, porque são peças que eu estou muito bom, do processo total do perigo de um valor.
+
+Aqui a preparar, que é aquela hora que a gente estabeleceu tipo A, pré-carregar alguns vetores que a gente acha prováveis para fazer a consultora.
+
+Também não fez muita diferença, porque teve muitos expertistas. Então, mesmo a gente cair dama, ela não estava certo. Não era necessariamente verdadeiro, tipo assim, se a gente tinha a propriedade que ela escreveceu lá de um vetor dentro dos nossos dez primeiros e acabar com estando, tipo assim, na maioria das coisas.
+
+Pode passar. Ok, aí eu falo que eu vou falar com os deles dos nossos A lembração está muito bom, mas se você estiver aqui, só estava...
+
+Ah, isso é uma palavra. Tranquilo. Oi, então, aqui foi. Ah, precisa que é assim, porque a gente faria 10 miles para o consumo e aqui de fato a esperar vocês depois depois.
+
+Então, a nossa versão que a gente faz aquela esquema de uma esperava ou se você pensar é fica bem mais relevante, então a gente vê que o que a gente esperou aqui é mais relevante se a gente quiser um resultado bem preciso do livro com um recalho muito maior para conseguir se organizar.
+
+Aqui só basicamente mesmo para você poder informar esse programa, o reparo que tinha uma função interessante, porque a pregústica está acertando muito organizada. Aqui a explicação que eu fiz, aí ainda consigo encerrar muito, ela não vai a pena no geral para a nossa situação.
+
+Se fosse um vídeo mais lento, os todos dois que a gente faz talvez seja mais interessante, mas particularmente uma cidade muito grande, talvez ela desculpa, mas como ela está errando muito nesse caso, acho que é o que depende muito da natureza de prossão.
+
+Ok, conclusão que estava aqui, só vale a pena fazer a nossa versão do CSD, se a gente fizer realmente um bem pesquiso e a gente tem que retornar vários pesquisos. Mas a gente na Europa do Norte vai preservar a conclusão com o dataset bem maior para ver se isso se mantém, esse valor se mantém.
+
+Perfeito, vamos agradecer, pessoal. Vou contentar também se eu vou variarizar aqui. Primeiramente, o parabéns sobre o trabalho, excelente trabalho. A única coisa que eu poderia dizer é que poderia tirar baixo nesse momento é atravessar o tempo, mas fora isso, sempre da introdução, ver os visuários, os visuários excelentes.
+
+Do ponto de vista técnico, cara, vocês escolheram um problema muito difícil, porque mexer de quem o disco é difícil, não porque mexer com disco é difícil, mas tentar descobrir o que está acontecendo é difícil, porque tem muita coisa que não está no nosso controle.
+
+Então vocês teriam conseguido fazer essa análise, foi bem legal. Essa análise, eu também, eu vi que tinha um gráfico lá que resolveu qualidade, obviamente.
+
+Para quem quer saber, a sala de custo com similaridade é muito extensa. Esse algoritmo específico, no caso, ele é um pouco mais ineficiente a base, o LSH, do que, por exemplo, o algoritmo de água, o algoritmo de fermatização, porém tem uma vantagem que é garantia teórica.
+
+Ele sabe que eles falam, cara, eu vou ter uma resposta até pelo menos tão próximo do pinhão global. Então, por isso que esse livro é até interessante. Eu achei legal também vocês buscaram sobre a Yu e U e Opensac porem tirar a ideia de onde isso aí.
+
+Não, tipo, é porque eu estava pesquisando formas que poderia mudar. E aí, nos resultados iniciais que a gente estava ter o pequeno sobre esse momento, estava ficando muito ruim.
+
+Aí eu comecei a pensar se tinha outra forma de formular, não sei o quê, até Aiada, por exemplo, mas também o negócio de popular quer.
+
+E aí eu tinha feito uma assistindo que que era tipo mais eu avançava e a gente usava. Aí eu acho que todo mundo vai ser. Porque isso aí é algo que é até avançado.
+
+É difícil ver o pessoal usando regularmente. Questão da ideia do Io Divert, ou o Dret no caso, né? Cara, esse aliente se refere, certo?
+
+Basicamente, eu trouxe, eu acho que eu trouxe o problema, é esse arte na memória. Resolve, beleza? Uma pergunta. O caso se não quiser rolar, eu vou sentir maior aí, certo?
+
+Fico deixando os dados aqui, mas você não está no certo. Quando você aumentarem esse início vai precisar desse Urback? O que vocês acham?
+
+Ah, eu acho que não, por conta do próprio algoritmo, porque pelo que eu observei fazendo vasos um pouco maiores, é que mesmo se fosse uma base muito grande, a gente montando o índice, ele não vai ficar tão grande assim, ele vai pegar, sei lá, 10 minutos para uma fase muito grande.
+
+E as consultas dos vetores, elas eu acho que eu não vou perdendo rodar um maior somos, mas ela não aumenta muito, porque como foi aquela coisa que eu te falei, tipo, existem vários setores que são puxados no consultor de independência e aí ele vai ficar guardado na rede de corpo.
+
+Perfeito. Um detalhe sobre esse UderEdge... Para o trabalho aqui, esse ordinar action foi meio que uma muleta que eles usaram para conseguir fazer a comparação, uma comparação válida para a disciplina.
+
+Não faz sentido vocês limitarem, se eu escrevi um eventual, só permitir arquivos e memória. Beleza? O ideal seria então você rodar, vamos dizer, para uma comunicação, você rodar simplesmente na hora, nem se quiser, sendo o underact.
+
+Só que há o funcionamento seria, cara, atividade muito pequena, obviamente, eventualmente vai entrar com ele agora e vai e não dá um problema. Vocês vão rodar então, rodando com uma carga grande, vira o controle de novo, vira o espaço para soluções.
+
+Achei legal também a ideia de um conceito diferente. Não deu certo, a ciência, mas foi uma ideia extremadidade, foi muito legal. Talvez como essa questão de quando vocês conseguem para o...
+
+Eu não acho que vai dar tempo de fazer, mas só de uma discussão, quando vocês conseguem agora para o página final, agora vocês vão ter um comportamento real no disco.
+
+Entendeu? O Underhead foi até bom o nome disso, porque embora o disco ele seja meio, pode dizer, a gente não sabe exatamente mesmo o que está acontecer.
+
+Não consegue nem mesmo mais receber o que você vê muito bem. Agora, com o sistema de sistema operacional, tirando e colocando lá, vocês vão se utilizar isso também. Então, saber utilizar o sistema operacional é interessante.
+
+Mas eu fiz a principal de caras que a música utilizar essa informação que a gente explica Não, mas o Undergredi, solução excelente, tipo, é algo teórico assim, reforçando muito, que força todo o passo só disco.
+
+E aí você marca a localidade do SEO. Mas tudo bem, para disciplina, excelente. Trabalho agradecendo o Moderact para a Períria, certo? Beleza?
+
+E eu acho que é isso. Alguém tem mais alguma pergunta, algum comentário? Então, muito obrigado, agora é Vito Manuel.
+
+O cara não tá aqui. Caramba. Assim a gente não vê. A gente tem que fazer um trabalho desses aí. Então, tá contigo.
+
+Acabou a nossa pergunta. O cara falar de... Caralho. Caralho. É difícil, né? Esse cara, ele do nada mais de outros sites assim brinquedo, né?
+
+Desprendeu o que ele vai falar. Parece que eu estou fazendo uma adição de doutorado aqui. Então depois dessa apresentação não é.
+
+Estou parado aqui. Eu entorno quatro horas, hoje. Antes também. Acho que o pessoal. O objetivo do meu trabalho é melhorar o equipado de 25s e o foco do trabalho é a modificação, a interface de modificação.
+
+O último política se você veja no Kabcache é utilizado. Mas numa contextualização rápida, o problema tinha falado na fase inicial, quando a gente está usando os modelos de artificial, o que eles fazem, o que os revidores baseados fazem, é eles ocuparem exposições e vão processar elas em cada vez.
+
+Então, o importante desse slide é perceber que o paralelismo que já existe, que a gente já está relacionado ao processamento das aquisições.
+
+Isso tem muita determinaria onde nos teste. Então, existe o agrupamento das aquisições diversas aquisições em lotes. E esses lotes são desenvolvidos em nossos técnicos vão sendo processados pelo estúdio da GPU e uma coisa interessante é que a gente não conseguiu esperar é que o lote inteiro acaba e antes de colocar mais requisições.
+
+Assim que uma requisição mais acaba, a gente pode colocar uma nova inteira e manter o archivo se trabalhar continuamente.
+
+Falando talvez do recurso principal desse trabalho, que é o Gabcash, o Kabcatch continuou a memória de todo mundo, não só as requisitas que estão sendo processadas e que estão ativas, elas ficam, mas também é onde a gente roda no ciclo que a gente poderia aproveitar e reduzir a recuperação.
+
+A recuperação de uma das fontes é nada mais, nada menos do que um desperdício de rendimento é evitável, mas se é evitável e a gente ainda se recuperou, é um desperdício de recurso e de médico no momento.
+
+Então, beleza, a questão da efeito foi otimizado, a ideia de comprar essa é que quando a gente está usando os modelos, a gente manda uma requisição dos caras de PT retorna e dificilmente a gente simplesmente clica na área de fechar com cana mais a vida da conversa.
+
+Principalmente a gente vê a resposta dentro do futuro, respondo, a gente vai colocando ali as ideias. E tudo antes da sua conversa, tudo aquilo que veio antes é uma história, é um potencial prefeito utilizado para que você jogar para aquilo que você vai precisar é um objetivo desse trabalho de evitar isso para isso.
+
+Bom, o que eu falei é a memória, por mais que a gente tenha máquinas super absurdas com muitos tipos de memória, em determinado momento a memória vai acabar e quando ela acaba a gente precisa decidir então qual é o bloco qual é o bloco de um problema que a gente vai despejar para uma requisição ativa ser processada.
+
+A nossa hipótese, pelo menos o objetivo é sempre aproximar muito os experimentos que eu vou mostrar, mas a experimentação geral desse trabalho sempre foi voltada à aproximação do uso real.
+
+Então, o que a gente tem social? A gente tem um instituto. Então a gente manda várias mensagens quando a gente conversa com o chat GPT ou o Pau, por exemplo. E não só isso, a gente também tem causas variáveis, então a gente manda uma mensagem e depois a resposta a gente fica um tempo sem responder, a gente vai fazer outra coisa, depois volta, pensando.
+
+O LRU, que é um país que vai começar lá em a crítica padrão no mercado do LBM, ela fazendo uma análise dessa situação, ela tentar desejar justamente o potencialmente seria reutilizado.
+
+Porque vamos dizer um outro mensagem, o quadro de retorno foi 40 segundos sem retornar segundo nenhuma mensagem do terminal.
+
+São 40 segundos que aquela conversa, aquela iniciação, ela está mudando no tempo. E no Rio aumenta na prioridade a chance de ser sobrevivido. Então, nesse caso mais real, a federal não tem trabalhado.
+
+Então, tem outras formas e outras coisas que a gente poderia levar em consideração para tentar aproveitar mais e conseguir uma taxa de chegação de prefício maior. E quando a gente é esses, a gente tem a recopilação ciência.
+
+Então, o objetivo é a implementação de para ação das políticas e a hipótese inicial é que se a ideia apenas temporal 1 é a mais interessante, quais outras ideias a gente poderia pensar?
+
+E a primeira foi levar em consideração o tamanho das requisições. Porque se eu tenho uma requisição muito longa e eu desvejo ela, eu abro espaço para mais requisições menores entrarem naquele lugar.
+
+E isso é colocar um contexto grande com vários contextos menores. Vários contextos menores seria mais potencialmente mais para nisso para aproveitar.
+
+As políticas que eu implementei até agora são essas. Na verdade está faltando uma, mas eu não tenho resultado, eu não falei que eu estou fazendo. O Helene que é o baseline, já está então ali no default, se é que tem descendentes e ascendentes são as políticas iniciais, então o descendente primeiro libera as instituições maiores, mas a gente ao contrário, melhor as menores.
+
+S3 e o híbrido firme, mas o ídolo é só uma hidrofização do S3FIF com Set Lane, que é chamada S3 Setlane, é uma lixinha diferente, mexe com três filhas, não vou explicar, porque senão vai estar muito bem aqui.
+
+O Litmark, que é uma... é parecido com o Sec Lane, só que em vez da gente ir arrundando conjuntos de blocos de uma vez de organização, a gente vai sempre abaixando várias ou as maiores simultaneamente.
+
+Para o último fixo, é uma variação do setplane como uma fixação de vítima. Então, no sé ainda, por exemplo, se eu tenho uma extensão de estar no 30 e eu preciso de 3 blocos, eu vou tirar três blocos de mim direto.
+
+Então eu tiro, aí fica 27,30. Se numeste futuro eu precisar retirar mais três blocos, eu vou ver que, bom, qual que é a requisição maior?
+
+É a outra stream, quando eu tive a outra stream. Fit será uma vítima, eu sempre vou tirar daquela que primeiro começou a ter muitos blocos. Eu só vou trocar depois por tirar, depois que eu estejar todos os blocos possíveis daquela posição.
+
+O conjunto do experimento, em tudo, dos experimentos que eu fiz, eu tenho um programa da IPF, que é o gerador de carro, HE que vai gerar as conversas com o modelo da IA, por VLM, que é o seu mentor, que tem todo o suporte aos modelos, o modelo que eu usei, que eu tenho usado a União, por exemplo, no PS3.
+
+E a GPU, que é onde a gente tem que fazer teste, é onde o processamento acontece. Eu variei uma 59M, deixa 509.
+
+Isso pode talvez gerar isso em vocês no sentido de, ah, qual que é a validação dos dados que eu vou apresentar? Só que eu garanto que todos os dados, pelo menos todos os resultados que estiveram juntos, eles foram realizados na mesma máquina, quando não existe essa inconsistência.
+
+As métricas principais são essas aqui, naturalmente, o abaixo de acercam de prefluxo, que Flash Token, entre token lei-se, o por diferen premissçou emões estilo e o ul detimamente as premissões, eu só coloquei aqui porque eu nunca quero permissões do curso.
+
+Então eu tive que cuidar de todo esse elemento que eu vou apresentar aqui, não garanto vocês que não havia premissão. Porque se a gente tem premissão, no final das contas é uma degradação total e processamento que está tendo que tirar cortas de sequências ativas para dar para novas infectões que estão chegando agora e que precisam ser processadas.
+
+E os eixos explorados, que é mais ou menos assim, as direções dos experimentos que eu caminhei. Colecer sola de banchas, e aí dentro diz diferentes patrões de chegada.
+
+Paixa de chegada, então, se é uma decisão por segundo, se são cinco reposições por segundo, isso faz muita diferença quando a gente vai observando a sepulação da fila de reposições paralelas.
+
+Ele é tudo aquela ideia de você não ficar jogando incessantemente novas aquisições para lembrar o catch, também o catch no final das contas é o único difícil que a gente consegue, se a gente permite que sejam processados em paralelo, quando a gente conversa por causa do repetimento.
+
+Bom, sobre os resultados. Quando a gente... Se a gente... Se a gente tivesse caixa infinita, a gente não queria precisar se preocupar com político, que a gente só conseguiria jogando aulas interessantes, a gente ia ter histórias infinitos, e a gente não ia precisar de lá, só que, bom, surpresa isso é impossível.
+
+Então quando a gente vai gerando essa pressão em cima do cafec, a gente vai ver como as críticas vão se separando, vão se voltar de formas diferentes.
+
+E esse ponto aqui, por exemplo, dois programas, é um ponto que não existe não, onde não existe muita pressão. Como vocês podem ver, todas as políticas estão bastante próximas, variando de 68 até 72, 1,5.
+
+E conforme a gente vai aumentando, a gente vê a descrição delas. E eu coloquei esses dois pontos aqui para vocês verem que a queda dela não necessariamente segue o mês como a sua.
+
+Então, por exemplo, o L é mil foi o que é mais caro aqui, mas por 64 para 128, ele acaba conseguindo segurar uma taxa de prefixo não tão ruim.
+
+Então, se for comparar o LR1 do século XX, a queda a taxa de 64, de 64 programas é mais acentuado o 700. Então, de forma geral, a conclusão desse slide é que por isso que isso comprimento elas tendem a levar à vantagem quando a gente tem impressão de cache.
+
+Enquanto ele o HP é um comparto que ele não consegue não consegue falar, não consegue migliorar o suficiente para voltar para cima, ela vai conseguir dentro do zero.
+
+Sobrevalixado. Agora são experimentos que não têm cacho constante, que sofrem, que as inscrições são enviadas corbaixadas. Também tem pautas variáveis aqui, são experimentos com 40 segundos de mediana de delay, mais uma variância de 26 segundos, porque as pautas podem variar bastante.
+
+Esse envolvimento da altura de mapa, não estou falando novamente deixando esse alívio aqui, eu tinha maltilado, mas eu refiz esse mesmo experimento, ele está construindo para os 22 anos.
+
+O legal é que é o que você vai comparar realmente o cyclane com o MLM. Quando a gente está vendo essa cidade de 5 anos e tem bushes, tem diferentes taxas de chegada, a gente vê que é um foco mais intenso o blockchain serve, maior é a diferença relativa entre o set vem e o ERP. explicando aqui mais ou menos.
+
+O ERP tem esse suporte a diferentes configurações de intensidade de projetos. Quanto maior o grama, mais ele se aproxima de uma entrega constante.
+
+Então, o 5 aqui seria uma coisa mais próxima de voltar usando o seu cabusando um de uma requisição no segundo. O 5 aqui seria que essa é uma requisição, a gente não consegue dividir de uma recluição no segundo, mas o simplificado seria que ela seria a requisição seria igualmente distribuída durante um segundo.
+
+Quanto mais a configuração é, mais concentradas são as redições enviadas para o servidor e maiores serão os períodos dentro do time, da janela do time segundo, a gente não tem nenhum funções.
+
+E, como eu falei, conforme a gente vai intensificando isso, a diferença vai montando. Então, quando aqui era de um quilombo mais de 20%, a parte de ela ser de prefixo, e tem no final um set lentes que era um pouco mais de 3 vezes.
+
+Certo. Como a gente viu aqui, o que determina se uma política é boa ou não é a política em si é, é o que é onde ela vai inserir.
+
+Então, não existe uma política e talvez tenha um pouco de ingenuidade desse projeto de pensar que eu encontraria uma política mágica que seja em todos os contextos.
+
+Isso acontece. Então, o lado positivo que está usando o EIPEC é que a gente consegue atuar muito as cartas sintéticas para a gente realmente ir caracterizando cada tipo de retínio e vendo cada um específico automatique que leva a vantagem, são razões.
+
+Nos experimentos anteriores que eu mostrei para vocês, vocês podem ter a impressão de que, sim, o LM1 é pior sempre do que sempre nenhum, é que a gente está usando o LMU, mas na metade existem contextos onde o PLU ganha.
+
+Por exemplo, aqui onde a gente tem taxas de chegada não tão intensas com pouco delay. Esses experimentos aqui, eles têm dois segundos de delay disso.
+
+Isso faz sentido, esse resultado faz sentido, porque dois segundos não é muita coisa. E a recência da LFU acaba sendo genérica nesse caso, porque a requisição que acabou de acabar, ela fica no segundo zociosa.
+
+Isso não é tempo suficiente para a LM descartar ela, então o LM1 segura ela. E dois segundos, às vezes, é o tempo suficiente para a requisição, o segundo turbo naquele programa, aparecer e aproveitar aquela aquisição que fala ociosa.
+
+Então o que a gente vê que a gente não tem a pressão que esse caso de latência menor vai igual a cada manhã, só que esses casos podem mudar muito rapidamente.
+
+Então, só de sair de uma taxa de chegada de 1, já conseguir com uma chegada de 2, olha a questão que a gente tem no gráfico. Eu acabei fazendo experimentos super detalhados dentro desse intervalo, mas é interessante observar isso aqui.
+
+A gente tem uma inversão completa, ele me explica muito, então ele vai ficar 7,8 enquanto o set vem, ele baixa mais ou menos 21,5% de cima de grade.
+
+Isso é justificado quando a gente olhar a saturação da fita do patch. Igual eu falei anteriormente, a gente consegue limitar o número de requisições que estão sendo processadas ao mesmo tempo.
+
+E quando a gente fez essa mudança e passou a colocar duas requisitas sobre seguir, isso fez com que o teste enchesse esse mapa e a gente tivesse a formação de vidas de realizações políticas.
+
+Isso acaba impactando bastante na taxa de prefícios. Certo. A classe de taxa tem uma grande importância de tipo de regime, o CECD acaba protegendo mais superfixo e perdendo menos o acerto.
+
+Aqui é um resumo dos diferentes regimes quando a gente não tem pressão, não importa praticamente a retina que a gente está usando, sempre tem espaço suficiente para a organização.
+
+Um campo moderado de chegar aqui um distante, ele falou falar do intervalo menor de Deleuze, o eléctrico acaba se conversando uma condição melhor. E no carro mais pesado grandes rajadas, no século recendente ele vence consistentemente.
+
+Esses dois casos são são legais para ilustrar aquilo que eu estava falando. Quando a gente tem uma faixa de chegada mais baixa, a gente observa que o betal não fica cheio, nunca fica cheio, fica longe de ficar cheio desse.
+
+Então o máximo de posições que processadas ser paralelo que é o 4, simplesmente tinha espaço para 13. E isso, bom, a gente tem poucos de Firecast, a gente não tem nenhuma fin de print em todos os permanentes de prefeito fica mais simples porque a cruzar não tinha mais balança quando a gente altera e uma coisa esses dois gráficos, eles não são o mesmo experimento, variando só a taxa de chegada.
+
+Esse daqui é o experimento de dois slides anteriores, duas segundos de 2023. Esse daqui já é com taxa bastante alta e muito variável.
+
+Mas o importante aqui é enxergar isso aqui. A gente chegar aqui logo no início a gente tem essa atração no pet e fica constante. Então até o final do experimento, e ele só acaba porque eu determino como muitas pessoas ele comeria o experimento, até o final ele fica limitado, em função em paralelo, a gente vê que a fila deções esperando subir anotomicamente, ela nunca cai, nem seja, e a parte de acerto nunca acerta, ela nunca chega num ponto muito alto.
+
+Acho que 8% é o máximo e vai descendo enquanto a gente chegar quase 80, quase 70, como se eu.
+
+E olhando para as métricas que eu tinha falado, no final das contas, não adianta só ter grande prefixo. O grande prefixo precisa se converter com ganho de tempo, ou pelo menos queja recuperado.
+
+Se a gente está evitando recomputação, a gente está ganhando tempo para que a requisição seja computada mais rapidamente e gerar o record dela também mais rapidamente.
+
+Quando a gente olha esses casos de saturação de match, a gente quebra isso, porque uma requisição chega, mas ela fica muito tempo na fita espiral.
+
+Aí o flash do link dela vai ficar muito alto por causa da ferramenta. Então isso aqui é uma situação onde não favorece o ganho de uma política na taxa de acerto.
+
+Só que você tem uma dia de dato qualquer do que. De forma geral, eu fiz vários experimentos consistentemente um dano com o certo link e acaba sendo relativamente bom.
+
+Existem um outlier aqui de um ganho de 60%, que é um centro muito grande, o ataque influenciador, mas escolhe um caso específico. De forma geral, os ganhos ficam na casa de 7%.
+
+E de vez em quando a gente também tem o LR per cena, que são dois pontinhos ali em vermelho, mas não muito.
+
+Acho que eu posso pular. É só falando que 30 minutos, esse pegar 230 minutos, ele não dá a ideia de gerar os valores se a gente estender isso para duas horas.
+
+Então, a gente vai gastar que uma política facultária é muito boa, com isso aí, de 30 minutos, mas se a gente se perde isso, ela pode acabar ficando muito ruim. Isso é só um exemplo de exemplificação de quanto ele seria representado na fila de refresh training, na fila de reposição de esperança.
+
+Fique apagado o CEPAIN como vítima fi Ela é bastante interessante, mas é um resultado super preliminar. É o primeiro resultado contra essa crítica, mas é um resultado top, ele se aproximou bastante do setor internacional.
+
+O chat de PT até agora o meu APV foram dados de experimentos sintéticos. Eu fiz esse experimento com dados reais, que eu já tinha continuado em discussões reais, e foi interessante fazer porque ele dá uma caracterização de fundo seriam as cargas reais.
+
+E como a gente pode ver aqui, 60%, praticamente 61% das conversas, não passam do pesquisa com o mundo. Então, pensando em críticas mais robustas para o futuro, explorar essa questão de probabilidade de um contexto continuar e ser reutilizado como um mundo seguinte, é interessante na consultação.
+
+Bom, isso é um passo paralelo. Esse trabalho não foca em adicionar paralelismo, ele falou em aumentar o ganho paralismo que já existe.
+
+O ganho, depende do registro, o Bel fala que a política vai ter efeitos diferentes dependendo do regime. E o trabalho útil vem de você da reputação e ter um curso maior ali para o mesmo discurso.
+
+Conclusões. Acho que está até para os próximos passos, é aquilo que eu falei, a gente pode ter críticas mais interessantes que vão explorar habilidades que eu uso e não ficar cachotado em ideia só tem provo, ideia só de comprimento.
+
+E é isso. Alguém tem algum problema? Perfeito, vamos agradecer mais. Eu acho que eu tenho mais pontos aqui vazados na tentação que vocês, mas já fica também uma questão para todo mundo.
+
+Às vezes a gente tenta apresentar um negócio que tem um limite tempo em que a gente tem que fazer a pior tarefa que existe para quem criar. Quer pegar você a criança e decidir qualquer multiline, certo?
+
+É difícil, mas a gente tem que ter valores que lá e a gente aprende a entender. Alguns detalhes de algumas coisas que podia ter portado, isso deve cortar, nesse tiver apresentação. Primeiro, o JPT não sempre tem nada ainda, é um trabalho de concluído.
+
+No máximo ele merecia uma linha de trabalho de curso. Se era um mereço slide, quem fala? Se quiser saber pro lado, o Jair PT é nada de outro. Você também falou sobre os dados de 5,90 mais 5,90.
+
+Aí tem um detalhezinho que o leitor, o vídeo, mais atentor e vai dizer, cara, você descobreu, teve uma diferença. Naturalmente você tem que saber mais qual a diferença que é essa.
+
+Então, qual é melhor? Tem diferença? O que acontece? Qual a diferença? Então, quando a gente está rodando com o resto de limites, ele vai dizer, ok, tem uma diferença, o que acontece?
+
+Ah, o que acontece nesse caso? Eu rodei os dois, escolha um, digo, olha, meus dados são essa máquina a longo mais dados que eu tenho, não tem problema. Ah, e eu odeio coisa com automática.
+
+Você tem alguma coisa? Você tem alguma coisa que é interessante você acreditar com seus colegas? Não tem, não tem problema. É de ser a parte complexo, certo? Eu gostei bem da conversualização.
+
+O computador é só para fechar o texto, é só do fato que o PRM é uma mesma diferença de LMs. Mas só tem que colocar falar se valor depois não é esse e outro.
+
+Eu não consigo como você falou que você não vai explicar o S3 sobre. Não era para explicar. Mas na forma que você fizer, é só dizer, cara, a vontade da literatura. É uma comparação.
+
+Se alguém quiser, coloca o coloco, o SPC está, tem o site, tem o vídeo, tem tudo. Uma coisa que você também faz conclusões embaixo de cada gráfico, isso aí vocês podem até utilizar também trabalhar com vocês futuramente.
+
+Fica fácil para você apresentar, fica fácil para o leitor lá. Eu olhei ali e disse que, não, eu dei o formato aqui, já tem 10 minutos aqui, eu estou na quarta apresentação, né min,ha cabeça está fritando, mas eu olhei aqui e eu disse, cara, eu vou tirar água.
+
+Excelente. O gráfico de Burseless ali tem colocado ali no meio só mostrar o que significa burst basicamente economizar um pouquinho e elevar também com o vídeo.
+
+Você falou também, uma coisa que eu não gostei falou que... Ah não, mas aí realmente um vai ser bom, já tem outro, ele esperava, foi uma ingenuidade sua esperava um álbum de novo, um álbum de bom.
+
+Não, a ingenuidade, o seu problema é difícil, problemas difíceis, muito dificilmente tem uma solução normal ótima. Então, isso aí fala só dizer, cara, é a solução do tempo.
+
+É assim que ela se comporta. É isso, certo? E eu falei para vocês, temos aquele slide, os gráficos temporários, saí também para todo mundo mudar, porque aí tudo ali tinha oito gráficos.
+
+Eu lembro que eu falei para você de colocar essas informações mais um slide com oito gráficos e cara, o cara que não sabe o que tem de gráfico vai pau e dizia, nossa, várias vezes não passar minha internet para o iPhone, não tem tempo para explicar, não tem problema, você pode contar, certo?
+
+E um último detalhe também que é sobre a limitação, tem que tomar cuidado quando vai votar os slides para os mundos números. Não tem que ser visualmente líquido.
+
+Então, tem uns caras lá que ficam os números escolhados sem bombar. O cara não é tão slide. E ainda... Slide ainda ser outro problema.
+
+Mas esse que é o problema. Não é o comentário dentro da marca, o que vai entrar de dentro dos slides. Então, isso aí novamente é tempo a experiência, beleza? Do ponto de vista técnico, cara, o que eu acho muito legal.
+
+Você olhou um pouco a ponta, você tentou ver isso que ficava e está acontecendo com sequências detalhes diferentes para tentar dizer, ah, o objetivo é melhorar meu uso.
+
+Mas isso aí não é que você achei legal. E eu acho que uma lata era isso. Alguém precisaria fazer uma pergunta, alguma comentário? Não. Estou certinho.

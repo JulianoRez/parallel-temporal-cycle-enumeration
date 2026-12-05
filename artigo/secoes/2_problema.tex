@@ -1,0 +1,18 @@
+\section{Problema e trabalhos relacionados}
+\label{sec:problema}
+
+Seja $G=(V,E)$ um grafo dirigido em que cada aresta é uma tripla $(u,v,t)$, com $t$ inteiro. Como em~\cite{kumar2018},
+um \emph{ciclo temporal} de tamanho $k\ge 2$ é uma sequência $(s,v_1,t_1),(v_1,v_2,t_2),\dots,(v_{k-1},s,t_k)$ com os
+vértices $s,v_1,\dots,v_{k-1}$ distintos e $t_1<t_2<\dots<t_k\le t_1+\delta$. Arestas paralelas (mesmo par, instantes
+diferentes) geram ciclos diferentes. A aresta de menor instante identifica o ciclo; contar é fazer uma busca a partir de
+cada aresta. A saída é o número de ciclos de cada tamanho.
+
+O 2SCENT~\cite{kumar2018} adapta ao tempo o bloqueio de vértices do algoritmo de Johnson. Cada vértice guarda um
+\emph{tempo de fechamento}, a partir do qual ele não leva de volta a $s$, e a busca reescreve essas anotações quando o
+caminho muda. Uma variante com pré-filtro de fontes faz menos buscas, mas gasta muita memória. Essa busca já foi
+paralelizada em CPU~\cite{blanusa2022,blanusa2023}, com uma busca por thread ou com cada busca dividida entre threads que copiam o estado de bloqueio. A implementação
+pública~\cite{ibmrepo} reúne o 2SCENT, a variante com pré-filtro e as duas versões paralelas, e é a
+nossa referência de corretude e de desempenho.
+
+O nosso limite é um caso particular do tempo de \emph{última saída} de caminhos temporais~\cite{wu2014}, restrito à janela do grupo. Na literatura levantada, não encontramos contagem exata de ciclos temporais em GPU. O trabalho mais próximo é o
+Everest~\cite{yuan2023}, que conta motivos temporais pequenos e de tamanho fixo.

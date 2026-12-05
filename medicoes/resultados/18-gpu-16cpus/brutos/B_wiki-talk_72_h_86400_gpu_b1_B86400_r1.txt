@@ -1,0 +1,62 @@
+/home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 259200 -balde 86400 -bundles 1
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 env {}
+
+Grafo: n = 1140149 (ativos 1094018), m = 6100538 | k = 0 (todos os ciclos), delta = 259200 s | modo dfs, poda 1, balde 86400
+Tempo leitura: 1.171 s | copia para a GPU: 0.243 s | contagem: 0.292 s (fase 1 0.264 s, fase 2 0.028 s)
+Contadores: grupos=1443200, bundles=1, prof_max=27, avanco=422643941, reverso=187852823, rotulos=55759978, dp=2702392
+BFS reversa: rodadas 5471169 (3.79 por grupo), vértices na fronteira 61918786 (11.3 por rodada)
+Arestas examinadas no avanço: 422643941 (1.45 G/s) | lanes ativas 0.0% | passos 72691884 | sementes 0
+Fase 1 auto: vagas S = 230, S2 = 1267 (5.4 MB cada), lançamentos 3, ociosidade 16.3% | fase 2: drenagens 1, grupos quentes 243, tarefas iniciais 3025, lotes 1, ondas 19 (sem fatiar 11), tarefas pegas 33164, reverso recalculado 696475
+Preparação: init CUDA 0.130 s | compactação 0.011 s | grupos 0.020 s | subida 0.053 s | alocação 0.029 s (16 threads no host, lote de grupos 1)
+Memória da GPU em uso: 8.94 GB de 12.43 GB
+# cycle_size, num_of_cycles
+2, 3163599
+3, 1317524
+4, 1482526
+5, 1775798
+6, 2889490
+7, 4559836
+8, 7360177
+9, 10835297
+10, 14074280
+11, 16880012
+12, 21349371
+13, 22296335
+14, 22312869
+15, 22925164
+16, 21448188
+17, 21654494
+18, 12491176
+19, 8039373
+20, 6776078
+21, 3486761
+22, 572156
+23, 114994
+24, 30812
+25, 9632
+26, 576
+27, 192
+Total, 227846710
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 259200 -balde 86400 -bundles 1"
+	User time (seconds): 1.96
+	System time (seconds): 0.46
+	Percent of CPU this job got: 133%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.81
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 388596
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 201595
+	Voluntary context switches: 124
+	Involuntary context switches: 99
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,149 @@
+A mudança de a gente vai dar física, que pode ser uma combinação de próprio algoritmo, por exemplo, lá, se eu opero nessa ordem, ele se divide operações, opera uma ordem contrária, ele se dilete.
+
+Isso é uma mudança que não tem a ver com o paralelismo, mas com o próprio algoritmo, isso é um tipo de coisa que é importante que acertar ele. Se falaria um computador que eu utilizei tanto que veroso algoritmo, senão o ponto é é que exatamente, é a questão da comparação livre, porque você diz, cara, isso é o meu baseline, eu estou querendo fazer uma otimização.
+
+Se você disse que a sua otimização é paralelizada, então a sua tarefa não pode fazer qualquer paralelo mais competente com a palestra em paralelo. Se você diz, eu vou mudar o algoritmo, você pode utilizar sequencialmente tem um prêmio.
+
+Vai ser algum problema com a tela paralelo, precisamente, mas ah, o leite com um X, beleza? Mas agora que esse novo face line, você acaba de organizar isso, beleza, então essa face line, você vê quanto que roda para esse valor de line.
+
+Uma outra coisa também tomar cuidado com o palado é uma vez que ser feito sobre o mercado, onde referam deficiência maior do que em outros nombres, então até que certo?
+
+É a bela coisa que eu falei, cara, até quando vale a pena, certo? É indicar uma coeficiência. Mas isso significa que quando eu vou usar análise também menor, certo que a ser uma análise é baseada no global só e já ficar.
+
+Aí, só também detalhezei isso, vou botar isso no cidade na tua tela. Mas eu acho que era isso. Aí uma pergunta, no caso, qual a arquitetura, todos os cortes, toda se derriche nessa máquina?
+
+sempre bom depender se os piores fazem o slide eles é duas soicas não eram igual threads 64 minutos, 64, 4 minutos.
+
+Então agora a pergunta é um pouco mais difícil, porque você mostrou que todo mundo está em 3264, ilustrei por cá. Eu nem sabia que o estranho do carne, o que aconteceu com esse carinho?
+
+Beleza, dá uma olhada para ver se coloca o relatório. Então é isso, obrigado aí. Eu vou pensar no trabalho sobre a aplicação de técnicas para ativas do algoritmo buscado.
+
+Primeiro aula de produto do texto que a gente é um pouquinho que eu testei na em cima do trabalho superamento com o goleiro e basicamente quando feverei nos formalmente físico e a gente quer o melhor caminho para as pessoas espertos nessa artificial, seriam muito pertes, que só funcionam normalmente envolvem físicas e elas podem ter normalmente duas fases, que é uma fase inclusiva e uma fase fiscal local.
+
+Na fase fiscal local, a gente parte de uma solução inicial de quinta temporada chega na parte local e a gente usa uma fusão de vizinhança que indicam soluções clássicas na solução atual e uma vizinhança que múltipla TT.
+
+Nessa solução a gente, dados uma solução, a gente vai escolher duas elestras, a gente vai ver esse caminho converter essas arestas para incluir e se ele a gente vai inverter o caminho entre as duas arestas e a solução melhor é o que igual.
+
+Então nós temos que trabalhar usar é porque o tempo de execução, o tempo de gastos na escola vale muito alto. E conforme a gente aumenta o mundo diversos tempo que eles querem explodir.
+
+E aí qualquer bastante voy, que vai ficar repitindo forte e uma formal melhoria, até quando não tenha mais melhoria.
+
+E aí a gente tem um problema justamente nessa questão de caralho de melhor e essa lista de inversão, de ser um programa para o paradigma.
+
+Aí a gente fez uma pratificação nesse algoritmo para ele existir a primeira temporante, a gente queria memorar várias áreas de uma vez só, usando uma lista de versões que seria iterada como uma pilha de 300 e deveria respeitar aquela propriedade, de não ter intervalos intercalados.
+
+E a conclusão que tinha chegado antes era que a gente começava a paralelizar o universal que ele gasta muito pouco tempo. Então falando agora sobre como é que eu fiz para paranorizar o principal, que essa foi basicamente a construção desse trabalho.
+
+A primeira coisa que eu fiz para virou levar o balanceamento de carne, que ao invés de eu fazer esse formeado, que ele tirou um core basicamente triangular, eu enterei isso para uma lista de pares, que ela é calculada antes de a gente entrar nesse grupo, ele vai ser perguntado.
+
+Então como a gente vai ter só uma lista de pares, a gente vai ter uma forma um pouco mais confortável para a gente paralelizar. e escalar as flex.
+
+Além disso, para lidar com essa condição de corrida na lista de inversões? Eu era antigo na lista, eu usei um bastante produtor e também da resposta, que seria basicamente o máximo de inversão que a gente pode ter é metade do tamanho da resposta, mas aí você tem uma redição um pouco maior porque não teria exatamente um martual.
+
+Eu tenho um computador, que aí eu faço a... eu intego sobre esse computador toda vez que acontece comigo aqui. E aí eu adici umono índice C. O primeiro elemento é o índice C mais um índice de um elemento.
+
+E aí no final eu faço, depois desse grupo eu faço um sorte, sobre STD sorte do vértice zero até o último plantador do time.
+
+E foi fim que a gente precisava acessar uma colinha de expertios e aí eu basicamente criei uma função chamada write learning vertices, que o que ela faz, ela usa operações atômicas também, que é um vector de centros atualmente e diz quem que é a thread dona de um determinado verso.
+
+O agora padrão vai ser menos 1, porque se for menos 1, eu não tenho uma thread Tem a propriedade sobre esse verte. Ele faz um compartimo outstream com o valor esperado no menos zoom.
+
+Se for menos zoom, ele alguém vai tentar colocar o valor da trade atual que está tentando puxar a propriedade desse vértice.
+
+Se essa preparação for subir sucedida. A ordem vai ser uma parte no list e se um ela falhar vai ser relaxing porque ele não pode bloquear a thread, porque ela tem que ser uma executão.
+
+Se qualquer um dos vértices falhar, porque ele vai liberar sobre todos esses vértices aqui, ele vai restaurar a propriedade para menos um de cada um desses vértices que ele tentou puxar.
+
+E no final ele vai dizer se ele conseguiu pegar a propriedade de outros verdes para uma vez na pele. E aí se ele conseguir fazer isso, aí ele vai encontrar uma melhorinha e vai adicionar na tela de 100 versões que ele pode fazer.
+
+Curti que a gente tinha quatro vezes a esse laçoniado no BMP e daí foi só uma diretiva a gente preparar o for, com um escalotamento de dano de 512.
+
+Eu fiz alguns testes com escalotamentos diferentes, mas eu não a cheguei fazer um gráfico de resultados sobre diferentes tamanhos de desvalamento dinâmico, desvaloramento estáticos, de trabalho daquiado.
+
+E aí fui experimentando tudo. Eu exectei eles em uma máquina processador Ryzen 7 de 1700X, que ele tem oito grupos físicos de processo do grupo e interior de mesma maravilha.
+
+Eu utilizei a gente marcos tivesse prevido, que ele contei com distâncias futuras para um chão viajante e ele tem um resultado conhecido, que era bem importante aqui em quando usando o discurso.
+
+E as instâncias utilizaram 100 em 5 vértices, esse valor acontece porque com menos de 100 vértices o resultado paralelismo acaba sendo muito pior por causa do overhead que eu subi.
+
+E esse menos de 5 mil vértices ficou enviado para a gente conseguir testar o algoritmo do serial, no caso da primeira versão. Os resultados eu acabei fazendo só o resultado do speedup, porque eu esqueci de fazer as zonas métricas, então isso aí vai dar mais um pouco até o final mesmo.
+
+Mas o primeiro conversado é sobre o manejing sequencial, que o manitor é aqueles segundamente para mais 55 versões.
+
+Como a gente pode observar, com o 4D ele tende a ser pior que a versão sequencial de todas as línguas e instâncias, e com 8, 10, 12 threads o resultado tende a ser mais ou menos parecido, exceto quando as instâncias foram muito maiores, que quando as essências da formação levar um pouco mais.
+
+E o speed up fica ajuda dentro de três pontos serviços aqui. Eu não sei se indica apenas se é o overhead de usar as instruções atômicas ou se é uma questão de limite computacional ou limite de agora de banco.
+
+No ganho sobre o método primeiro aprimorante, que daí a gente vai considerar também o mínimo sequencial acima dele. Aqui a escala está em uma escala geográfica, que é 10 vezes mais rápido, 35 vezes mais rápido, a gente consegue ver que o algoritmo paralelo acaba sendo 130 vezes mais rápido do que aquela programação que a gente tinha, que era o forcing público, ele fica em pediu na carta da liberação que ele é para o interior.
+
+E aí eu também pedia a qualidade da solução como para o... o fluoródico. E aí o que a gente vai observar aqui é que no caso do força incluída ele gera soluções de fato melhores, que as soluções partem com a mesma solução inicial, gera uma solução inicial, desce o forse com o mundo, desce com o único sequencial e desce com o algoritmo paralelo ao último término.
+
+E conforme está aprendendo aqui também, aumentar o número de espécie, ele não tende a mudar tanto a qualidade da resposta. Ele vai ficar em retorno de 12, 13% para as instâncias maiores e cerca de 12% para as instâncias medianas, exceto aqui em Point Flex, que ele provavelmente retorno respostas um pouco diferentes no caso da relação das Freds.
+
+Então, só para concluir, eu sei que as métricas do que desvazadas não foram suficientes para entender o comportamento do paradigma de por que é o significado só de 3.6x, por exemplo, ou por que ele transfera só 6 pés.
+
+A gente ganha sobre a versão 6 inicial daquela modificação que eu fiz é só de 3x e sobre o primeiro método vai ser 150 vezes, mas já peguei só o método diferente, então seria uma comparação muito se você fazer dessa forma.
+
+E que apesar da qualidade do método do método de centro, o método centro 51, esse grande desempenho para a gente ter que testar sempre for as soluções iniciais.
+
+Então, teoricamente, a gente poderia ter mais chance de achar uma solução melhor para o MPLUVES. Eu acho que uma coisa que daria para testar é dado a melhor solução que você acha com o M de Urban e aí você roda ela com força incluso para achar a melhor solução.
+
+Perfeito. Obrigado a eles, muito agradecer. Primeiramente, setora de produção aí, do domínio bem direta. Um detalhe para a produção também é que foi muito boa a introdução, só que como você está falando de gráfico, sempre toca o ganhado da boca do papel.
+
+Outra coisa, você falou que o algoritmo você tem que fazer as provas, certo? Então você tem quatro notas, você precisa ver o que exporte com eles ouvidas.
+
+E se você tiver um elegido sorriso, você pode fazer um teste e atualizar o gráfico do fundo para ver se tem melhorído, certo? Porém, podem ter casos onde, vamos dizer, thread 1 tem esse aqui, thread 2 precisa desse daqui precisa desse aqui também, só que esse daqui já desvolve outro, então é que transcerra, certo?
+
+Mantém na estabilidade para o qualquer mais. E aí ele simplesmente vale esse teste e você tete um outro, ou aí não tem a pena, você simplesmente esquece essa expectativa ou você fica tentando até conseguir.
+
+Eu esqueço essa tentativa nessa interação. Por exemplo, se eu achar qualquer melhoria, eu vou limitir esse laço de novo depois. Isso aí que eu possa ter várias melhorias de uma vez só no máximo, numa interação.
+
+Qual foi a condição de parada que você usou mesmo? Quantas melhoras? Ah, sim, outra coisa. Agora você sabe como fica a análise aqui. Eu não acho que você fez isso, mas que ficaria uma análise bem interessante, que é curioso para a análise algoritmo, mas que é só possível no contexto do paralelismo.
+
+Qual é a taxa de falhas dessas tentativas. Porque olha o que está acontecendo, você está gastando muito rápido. Você está gastando tempo, você está fazendo interações.
+
+Se você faz se o seu volume de interações, vamos dizer, tem muita concorrência, eu imagino que isso aí é muito sensível também ao tamanho do gráfico, então você tem um gráfico pequeno, cheio de thread, pode ter muita concorrência e é um fato que você não consegue fazer operação de mão, você não consegue pensar nada.
+
+Então, por um motivo que não tem nada a ver com a capacidade do rápido, que não tem nada a ver com o fluxo de memória, com acesso de totalidade, simplesmente porque você deve ter que fazer muita coisa ao mesmo tempo, você acaba piorando o seu desempenho porque você está gritando e está dentro do mesmo tempo.
+
+Idealmente seria bom fazer também uma implementação que fosse focante. Então, por exemplo, coloco um easy rate em algum 63 pega 4, né?
+
+Coloco um easy rate e o que acontece. Não sei se a gente não se pior, mas isso é uma situação. Agora, se ele disser também, cara, eu comi de tudo, a taxa de sucesso é 90% do interacção.
+
+Ou melhor, a taxa de falha é de 2%, então de 2% de todos os testes que eu executei aqui, isso não é uma condição de comida, mas é uma condição de comida que você não deixou quebrar o programa.
+
+Essas condições de comida simplesmente não oferta para o desempenho. Aí já é mais interessante, então, esse negócio do business rate não vai ter a vida, certo? Então, isso aí vai ser uma sugestão que eu farei para vocês, de ver como que isso vai impactando.
+
+Você questionou, cara, mas por que teve essa eficiência? O gráfico da eficiência também é importante. Você tem escala de unidade um pouco mais ou prata, contando de rato também pode ser legal, que várias pessoas vêm utilizar aqui também, pode ser primeira questão de metade, certo?
+
+Pode ser complicado se eu aprender comunicação de futuro, então tem vários detalhezinhos aí que podem ser, como eu visto em detalhes, aí da relação da terceira lei que é sempre detalhes.
+
+Outra coisa também que eu achei legal, eu acho que é outro valor do grupo, foi a justiça do mesmato. Você pode botar no gráfico lá para mim qualquer um escalabilidade.
+
+Esse, tá? Notem que quando ela testou um basilar, tem dois baselines. Um que é 1x, o outro que é sendo paralelismo. Se você tira, se você coloca, vamos dizer, seu maquinário para tratar do paralelismo roda em um rode só, ainda está e ele consuma instruções.
+
+Esse que ela está mostrando lá, ele foi mais devagar. Isso é um jeito bom de você dar um dinheiro na área, de quando alguém... Vamos dizer algo meio injusto você fazer, uma comparação injusta.
+
+Porque quando alguém diz, nossa, eu melhorei isso aplicando minha solução. Beleza, então você compara com o bem que tinha que era antes, não com a questão piorar, deve ser feliz para depois dizer quanto você melhorou.
+
+Certo? Então, corretíssimo de dizer qual é o stand up da sua solução com esse case line e você não existe nada. Certo? Esse achei bem legal.
+
+Deixa eu ver aqui. Ah, e outro detalhe também, eu achei legal. Bota no gráfico de batalha, por favor. Esse também é importante, porque tem alguns algoritmos que quando eles têm essas condições de corrida, mínimos.
+
+Quer dizer, que o resultado que foi gerado ali, ele vai ser diferente. Eu sei que você mostrou a qualidade em escala. Eles são diferentes, mas eles são próximos.
+
+Eu não estou simplesmente trocando qualidade por desempenho. Porque a gente quer fazer isso, a gente aceita fazer isso. Nossa, eu vou tancar a minha qualidade, vou contar com a metade, o mas mais emprego vai ser um inês no tempo total.
+
+O take-off que o usuário pode aceitar. Você está mostrando aí o quê? Olha, quando eu estou aumentando esse paradigma, sim tem uma irregularidade. Sim, existem condições de corrida que façam com que o resultado seja diferente, porém, tem esses propósitos.
+
+Eu o seu relatório também colocaria isso, a realizar e dizer, ó, está nessa parte. Certo? Isso aqui é legal também. E eu acho que não tem mais ter um lugar, tem alguma pergunta.
+
+Então, agradecer novamente aqui para eles. Então elas vão, elas processam, uma trade que quando a inteligência era sensível, de sacreção de certo e da cidade.
+
+Porque como o dado vários vai ter um custo diferente, então quem vai querer não bloco vai ter dúvida no próximo. O que é isso? concorrente, porque dois metros podem ter dois cargos diferentes do nível de PETs que vai localizar.
+
+Então, quando uma deck D, ela pode representar que uma tem 20, mas o D tem 2, que é diminuiando. Então ela vai compartir e para atualizar, não faz, o ano de deles sem acabar dando um resultado errado.
+
+Aqui é outro exemplo da palavra elétrica se for. Se o novo vértice não passar no bot, ele permanece no botão no mesmo vértice e depois no final da título você está precisando da fronteira de repete e se não, ele entra no avião e se aguarda na lista.
+
+O que eu falo da sincronização dos organismos locais, que esses simultâneas nível de região vai disputar tanto tamanho e quanto melhor. Então as sets vão lá totalmente para reduzir a frequência dos acessos.

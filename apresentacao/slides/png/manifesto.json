@@ -1,0 +1,137 @@
+[
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-01.png",
+  "alt": "Uma poda estática, só de leitura, conta 10^15 ciclos temporais na CPU e na GPU",
+  "notas": "Capa (20 s)\n\"Contamos todos os ciclos temporais de um grafo, a mesma pergunta da IBM. No stackoverflow com janela de 72 horas são\n3 × 10¹⁵ ciclos, e a nossa GPU conta em menos de 10 minutos. A ideia que torna isso possível serve à CPU e à GPU.\""
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-02.png",
+  "alt": "O número de ciclos explode com δ: 1,3 × 10^7 em 12 h, 3,1 × 10^15 em 72 h",
+  "notas": "O problema (50 s)\n- Definição pelo desenho: primeira aresta s → v no tempo t0; cada aresta seguinte com tempo maior e até t0 + δ; sem repetir vértice; paralelas contam separado. É a definição da IBM, e conferimos o histograma inteiro contra ela.\n- Curva: crescimento exponencial com δ. No stackoverflow, de 1,3 × 10⁷ (12 h) para 3,1 × 10¹⁵ (72 h).\n- Transição: \"não dá para enumerar um a um; o que decide é como podar.\""
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-03.png",
+  "alt": "Trocar a poda dinâmica do 2SCENT por um limite estático por grupo deixa as buscas independentes (quadro 1 de 2)",
+  "notas": "A ideia (60 s; dois quadros)\n- Quadro 1: o 2SCENT poda com tempos de fechamento e listas de desbloqueio que cada busca escreve e desfaz recursivamente. É ótimo em 1 thread, mas o estado é da busca e cresce com ela.\n- Quadro 2: nós agrupamos as arestas iniciais por origem e por balde de 1 h; para cada grupo, uma BFS de trás para frente até estabilizar dá R∞(x), a última saída de x que ainda volta a s. A DFS só desce se t < R∞(w). É um limite otimista, então nunca corta ciclo (exata). A DFS só lê.\n- De onde veio: tentamos levar o 2SCENT para a GPU e a pilha de desbloqueio por thread explodiu. (quadro 1 de 2)"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-04.png",
+  "alt": "Trocar a poda dinâmica do 2SCENT por um limite estático por grupo deixa as buscas independentes (quadro 2 de 2)",
+  "notas": "A ideia (60 s; dois quadros)\n- Quadro 1: o 2SCENT poda com tempos de fechamento e listas de desbloqueio que cada busca escreve e desfaz recursivamente. É ótimo em 1 thread, mas o estado é da busca e cresce com ela.\n- Quadro 2: nós agrupamos as arestas iniciais por origem e por balde de 1 h; para cada grupo, uma BFS de trás para frente até estabilizar dá R∞(x), a última saída de x que ainda volta a s. A DFS só desce se t < R∞(w). É um limite otimista, então nunca corta ciclo (exata). A DFS só lê.\n- De onde veio: tentamos levar o 2SCENT para a GPU e a pilha de desbloqueio por thread explodiu. (quadro 2 de 2)"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-05.png",
+  "alt": "Como na IBM, arestas paralelas viram um feixe contado por DP: o higgs cai de mais de 10 min para 15,8 s",
+  "notas": "Bundles (50 s)\n- \"As paralelas a IBM também agrupa; usamos a mesma DP.\" Desenho: 3 tempos de u para v, 2 de v para s, 5 combinações crescentes contadas de uma vez.\n- Gráfico: ganho isolado do feixe, mesmo binário com e sem: higgs passa de 10 min com o feixe desligado; nos bitcoins não há paralelas e o feixe só custa 22%. Ganho isolado de cada técnica é o que o avaliador pede."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-06.png",
+  "alt": "Todos os números são desta máquina; o speedup paralelo é sempre sobre o nosso melhor 1 thread",
+  "notas": "Máquina e regras (45 s)\n- Uma máquina só: 7800X3D, 8 núcleos com 2 threads (CPU i e i+8 no mesmo núcleo), L3 de 96 MB; RTX 4070, 46 SMs.\n- Regras: speedup sempre sobre o melhor 1 thread (três programas que fazem o mesmo trabalho), nunca sobre o paralelo com 1 thread, que é 3% a 12% mais lento. Melhor IBM = mínimo de três algoritmos dela."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-07.png",
+  "alt": "No sequencial, o custo muda de lugar conforme o grafo [em execução: E1, perfil por etapa]",
+  "notas": "Perfil (55 s)\n- [E1] Ler as barras: onde vai o tempo de cada grafo. Três regimes: BFS reversa domina o aml, DFS domina bitcoinotc e higgs, e a leitura pesa no stackoverflow. Esses regimes explicam tudo o que vem depois (SMT, GPU, ponta a ponta).\n- Se o E1 não tiver terminado: dizer que é proporção de arestas examinadas, não tempo."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-08.png",
+  "alt": "Em 1 thread, a R∞ é de 1,3× a pelo menos 161× mais rápida que o melhor sequencial da IBM",
+  "notas": "Ganho algorítmico (55 s)\n- 1,3× a pelo menos 161× sobre o melhor sequencial da IBM, só com 1 thread. \"Isso é algoritmo, não paralelismo; é a nova base.\" Direita: onde o ganho é grande, a IBM examina 245× a 1569× mais; no aml é o contrário, e o nosso ganho é pequeno.\n- Honestidade: o 2SCENT do stackoverflow teve 16 min com outro programa ao lado; descontando tudo, 161×."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-09.png",
+  "alt": "Até 8 núcleos o ganho é quase linear (E(8) de 0,82 a 0,90); o SMT soma 1,06× a 1,42×",
+  "notas": "Escala na CPU (60 s)\n- Formato: quase linear até 8 (E(8) de 0,82 a 0,90), joelho em 8 (fim dos núcleos físicos), depois o SMT soma 1,06× a 1,42×.\n- 9,7× com 8 núcleos não é superlinear: 16 threads de hardware.\n- Stackoverflow abaixo dos outros (0,71): a montagem dos 32 M grupos é serial (1,07 s fora da região paralela).\n- Karp–Flatt só até 8: 0,016 a 0,057."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-10.png",
+  "alt": "Dividir só por grupo para em 3,49×: uma semente tem 22% do trabalho; doar subárvores resolve",
+  "notas": "Balanceamento (60 s)\n- Paralelismo grosso (um grupo por vez) para em 3,49× no bitcoinotc: uma semente tem 22% do trabalho; T_máx/T_médio 3,21.\n- Tarefas: quando uma thread fica ociosa, outra doa metade da subárvore mais rasa; 1,01 e 9,66×, com 21 mil doações.\n- [E2] mostrar o tempo de cada thread (grosso: uma thread carrega o resto) e os escalonadores nesta máquina."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-11.png",
+  "alt": "Na CPU, só a fila de grupos é disputada: pegar 16 grupos por vez tira 25% do tempo, e nada falha",
+  "notas": "Contenção (50 s)\n- O único ponto disputado na CPU é o fetch_add da fila de grupos. Com um grupo por vez, 32 M atômicos disputam a mesma linha; pegando 16 por vez, o stackoverflow cai de 7,9 s para 6,0 s (25%). Curva: cai e satura a partir de 16.\n- Nada falha nem é refeito (fetch_add). Na GPU, o lote piora (grupos do mesmo s viram fila serial num warp); a taxa de atomicMax perdidos na BFS reversa é [E6]."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-12.png",
+  "alt": "O porte fiel da IBM (-algo 4) para a GPU é 169× a 418× mais lento que a nossa GPU",
+  "notas": "IBM na GPU (45 s)\n- \"Por que não só portar a IBM?\" Portamos o -algo 4 fielmente: uma busca por thread ou por warp. É 169× a 418× mais lento que a nossa GPU e passa de 30 min no bitcoinotc: a busca mais longa domina (higgs: 25 min 22 s de 25 min 30 s).\n- O -algo 5, que divide as buscas, não foi portado. No aml a IBM na GPU ganha (1,96×) porque lá o nosso custo é a BFS."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-13.png",
+  "alt": "Na GPU, a mesma busca vira uma DFS por warp, e grupos quentes viram tarefas da GPU inteira (quadro 1 de 2)",
+  "notas": "Nossa GPU (55 s; dois quadros)\n- Quadro 1: fila de grupos; cada vaga (bloco ou warp) faz a BFS reversa num vetor denso e a DFS por warp, 32 arestas por passo.\n- Quadro 2: grupo que passa de 2¹⁵ passos ou de 100 ms vira tarefas que rodam em ondas na GPU inteira. O modo da fase 1 é escolhido sozinho: fica a no máximo 1,19× do melhor fixo, e o errado custaria 1,51×. O prazo existe por causa do watchdog do vídeo. (quadro 1 de 2)"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-14.png",
+  "alt": "Na GPU, a mesma busca vira uma DFS por warp, e grupos quentes viram tarefas da GPU inteira (quadro 2 de 2)",
+  "notas": "Nossa GPU (55 s; dois quadros)\n- Quadro 1: fila de grupos; cada vaga (bloco ou warp) faz a BFS reversa num vetor denso e a DFS por warp, 32 arestas por passo.\n- Quadro 2: grupo que passa de 2¹⁵ passos ou de 100 ms vira tarefas que rodam em ondas na GPU inteira. O modo da fase 1 é escolhido sozinho: fica a no máximo 1,19× do melhor fixo, e o errado custaria 1,51×. O prazo existe por causa do watchdog do vídeo. (quadro 2 de 2)"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-15.png",
+  "alt": "A GPU escala com as vagas até [em execução: E4]; no stackoverflow, a memória das R∞ limita a 452 vagas",
+  "notas": "Escala da GPU (50 s)\n- [E4] Formato da curva: cai com as vagas até saturar; dizer onde satura e por quê (residência por SM ou memória das R∞: 452 vagas de 11,8 MB no stackoverflow)."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-16.png",
+  "alt": "A GPU ganha da CPU de 16 threads em 14 de 16 instâncias (1,25× a 3,92×) e perde onde o custo fixo domina",
+  "notas": "CPU × GPU (60 s)\n- A GPU ganha em 14 de 16 (1,25× a 3,92×); perde no collegemsg (0,11 s contra 0,20 s: custo fixo de preparação e cópia) e no aml (0,79×), onde quase não há DFS para paralelizar.\n- Direita: no wiki-talk a GPU só passa a ganhar entre 24 e 72 h, quando o trabalho supera o custo fixo."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-17.png",
+  "alt": "Mesmo histograma em 1.257 execuções e 7 programas; os testes pegaram um bug nosso e um da IBM",
+  "notas": "Corretude (45 s)\n- Regra: histograma idêntico. Em todas as execuções e programas, o mesmo hash do histograma por instância.\n- Os testes acharam um bug na IBM (int de 32 bits: 18 quintilhões em vez de 2,16 bilhões num grafo de 91 arestas) e um nosso (Total, 0 no paralelo quando a DP transbordava).\n- Mutantes: 5 erros de uma linha (tempo igual, vértice repetido, janela aberta, poda agressiva, DP) — todos pegos."
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-18.png",
+  "alt": "Stackoverflow 24 h: o algoritmo dá 182×, a CPU mais 7,7× e a GPU mais 2,9×; ponta a ponta, a leitura domina",
+  "notas": "Conclusão (60 s)\n- Cascata do stackoverflow: algoritmo 182× (pelo menos 161×), CPU mais 7,7×, GPU mais 2,9×.\n- Ponta a ponta: a leitura do arquivo (11,2 s, 1 thread) vira o gargalo: 16 threads 7,7× → 3,3×.\n- Fechamento: \"o algoritmo decide o regime; o paralelismo vem depois. Próximos passos: leitura paralela e balde adaptativo.\""
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-19.png",
+  "alt": "",
+  "notas": "Reserva: "
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-20.png",
+  "alt": "Reserva — as 16 instâncias, medidas nesta máquina",
+  "notas": "Reserva: Reserva — as 16 instâncias, medidas nesta máquina"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-21.png",
+  "alt": "Reserva — a base de 1 thread: três programas, três algoritmos da IBM",
+  "notas": "Reserva: Reserva — a base de 1 thread: três programas, três algoritmos da IBM"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-22.png",
+  "alt": "Reserva — a IBM escala melhor nos 8 núcleos, mas parte de um sequencial muito mais lento",
+  "notas": "Reserva: Reserva — a IBM escala melhor nos 8 núcleos, mas parte de um sequencial muito mais lento"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-23.png",
+  "alt": "Reserva — Karp–Flatt só nos núcleos físicos: fração serial de 0,016 a 0,057",
+  "notas": "Reserva: Reserva — Karp–Flatt só nos núcleos físicos: fração serial de 0,016 a 0,057"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-24.png",
+  "alt": "Reserva — condição de parada e disputa entre threads",
+  "notas": "Reserva: Reserva — condição de parada e disputa entre threads"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-25.png",
+  "alt": "Reserva — o balde de 1 h não é o melhor em 3 das 4 instâncias medidas",
+  "notas": "Reserva: Reserva — o balde de 1 h não é o melhor em 3 das 4 instâncias medidas"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-26.png",
+  "alt": "Reserva — o que tentamos e não funcionou",
+  "notas": "Reserva: Reserva — o que tentamos e não funcionou"
+ },
+ {
+  "png": "/home/juliano/ciclos-temporais-main/apresentacao/slides/png/p-27.png",
+  "alt": "Reserva — fora da disciplina, o que mudaria",
+  "notas": "Reserva: Reserva — fora da disciplina, o que mudaria"
+ }
+]

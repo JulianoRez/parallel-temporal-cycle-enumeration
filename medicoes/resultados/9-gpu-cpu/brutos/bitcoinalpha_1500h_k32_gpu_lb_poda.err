@@ -1,0 +1,6 @@
+Aviso: C reduzido de 2^23 para 2^21 para caber na memória
+Grafo: n = 7605, m = 24186 | k = 32, delta = 5400000 s | modo lb, poda 1, fusao 1, C = 2^21
+Tempo leitura: 0.009 s | copia para a GPU: 0.184 s | contagem: 0.050 s
+Arestas examinadas no avanço: 170754962 (3403.0 M/s) | pedaços: 459 | lotes: 1
+Poda: arestas no reverso 2846145 | rótulos 1418773 | lotes divididos 0 | lotes com poda parcial 0
+Memória da GPU em uso: 8.94 GB de 12.44 GB

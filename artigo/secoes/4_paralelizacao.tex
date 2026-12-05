@@ -1,0 +1,29 @@
+\section{Paralelização}
+
+\subsection{CPU com OpenMP}
+\label{sec:cpu}
+
+Cada thread retira grupos de uma fila compartilhada em lotes de 16 (um \texttt{fetch\_add} por lote), na ordem do CSR,
+para que grupos consecutivos da mesma origem reaproveitem as linhas de cache, calcula \Rinf\ num vetor próprio e faz as
+buscas com pilha explícita. Dividir só por grupo não basta. No bitcoinotc ($\delta=1000$\,h), uma única aresta inicial leva
+38,6\,s dos 172,7\,s do sequencial, o que limita a 4,5\x{} qualquer divisão por grupo ou por aresta inicial. Por
+isso, a cada 128 passos a busca consulta um contador de threads ociosas; se houver alguma, ela toma o nível mais raso da
+pilha com pelo menos duas arestas por examinar, entrega a metade final delas, com o prefixo do caminho, a uma tarefa
+OpenMP~\cite{ayguade2009} e segue com a outra metade. Níveis rasos carregam as maiores subárvores e os menores prefixos. As tarefas de um grupo ficam num
+\texttt{taskgroup}, e até ele terminar o vetor \Rinf\ do grupo continua válido; como ninguém o escreve, ele é
+compartilhado por ponteiro, sem cópia nem trava. Histogramas e pilhas são privados. Fora o contador de threads ociosas
+e o próprio runtime de tarefas, a única disputa é o \texttt{fetch\_add} da fila, que nunca falha nem refaz trabalho.
+
+\subsection{GPU com CUDA}
+\label{sec:gpu}
+
+Cada busca em profundidade é executada por um warp. Num passo, as 32 lanes examinam as próximas 32 arestas de saída do
+vértice atual, uma por lane: a lane conta o ciclo se o destino é $s$ e marca a aresta como candidata se $\Rinf(w)>t$ e
+$w$ não está no caminho. O warp desce pela primeira candidata e guarda as demais numa máscara de 32 bits para o
+retrocesso. Os vértices do caminho ficam numa tabela de dispersão em memória compartilhada, e a pilha fica em memória global, com o topo em registradores.
+
+Na \emph{fase 1}, cada vaga (um bloco de 4 warps ou um warp, escolhido automaticamente nos primeiros lançamentos)
+retira um grupo de uma fila global, faz a busca reversa num vetor denso próprio, com \texttt{atomicMax} precedido de uma
+leitura, e depois as buscas das arestas iniciais. Um grupo que passa de $2^{15}$ passos ou de 150\,ms desde o início do lançamento vai para a \emph{fase 2}, em que suas pilhas viram tarefas para todos os warps da GPU, em ondas. Quando um quarto dos warps fica ocioso (depois de 2\,ms), a onda termina e as pilhas vivas viram as tarefas da seguinte. O prazo, medido pelo relógio da GPU, é
+obrigatório, porque com o monitor ligado o driver encerra kernels longos. Um caminho com mais de 256 arestas interrompe a contagem com aviso, o que nunca ocorreu
+(o maior ciclo das instâncias reais tem 87 arestas).

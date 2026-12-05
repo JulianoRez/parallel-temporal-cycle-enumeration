@@ -1,0 +1,176 @@
+   Guia Final: Domínio Técnico, Redação do Artigo (Parte CPU) e Comparação Justa com a IBM
+
+  Este guia consolida tudo que foi construído até o estado atual do repositório (d3f78c4, 16
+  instâncias incluindo stackoverflow 72 h), explica exatamente por que cada escolha técnica funciona e
+  entrega um roteiro pronto para você escrever sua parte do artigo e defender a apresentação com
+  segurança total.
+  ──────
+  Parte 1 — Domínio Completo: Tudo que Foi Feito e Por Quê Funciona
+
+  1.1 A base algorítmica (sequencial.cpp e grafo.hpp)
+
+  Antes de qualquer thread, o ganho algorítmico (de 1,3× a 174,8× sobre o IBM 2SCENT sequencial) vem
+  de quatro propriedades que também tornam o algoritmo ideal para paralelização:
+
+  1. Unicidade temporal sem simetria de vértices: Como os timestamps de um ciclo temporal são
+  estritamente crescentes (t₀ < t₁ < … < tₖ₋₁ ≤ t₀ + δ), todo ciclo tem uma única aresta inicial de
+  menor tempo (s → v, t₀). Cada aresta do grafo gera uma árvore DFS independente, sem ciclos
+  duplicados.
+  2. Agrupamento por (s, balde de 1 h) + Poda R_∞ pré-computada (BFS reversa até ponto fixo):
+      • No 2SCENT da IBM, a poda (closing times) é mutada dinamicamente durante o backtracking da DFS
+      (o que exige estado mutável por busca, dificulta paralelismo e faz o -algo 10 estourar 25 GB de
+      RAM).
+      • No nosso algoritmo, antes de rodar a DFS de um grupo, uma BFS reversa a partir de s na janela
+      $(lo, T]$ calcula r_inf[x]: o instante mais tarde em que ainda é possível sair de x e retornar a
+      s com tempos crescentes ≤ T (relaxando simplicidade de vértices).
+      • Por que funciona tão bem: (a) é um limite otimista, logo podar quando r_inf[w] <= tw é 100%
+      exato; (b) custa apenas O(V) de memória; (c) durante toda a DFS do grupo, r_inf é estritamente
+      read-only — zero locks, zero race conditions!
+  3. Estrutura CSR tripla (grafo.hpp): CSR direto ordenado por timestamp (busca binária upper_bound
+  acha exatamente o intervalo ativo (tw, tmax]), CSR reverso ordenado por timestamp + rnext (pula
+  arestas paralelas dominadas na BFS reversa), e vista de bundles (bdst/bts + prev_t/next_t).
+  4. Compactação de arestas paralelas (-bundles 1) com DP de 2 ponteiros: Em vez de ramificar
+  exponencialmente sobre múltiplas arestas paralelas u → w, a DFS segue apenas a primeira aresta do
+  bundle após o tempo de chegada a e, ao fechar em s, conta em O(arestas dos bundles) todas as
+  combinações estritamente crescentes em uint64_t (evitando inclusive um bug de overflow de 32 bits
+  que encontramos no código da IBM em collegemsg!).
+  ──────
+  1.2 Evolução da Paralelização em CPU (paralelo.cpp): O que Testamos e Por Quê Cada Estratégia Ganhou
+  ou Perdeu
+
+  Para provar que a solução final não foi "chute", construímos e medimos uma progressão sistemática de
+  5 estratégias + 4 schedules OpenMP (todas validadas bit-a-bit contra sequencial.cpp e IBM):
+
+   Estratégia /     │ Ideia                │ O que aconteceu na       │ Por quê? (Explicação
+   Schedule Testado │                      │ prática (Ryzen 5 3600,   │ arquitetural)
+                    │                      │ 12T)                     │
+  ──────────────────┼──────────────────────┼──────────────────────────┼───────────────────────────────
+   coarse + static  │ Divide os grupos em  │ Colapsa em grafos        │ Em grafos temporais reais
+   (bloco)          │ blocos fixos         │ assimétricos: 1,28× no   │ (SNAP), vértices de ID baixo
+                    │                      │ bitcoinotc 1000 h        │ costumam ser os mais
+                    │                      │ (imbalance = 7,65×)      │ antigos/ativos; 1 thread
+                    │                      │                          │ herda quase todo o trabalho.
+   coarse + guided  │ Blocos grandes no    │ Tão ruim quanto static:  │ guided entrega um bloco
+                    │ início, decrescendo  │ 1,29× no bitcoinotc 1000 │ gigante N/(2T) logo no começo
+                    │ até 1                │ h (7,33×), 3,19× no      │ do laço (s = 0) — exatamente
+                    │                      │ collegemsg               │ onde está o cluster mais
+                    │                      │                          │ pesado!
+   coarse +         │ Fila dinâmica com    │ Trade-off insolúvel:     │ Granularidade de grupo não
+   dynamic(chunk)   │ chunk 1, 16, 64, 256 │ dynamic(1) perde         │ consegue dividir uma única
+                    │                      │ contenção no wiki-talk   │ árvore DFS que leva >65 s em
+                    │                      │ (2,68 M grupos: 6,39× vs │ 1 thread.
+                    │                      │ 7,82× em chunk=256);     │
+                    │                      │ dynamic(64) desbalanceia │
+                    │                      │ collegemsg (6,90× →      │
+                    │                      │ 4,57×); nenhum quebra    │
+                    │                      │ retardatária de 1 grupo  │
+                    │                      │ (bitcoinotc 1000 h:      │
+                    │                      │ 3,56×–3,62×)             │
+   lpt (ordenação   │ Ordena todos os      │ Regressão de +59% em 1T  │ (1) Grau estático total
+   global)          │ grupos por grau      │ no wiki-talk (18,3 s →   │ prediz mal o trabalho na
+                    │ estático decrescente │ 29,0 s) e não resolve    │ janela temporal; (2)
+                    │                      │ bitcoinotc 1000 h        │ embaralhar 2,68 M grupos
+                    │                      │ (2,73×)                  │ destrói a localidade espacial
+                    │                      │                          │ no CSR (baldes consecutivos
+                    │                      │                          │ do mesmo s deixam de reusar
+                    │                      │                          │ linhas quentes de L2/L3).
+   seeds (mid-      │ Grupos com ≥ 16      │ 6,46× no wiki-talk,      │ Sofre dos dois lados: quando
+   grained)         │ sementes             │ 6,13× no email-eu, 3,53× │ muitos grupos têm ≥ 16
+                    │ compartilham R∞ e    │ no bitcoinotc 1000 h     │ sementes (19.553 no wiki-
+                    │ paralelizam [ini,    │                          │ talk), cria milhares de
+                    │ fim)                 │                          │ barreiras fork/join; quando a
+                    │                      │                          │ retardatária vem de 1 única
+                    │                      │                          │ semente, dividir sementes não
+                    │                      │                          │ resolve.
+   hybrid_lb        │ Fronteira rasa       │ Vence em hubs rasos      │ Expansão rasa não alcança
+   (Gunrock raso)   │ (níveis 1–2) + LB    │ densos (email-eu 84 h:   │ explosões combinatórias
+                    │ (prefix-sum + busca  │ 7,42×) com < 0,05 MB de  │ profundas (prof_max = 57). Já
+                    │ binária) + DFS       │ fronteira, mas trava em  │ fronteira pura sem limite
+                    │                      │ bitcoinotc 1000 h        │ estoura RAM (> 250 MB num
+                    │                      │ (3,24×)                  │ único grupo já em
+                    │                      │                          │ profundidade 7–8, provado via
+                    │                      │                          │ -modo frontier_stats).
+   tasks final (CSR │ Fila atômica em      │ Vence em TODOS os        │ Combina todos os ganhos sem
+   + chunk=16 +     │ lotes de 16 grupos   │ regimes: 7,30×–7,72× na  │ os custos (detalhado abaixo).
+   doação sob       │ em ordem CSR +       │ Ryzen 5 3600 (6C/12T) e  │
+   demanda +        │ doação no nível mais │ 6,8×–9,6× (mediana       │
+   __restrict__)    │ raso da pilha apenas │ 8,55×) na 7800X3D        │
+                    │ quando               │ (8C/16T) com imbalance = │
+                    │ threads_ociosas > 0  │ 1,000×–1,025× em todas   │
+                    │                      │ as 15 instâncias!        │
+  ──────
+  1.3 Por Que a Solução Final em CPU (tasks CSR) Funciona Tão Bem (Os 5 Pilares)
+
+  1. Ordem CSR natural + lote -chunk 16:
+      • Manter os grupos ordenados por s = 0, 1, 2, ... preserva o reuso de cache L1/L2/L3 entre
+      baldes consecutivos do mesmo vértice s.
+      • Reservar 16 grupos por fetch_add reduz a contenção atômica em 16× nos grafos com milhões de
+      grupos (wiki-talk 72 h saltou de 6,35× → 7,58× na Ryzen 5 3600).
+  2. Doação sob demanda controlada por threads_ociosas > 0:
+      • A checagem de doação roda apenas a cada 128 passos e só cria tarefa se existir pelo menos uma
+      thread ociosa (que terminou a fila de grupos ou está aguardando no taskgroup).
+      • Efeito real medido na 7800X3D (16T): Em wiki-talk 72 h, stackoverflow 24 h e aml-hi-medium 720 h, o número de tarefas doadas foi literalmente 0 (zero overhead de runtime OpenMP!). Já em
+      bitcoinotc 1000 h (21.660 tarefas) e stackoverflow 66 h (3.792 tarefas), a doação entra
+      instantaneamente assim que o primeiro núcleo esvazia a fila, derrubando o desbalanceamento para
+      1,000×–1,014×.
+  3. Divisão no nível mais raso disponível da pilha DFS (shallowest-first):
+      • Ao doar, a thread varre a pilha de lvl = 0 para cima procurando o primeiro nível com hi - e >= 2 e divide [e, hi) ao meio (mid = e + (hi - e)/2).
+      • Níveis rasos representam subárvores gigantes (amortizam o custo da tarefa) e têm prefixos
+      minúsculos para copiar (poucos inteiros). E como não há teto artificial de profundidade,
+      consegue dividir até subárvores profundas (prof_max = 57 no bitcoinotc e 87 no stackoverflow 72 h).
+  4. Compartilhamento zero-copy de R∞ via #pragma omp taskgroup + Pool de ContextoDFS:
+      • Cada thread tem seu próprio r_inf[n] e envolve a busca do grupo em #pragma omp taskgroup.
+      Todas as tarefas filhas e netas recebem apenas o ponteiro const int32_t *r_inf_p (read-only,
+      zero cópia de memória). O taskgroup garante que todas as descendentes terminem antes de
+      limpa_reversa() limpar r_inf.
+      • Cada thread mantém um pool reutilizável de ContextoDFS (vis[n] + pilha), evitando alocações
+      dinâmicas em cada tarefa roubada.
+  5. Otimização do laço quente com __restrict__ e registradores + correções de borda (6562153):
+      • Como vis é uint8_t* (unsigned char*), em C++ o compilador precisa assumir que escritas em
+      vis[w] podem fazer aliasing com campos da struct (hist, avanco, prof_max, g.off). Cachear os
+      ponteiros como __restrict__ e acumuladores em variáveis locais derrubou o overhead 1T no
+      bitcoinotc 800 h de +22% para +6,9% e elevou o speedup 12T de 5,28× → 7,30×!
+      • Robustez (commit 6562153): combinar (em vez de sobrescrever) transbordou após conta_bundles,
+      recarregar hist_p/hist_sz após #pragma omp task (que é ponto de escalonamento e pode realocar
+      st.hist em ciclos ≥ 64), e tratar OMP_THREAD_LIMIT < -n.
+
+  ──────
+
+  Parte 2 — Respostas Prontas para Perguntas Difíceis da Banca
+
+  1. "Por que o speedup de vocês passou de 8× numa CPU de 8 núcleos físicos (e de 6× na de 6
+  núcleos)?"
+  │ "Porque ativamos SMT (16 threads na 7800X3D; 12 na Ryzen 5 3600). Em buscas irregulares em grafos,
+  │ o núcleo físico passa boa parte dos ciclos esperando dados da cache L3/RAM em buscas binárias e
+  │ acessos ao CSR. A segunda thread SMT aproveita esses ciclos ociosos de latência, rendendo ~15–29%
+  │ além do número de núcleos físicos — e nunca perto de 16× porque ambas dividem as mesmas unidades
+  │ funcionais."
+
+  2. "Por que na tabela a IBM teve 11,6× no stackoverflow 24 h e o OpenMP de vocês teve 8,0×?"
+  │ "Por dois motivos claros: primeiro, o 11,6× da IBM não é self-speedup — compara o Johnson paralelo
+  │ (-algo 5) contra outro algoritmo (2SCENT, -algo 9). Segundo, nosso sequencial já faz 175× menos
+  │ trabalho nessa instância (47,7 s contra 2 h 19 min), então custos fixos de alocação de vis/r_inf
+  │ para 6 milhões de IDs por thread pesam mais pela Lei de Amdahl. Em tempo absoluto com 16 threads,
+  o
+  │ nosso roda em 6,0 s contra 12 min 2 s da IBM (120× mais rápido)."
+
+  3. "Por que guided foi tão mal quanto static no bitcoinotc 1000 h?"
+  │ "Porque o escalonador guided começa atribuindo blocos grandes proporcionais a N/(2T) no início do
+  │ espaço de iteração (s = 0). Em grafos reais de redes temporais, os vértices de menor ID costumam
+  │ ser os mais antigos e mais conectados; assim, guided concentra a região mais densa numa única
+  │ thread logo no primeiro bloco (imbalance = 7,33×)."
+
+  4. "Por que não usaram a abordagem de fronteira do Gunrock na CPU?"
+  │ "Nós implementamos e medimos tanto o perfil de RAM de uma fronteira pura (frontier_stats) quanto
+  um
+  │ híbrido raso (hybrid_lb). Em enumeração de ciclos, a fronteira armazena caminhos parciais (não
+  │ vértices), explodindo para >250 MB num único grupo já na profundidade 7–8, enquanto a DFS mantém
+  │ uma pilha de ~2 KB quente na cache L1/L2. Na CPU, com núcleos MIMD independentes, DFS + doação de
+  │ subárvores supera fronteiras em memória, localidade e balanceamento de árvores profundas."
+
+  5. "Como garantem que o código paralelo conta exatamente os mesmos ciclos que o sequencial e a IBM?"
+  │ "Conferimos em todas as execuções o hash do histograma completo por tamanho de ciclo (não só o
+  │ total) e os contadores internos de arestas avançadas (avanco) e chamadas de DP (dp), além de uma
+  │ bateria de 78 grafos sintéticos contra o IBM -algo 9 cobrindo casos extremos de arestas paralelas,
+  │ OMP_THREAD_LIMIT e detecção de overflow de 64 bits."
+

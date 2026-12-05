@@ -1,0 +1,92 @@
+/home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/bitcoinotc.txt -tws 3600000 -balde 60
+# cpus 0 env {}
+
+Grafo: n = 6006 (ativos 5881), m = 35592 | k = 0 (todos os ciclos), delta = 3600000 s | modo dfs, poda 1, balde 60
+Tempo leitura: 0.004 s | copia para a GPU: 0.174 s | contagem: 9.496 s (fase 1 0.045 s, fase 2 9.451 s)
+Contadores: grupos=34004, bundles=0, prof_max=57, avanco=49363764340, reverso=8042911, rotulos=2577121, dp=0
+BFS reversa: rodadas 185038 (5.44 por grupo), vértices na fronteira 3130945 (16.9 por rodada)
+Arestas examinadas no avanço: 49363764340 (5.20 G/s) | lanes ativas 0.0% | passos 33263492412 | sementes 0
+Fase 1 auto: vagas S = 368, S2 = 4096 (0.1 MB cada), lançamentos 1, ociosidade 74.8% | fase 2: drenagens 1, grupos quentes 799, tarefas iniciais 8757, lotes 1, ondas 111 (sem fatiar 107), tarefas pegas 1313635, reverso recalculado 1478392
+Preparação: init CUDA 0.168 s | compactação 0.000 s | grupos 0.000 s | subida 0.000 s | alocação 0.005 s (1 threads no host, lote de grupos 1)
+Memória da GPU em uso: 2.07 GB de 12.43 GB
+# cycle_size, num_of_cycles
+2, 12942
+3, 2811
+4, 6512
+5, 13416
+6, 27886
+7, 58842
+8, 126233
+9, 272395
+10, 583753
+11, 1183509
+12, 2315486
+13, 4261695
+14, 7412118
+15, 12083107
+16, 18481439
+17, 26546088
+18, 35962625
+19, 46180702
+20, 56410131
+21, 65749023
+22, 73206970
+23, 78110430
+24, 80189005
+25, 79670290
+26, 77063950
+27, 72892475
+28, 67601922
+29, 61537540
+30, 54982294
+31, 48201378
+32, 41429436
+33, 34858386
+34, 28683109
+35, 23057876
+36, 18109509
+37, 13892586
+38, 10414691
+39, 7620790
+40, 5440502
+41, 3785210
+42, 2561914
+43, 1683601
+44, 1074296
+45, 662701
+46, 394700
+47, 225197
+48, 123334
+49, 64171
+50, 31544
+51, 14229
+52, 5888
+53, 2134
+54, 694
+55, 181
+56, 32
+57, 5
+Total, 1165283683
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/bitcoinotc.txt -tws 3600000 -balde 60"
+	User time (seconds): 9.51
+	System time (seconds): 0.21
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 112112
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 8752
+	Voluntary context switches: 296
+	Involuntary context switches: 349
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

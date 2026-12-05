@@ -1,0 +1,11 @@
+grafo, janela, algoritmo, threads, status, tempo_relogio_s, pico_ram_mb, ciclos, leitura_grafo_s, enumeracao_s, inicio
+wiki-talk, 1h, 2SCENT com source detection, 1, terminou, 12.52, 1458, 1024678, 5.005, 7.388, 07/11 05:10:50
+wiki-talk, 3h, 2SCENT com source detection, 1, terminou, 14.7, 1729, 1427409, 4.869, 9.708, 07/11 05:11:03
+wiki-talk, 6h, 2SCENT com source detection, 1, terminou, 17.24, 2045, 1710657, 4.927, 12.189, 07/11 05:11:17
+wiki-talk, 12h, 2SCENT com source detection, 1, terminou, 21.56, 2648, 2061369, 4.865, 16.566, 07/11 05:11:35
+stackoverflow, 1h, 2SCENT com source detection, 1, terminou, 195.63, 8268, 7377757, 88.272, 106.128, 07/11 05:11:56
+stackoverflow, 3h, 2SCENT com source detection, 1, terminou, 225.84, 9869, 9627612, 87.84, 136.744, 07/11 05:15:12
+stackoverflow, 6h, 2SCENT com source detection, 1, terminou, 272.39, 11737, 10806025, 92.614, 178.526, 07/11 05:18:58
+stackoverflow, 6h, Johnson temporal fino (algo 5), 16, terminou, 167.96, 8112, 10806025, 87.785, 78.901, 07/11 05:23:30
+wiki-talk, 12h, Johnson temporal fino (algo 5), 16, terminou, 8.36, 827, 2061369, 4.954, 3.273, 07/11 05:26:18
+FIM 07/11 05:26:26

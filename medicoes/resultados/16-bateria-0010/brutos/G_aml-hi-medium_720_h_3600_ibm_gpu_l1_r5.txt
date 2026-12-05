@@ -1,0 +1,59 @@
+/home/juliano/ciclos-temporais/build/ibm_gpu -f /home/juliano/teste_ciclos/dados/aml-hi-medium.txt -tws 2592000 -lanes 1 -limite 1800
+# cpus 0 env {}
+
+Grafo: n = 2077023, m = 29336378, pares = 2998917, delta = 2592000 s | vagas residentes 29440 (uma por thread)
+Passada 1: 29336378 arestas iniciais | 29440 vagas de 0.096 MB (H = 1024, P = 2048) = 2.84 GB
+  0.672 s, 4 lançamentos | buscas terminadas 26527688, estouradas 24439 | visitas 177466997 | passos 688642320 | ativas no fim: 0
+Passada 2: 24439 arestas iniciais | 15453 vagas de 0.670 MB (H = 8192, P = 16384) = 10.35 GB
+  0.256 s, 2 lançamentos | buscas terminadas 22962, estouradas 1477 | visitas 40831077 | passos 186480678 | ativas no fim: 0
+Passada 3: 1477 arestas iniciais | 1968 vagas de 5.257 MB (H = 65536, P = 131072) = 10.35 GB
+  0.658 s, 4 lançamentos | buscas terminadas 1465, estouradas 12 | visitas 16369652 | passos 63333752 | ativas no fim: 0
+Passada 4: 12 arestas iniciais | 246 vagas de 41.958 MB (H = 524288, P = 1048576) = 10.32 GB
+  5.081 s, 24 lançamentos | buscas terminadas 12, estouradas 0 | visitas 3013589 | passos 10995191 | ativas no fim: 0
+Tempo leitura: 4.901 s | copia para a GPU: 0.183 s | contagem: 7.079 s
+IBM na GPU: passadas 4 | buscas 26552127 | refeitas 25928 | Vertex visits: 237681315 | passos 949451941 (úteis 842354639)
+Estado por busca: até 292666 vértices, 360929 pares, pilha do unblock 10 | busca mais longa 4.796 s
+Ocupação: 5.904 s com menos de 50% das vagas ocupadas, 5.503 s com menos de 10%
+Buscas por nº de vértices no estado (até 2^b): 1:12423058 2:7003575 3:3498537 4:1787879 5:919447 6:476194 7:236007 8:114029 9:51929 10:24134 11:10015 12:4335 13:2043 14:761 15:159 16:14 17:1 18:8 19:2
+# cycle_size, num_of_cycles
+2, 65017
+3, 24563
+4, 25543
+5, 41118
+6, 47289
+7, 60961
+8, 30309
+9, 52441
+10, 112199
+11, 775405
+12, 3734
+13, 2643
+14, 786
+15, 280
+16, 57
+17, 4
+20, 24768
+Total, 1267117
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/ibm_gpu -f /home/juliano/teste_ciclos/dados/aml-hi-medium.txt -tws 2592000 -lanes 1 -limite 1800"
+	User time (seconds): 10.41
+	System time (seconds): 1.62
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1771420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 881034
+	Voluntary context switches: 1302
+	Involuntary context switches: 1136
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

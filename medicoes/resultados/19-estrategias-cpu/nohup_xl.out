@@ -1,0 +1,33 @@
+02/12 10:45:17 início (versão c3be4c2a4cd0; blocos XL; 790 execuções já gravadas)
+02/12 10:48:01 X bitcoinotc 1000 h par_static_bloco_b0_4t r1: ok 161.831 s total=1165283683 confere=sim
+02/12 10:50:47 X bitcoinotc 1000 h par_guided_1_b0_4t r1: ok 164.702 s total=1165283683 confere=sim
+02/12 10:52:23 X bitcoinotc 1000 h par_dynamic_256_b0_4t r1: ok 93.980 s total=1165283683 confere=sim
+02/12 10:53:18 X bitcoinotc 1000 h par_lpt_b0_4t r1: ok 53.828 s total=1165283683 confere=sim
+02/12 10:56:01 X bitcoinotc 1000 h par_static_bloco_b0_2t r1: ok 161.055 s total=1165283683 confere=sim
+02/12 10:58:47 X bitcoinotc 1000 h par_guided_1_b0_2t r1: ok 165.085 s total=1165283683 confere=sim
+02/12 11:00:36 X bitcoinotc 1000 h par_dynamic_256_b0_2t r1: ok 107.039 s total=1165283683 confere=sim
+02/12 11:02:14 X bitcoinotc 1000 h par_lpt_b0_2t r1: ok 96.558 s total=1165283683 confere=sim
+02/12 11:04:57 X bitcoinotc 1000 h par_static_bloco_b0_4t r2: ok 161.235 s total=1165283683 confere=sim
+02/12 11:07:39 X bitcoinotc 1000 h par_guided_1_b0_4t r2: ok 160.674 s total=1165283683 confere=sim
+02/12 11:09:14 X bitcoinotc 1000 h par_dynamic_256_b0_4t r2: ok 93.764 s total=1165283683 confere=sim
+02/12 11:10:10 X bitcoinotc 1000 h par_lpt_b0_4t r2: ok 54.505 s total=1165283683 confere=sim
+02/12 11:12:53 X bitcoinotc 1000 h par_static_bloco_b0_2t r2: ok 160.932 s total=1165283683 confere=sim
+02/12 11:15:37 X bitcoinotc 1000 h par_guided_1_b0_2t r2: ok 162.802 s total=1165283683 confere=sim
+02/12 11:17:27 X bitcoinotc 1000 h par_dynamic_256_b0_2t r2: ok 108.049 s total=1165283683 confere=sim
+02/12 11:19:10 X bitcoinotc 1000 h par_lpt_b0_2t r2: ok 102.066 s total=1165283683 confere=sim
+02/12 11:21:53 X bitcoinotc 1000 h par_static_bloco_b0_4t r3: ok 160.590 s total=1165283683 confere=sim
+02/12 11:24:39 X bitcoinotc 1000 h par_guided_1_b0_4t r3: ok 164.821 s total=1165283683 confere=sim
+02/12 11:26:16 X bitcoinotc 1000 h par_dynamic_256_b0_4t r3: ok 95.319 s total=1165283683 confere=sim
+02/12 11:27:12 X bitcoinotc 1000 h par_lpt_b0_4t r3: ok 54.487 s total=1165283683 confere=sim
+02/12 11:29:59 X bitcoinotc 1000 h par_static_bloco_b0_2t r3: ok 165.984 s total=1165283683 confere=sim
+02/12 11:32:43 X bitcoinotc 1000 h par_guided_1_b0_2t r3: ok 162.440 s total=1165283683 confere=sim
+02/12 11:34:32 X bitcoinotc 1000 h par_dynamic_256_b0_2t r3: ok 106.810 s total=1165283683 confere=sim
+02/12 11:36:09 X bitcoinotc 1000 h par_lpt_b0_2t r3: ok 95.532 s total=1165283683 confere=sim
+02/12 11:39:19 X bitcoinotc 1000 h par_static_bloco_b0_1t r1: ok 188.996 s total=1165283683 confere=sim
+02/12 11:42:29 X bitcoinotc 1000 h par_guided_1_b0_1t r1: ok 188.258 s total=1165283683 confere=sim
+02/12 11:45:39 X bitcoinotc 1000 h par_dynamic_256_b0_1t r1: ok 188.415 s total=1165283683 confere=sim
+02/12 11:48:49 X bitcoinotc 1000 h par_lpt_b0_1t r1: ok 188.366 s total=1165283683 confere=sim
+02/12 11:48:49 bloco X concluído
+02/12 11:48:49 L: perf indisponível (kernel.perf_event_paranoid = 4); para liberar até reiniciar: sudo sysctl -w kernel.perf_event_paranoid=2. Bloco pulado.
+02/12 11:48:49 bloco L concluído
+02/12 11:48:49 bateria concluída

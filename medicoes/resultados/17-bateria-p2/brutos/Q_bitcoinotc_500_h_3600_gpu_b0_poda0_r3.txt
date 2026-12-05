@@ -1,0 +1,66 @@
+/home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/bitcoinotc.txt -tws 1800000 -poda 0
+# cpus 0 env {}
+
+Grafo: n = 6006 (ativos 5881), m = 35592 | k = 0 (todos os ciclos), delta = 1800000 s | modo dfs, poda 0, balde 3600
+Tempo leitura: 0.004 s | copia para a GPU: 0.135 s | contagem: 0.820 s (fase 1 0.066 s, fase 2 0.755 s)
+Contadores: grupos=30703, bundles=0, prof_max=34, avanco=1667800387, reverso=0, rotulos=0, dp=0
+Arestas examinadas no avanço: 1667800387 (2.03 G/s) | lanes ativas 0.0% | passos 2535896155 | sementes 0
+Fase 1 auto: vagas S = 368, S2 = 368 (0.0 MB cada), lançamentos 1, ociosidade 0.0% | fase 2: drenagens 1, grupos quentes 1266, tarefas iniciais 15322, lotes 4, ondas 93 (sem fatiar 75), tarefas pegas 580999, reverso recalculado 0
+Preparação: init CUDA 0.129 s | compactação 0.000 s | grupos 0.000 s | subida 0.000 s | alocação 0.005 s (1 threads no host, lote de grupos 1)
+Memória da GPU em uso: 1.61 GB de 12.43 GB
+# cycle_size, num_of_cycles
+2, 12618
+3, 1649
+4, 2751
+5, 4308
+6, 7165
+7, 12771
+8, 22566
+9, 41230
+10, 72923
+11, 120607
+12, 186416
+13, 253563
+14, 319056
+15, 365807
+16, 391537
+17, 391786
+18, 363522
+19, 308606
+20, 238890
+21, 165399
+22, 98690
+23, 49544
+24, 20880
+25, 7256
+26, 2155
+27, 681
+28, 286
+29, 121
+30, 54
+31, 18
+32, 4
+Total, 3462859
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/bitcoinotc.txt -tws 1800000 -poda 0"
+	User time (seconds): 0.84
+	System time (seconds): 0.20
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 111792
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 8710
+	Voluntary context switches: 76
+	Involuntary context switches: 52
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

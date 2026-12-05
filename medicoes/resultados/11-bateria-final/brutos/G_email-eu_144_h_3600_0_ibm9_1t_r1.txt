@@ -1,0 +1,67 @@
+/home/juliano/teste_ciclos/build/cycle -f /home/juliano/teste_ciclos/dados/email-eu.txt -tws 518400 -algo 9 -n 1
+# cpus 0
+
+Reading email-eu
+Graph read time time: 0.127 s
+ ------------ 2SCENT without source detection  ------------ 
+Total time: 2185.06 s
+Vertex visits: 2320143563
+# cycle_size, num_of_cycles
+2, 949336
+3, 1913571
+4, 8042015
+5, 32451450
+6, 121634859
+7, 414747450
+8, 1269127175
+9, 3490432620
+10, 8638428164
+11, 18730816646
+12, 34023695961
+13, 54181445580
+14, 83427866992
+15, 136702778311
+16, 254411068399
+17, 502058533082
+18, 929457223394
+19, 1610631467849
+20, 2606371241505
+21, 3240849725679
+22, 3653704234291
+23, 2906524724056
+24, 1346294785100
+25, 234215810803
+26, 14942923411
+27, 3623091698
+28, 1372949268
+29, 377823323
+30, 165258783
+31, 62210046
+32, 18271613
+33, 3432014
+34, 305116
+35, 10816
+Total, 17646129420376
+	Command being timed: "taskset -c 0 /home/juliano/teste_ciclos/build/cycle -f /home/juliano/teste_ciclos/dados/email-eu.txt -tws 518400 -algo 9 -n 1"
+	User time (seconds): 2184.97
+	System time (seconds): 0.01
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 36:25.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 18052
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3593
+	Voluntary context switches: 1
+	Involuntary context switches: 20570
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

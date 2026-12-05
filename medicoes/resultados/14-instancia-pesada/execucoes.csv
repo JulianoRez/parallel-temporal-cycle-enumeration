@@ -1,0 +1,3 @@
+2026-11-28 11:53:17,stackoverflow,72,cpu16,ok,0,2329.0,2317.544,,,3122227603105423,a4285fdd7b5592c8,1306325589662,19027625128,87,/home/juliano/ciclos-temporais/build/paralelo_miguel -n 16 -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tw 72 -bundles 1
+2026-11-28 12:32:06,stackoverflow,72,gpu,ok,0,602.9,591.004,0.583,591.587,3122227603105423,a4285fdd7b5592c8,1306325589662,19027625128,87,/home/juliano/ciclos-temporais-main/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tw 72 -bundles 1
+2026-11-28 12:42:09,stackoverflow,72,seq,ok,0,19841.8,19830.787,,,3122227603105423,a4285fdd7b5592c8,1306325589662,19027625128,87,/home/juliano/ciclos-temporais/build/sequencial_repo -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tw 72 -bundles 1

@@ -1,0 +1,61 @@
+% Slides de reserva (perguntas prováveis da rubrica). Números: figuras/numeros.tex, figuras/tabela.tex e o dossiê.
+\begin{frame}{As 16 instâncias, todas medidas nesta máquina}
+  \framesubtitle{RESERVA}
+  \centering\scriptsize\setlength{\tabcolsep}{3pt}\input{../figuras/tabela.tex}
+  \frase{* 2SCENT dividiu a máquina com outro programa por 16 min. —: passou do limite de tempo, ou só existe a medida da IBM original, que dá o total errado. A coluna do Ryzen 5 3600 no GitHub é de outra máquina e não entra aqui.}
+\end{frame}
+
+\begin{frame}{Por que a base é o melhor sequencial, e não a IBM 2SCENT}
+  \framesubtitle{RESERVA}
+  \small
+  \textbf{Os nossos três programas com 1 thread} (sequencial, paralelo com 1 thread e o kdfs) olham exatamente as mesmas arestas; só o código muda o tempo, em até 16\%. O paralelo com 1 thread fica \nm{par1tMin} a \nm{par1tMax} acima do melhor.\par\vskip3mm
+  \textbf{Da IBM, o 2SCENT nem sempre é o mais rápido.} O \texttt{-algo 10} ganha onde cabe na memória (stackoverflow 12 h: 288 s e 16,6 GB, contra 14,7 s e 2,8 GB nossos) e estoura a memória nos grafos maiores. O \texttt{-algo 5} com 1 thread ganha do 2SCENT no wiki-talk (956 s contra 1022 s) e perde no bitcoinotc.\par\vskip3mm
+  \textbf{Por isso:} da IBM, usamos sempre o mais rápido dos três, onde medido.
+\end{frame}
+
+\begin{frame}{A IBM escala melhor até 8 núcleos, mas parte de muito mais longe}
+  \framesubtitle{RESERVA}
+  \fig{f21_ibm_escala}
+  \frase{Cada um contra o seu próprio 1 thread. Com 1 thread, a IBM é 11 a 104 vezes mais lenta que o nosso melhor sequencial.}
+\end{frame}
+
+\begin{frame}{A parte serial estimada fica entre \nm{kfMin} e \nm{kfMax}}
+  \framesubtitle{RESERVA}
+  \fig{f22_karp}
+  \frase{Métrica de Karp–Flatt, só nos núcleos físicos: acima de 8 threads, duas threads dividem o mesmo núcleo, e a métrica deixa de medir a parte serial.}
+\end{frame}
+
+\begin{frame}{Quem para, quando, e o que acontece numa disputa}
+  \framesubtitle{RESERVA}
+  \small
+  \textbf{BFS de trás para frente}: para quando nenhum valor de R∞ melhora. Na GPU, duas threads podem tentar melhorar o mesmo vértice; quem perde simplesmente descarta.\par\vskip2.5mm
+  \textbf{Fila de grupos}: um incremento atômico que nunca falha (na CPU, 16 grupos por vez).\par\vskip2.5mm
+  \textbf{CPU}: uma thread só divide a sua busca quando há outra parada; tabela, histograma e pilha são de cada thread.\par\vskip2.5mm
+  \textbf{GPU}: um grupo longo vira tarefas, sem perder trabalho. Um caminho com mais de 256 arestas pararia a execução com aviso; nunca aconteceu (o maior ciclo tem 87).\par\vskip2.5mm
+  \textbf{Estouro de 64 bits}: detectado; o programa sai com erro em vez de imprimir um total errado.
+\end{frame}
+
+\begin{frame}{O balde de 1 hora não é o melhor em 3 dos 4 grafos medidos}
+  \framesubtitle{RESERVA}
+  \fig{f23_balde}
+  \frase{Balde menor: mais BFS de trás para frente, poda mais justa. No aml, um balde do tamanho da janela é 7,6 vezes mais rápido; no bitcoinotc, 4,7 vezes mais lento. Próximo passo: escolher o balde por grafo.}
+\end{frame}
+
+\begin{frame}{O que tentamos e não funcionou}
+  \framesubtitle{RESERVA}
+  \small
+  \textbf{2SCENT na GPU}: o desbloqueio recursivo, com uma pilha por thread, explodiu o tempo até em grafos pequenos. Daí a tabela R∞.\par\vskip2.5mm
+  \textbf{Expandir caminhos nível a nível (estilo Gunrock)}: o balanceamento funciona (7 a 8 vezes melhor que o ingênuo), mas cada grupo guarda mais de 250 MB de caminhos e não conta arestas paralelas.\par\vskip2.5mm
+  \textbf{Contar só ciclos de até k arestas}: o teste para saber se faltou algum aprovava contagens incompletas; trocamos pela BFS completa.\par\vskip2.5mm
+  \textbf{Grupos em lote na GPU} e \textbf{tabela na memória compartilhada}: pioram ou não cabem.\par\vskip2.5mm
+  \textbf{Simplificar a conta das paralelas na GPU}: estourou os registradores (nlwiki de 45 para 128 s) até limitarmos o kernel (48 s).
+\end{frame}
+
+\begin{frame}{Fora da disciplina, o que mudaria}
+  \framesubtitle{RESERVA}
+  \small
+  \textbf{Leitura do arquivo}: hoje é texto lido com 1 thread (11 s no stackoverflow). Um formato binário ou uma leitura paralela tira esse gargalo.\par\vskip2.5mm
+  \textbf{GPU sem monitor}: dispensaria o limite de 100 ms e o ruído do desktop nos tempos abaixo de 1 s.\par\vskip2.5mm
+  \textbf{Balde escolhido por grafo} e \textbf{tabela compacta} para grafos como o aml.\par\vskip2.5mm
+  \textbf{Literatura}: o estado da arte em CPU é a IBM (SPAA 2022, TOPC 2023). Não achamos contagem exata de ciclos temporais em GPU; o mais próximo é o Everest, para motivos temporais. A ideia da tabela veio de não conseguir levar o 2SCENT para a GPU.
+\end{frame}

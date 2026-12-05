@@ -1,0 +1,59 @@
+/home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 43200 -bundles 1
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 env {}
+
+Grafo: n = 6024271 (ativos 2584164), m = 47903266 | k = 0 (todos os ciclos), delta = 43200 s | modo dfs, poda 1, balde 3600
+Tempo leitura: 11.047 s | copia para a GPU: 0.588 s | contagem: 0.652 s (fase 1 0.652 s, fase 2 0.000 s)
+Contadores: grupos=32425066, bundles=1, prof_max=24, avanco=27155687, reverso=165299994, rotulos=97524305, dp=2508526
+BFS reversa: rodadas 60105051 (1.85 por grupo), vértices na fronteira 131354691 (2.2 por rodada)
+Arestas examinadas no avanço: 27155687 (0.04 G/s) | lanes ativas 0.0% | passos 17704304 | sementes 0
+Fase 1 auto → warp: vagas S = 458, S2 = 458 (11.8 MB cada), lançamentos 7, ociosidade 6.7% | fase 2: drenagens 0, grupos quentes 0, tarefas iniciais 0, lotes 0, ondas 0 (sem fatiar 0), tarefas pegas 0, reverso recalculado 0
+Preparação: init CUDA 0.173 s | compactação 0.071 s | grupos 0.181 s | subida 0.136 s | alocação 0.027 s (16 threads no host, lote de grupos 1)
+Memória da GPU em uso: 9.57 GB de 12.43 GB
+# cycle_size, num_of_cycles
+2, 10958779
+3, 364700
+4, 220559
+5, 122966
+6, 154191
+7, 116267
+8, 123237
+9, 101711
+10, 98295
+11, 107094
+12, 78566
+13, 51464
+14, 49976
+15, 42759
+16, 26794
+17, 15426
+18, 5906
+19, 5417
+20, 1407
+21, 1050
+22, 1172
+23, 520
+24, 32
+Total, 12648288
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/ciclos_gpu -f /home/juliano/teste_ciclos/dados/stackoverflow.txt -tws 43200 -bundles 1"
+	User time (seconds): 11.46
+	System time (seconds): 2.54
+	Percent of CPU this job got: 112%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2905596
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1620231
+	Voluntary context switches: 296
+	Involuntary context switches: 531
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

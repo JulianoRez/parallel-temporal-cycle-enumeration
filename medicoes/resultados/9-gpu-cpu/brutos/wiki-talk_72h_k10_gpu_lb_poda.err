@@ -1,0 +1,5 @@
+Grafo: n = 1140149, m = 6100538 | k = 10, delta = 259200 s | modo lb, poda 1, fusao 1, C = 2^23
+Tempo leitura: 1.046 s | copia para a GPU: 0.128 s | contagem: 0.687 s
+Arestas examinadas no avanço: 2290298380 (3333.4 M/s) | pedaços: 883 | lotes: 94
+Poda: arestas no reverso 378209635 | rótulos 127646237 | lotes divididos 0 | lotes com poda parcial 0
+Memória da GPU em uso: 6.69 GB de 12.43 GB

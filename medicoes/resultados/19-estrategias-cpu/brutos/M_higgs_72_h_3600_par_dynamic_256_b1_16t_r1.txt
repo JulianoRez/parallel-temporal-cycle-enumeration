@@ -1,0 +1,67 @@
+/home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/higgs.txt -tws 259200 -bundles 1 -modo coarse -sched dynamic -chunk 256 -n 16
+# cpus 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 env {}
+
+Leitura: 0.094 s (n=456623, m=555481)
+Contagem: 23.351 s (modo=coarse, n=16, sched=dynamic, chunk=256, sort=0, delta=259200, poda=1, balde=3600, grupos=382894, bundles=1, dp=339452701, prof_max=37, avanco=16441226222, reverso=68717240)
+Balanceamento: t_min=8.311 s, t_avg=13.897 s, t_max=23.336 s, imbalance=1.679x, tarefas_doadas=0, lb_groups=0, lb_max_f1=0, lb_max_f2=0
+# cycle_size, num_of_cycles
+2, 47366
+3, 26883
+4, 115981
+5, 851030
+6, 4809258
+7, 17697476
+8, 55271561
+9, 151033727
+10, 353441105
+11, 781475500
+12, 1582456215
+13, 2900349433
+14, 4800005870
+15, 7231244780
+16, 10092966735
+17, 13190101123
+18, 16205782613
+19, 18683192378
+20, 20118237037
+21, 20230344338
+22, 18886622174
+23, 16355849053
+24, 13159601752
+25, 9753013269
+26, 6705826629
+27, 4399049755
+28, 2771209807
+29, 1615876322
+30, 850357450
+31, 392470450
+32, 152104048
+33, 48717556
+34, 12490668
+35, 2419416
+36, 311648
+37, 17472
+Total, 191505387878
+	Command being timed: "taskset -c 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 /home/juliano/ciclos-temporais/build/paralelo_miguel -f /home/juliano/teste_ciclos/dados/higgs.txt -tws 259200 -bundles 1 -modo coarse -sched dynamic -chunk 256 -n 16"
+	User time (seconds): 221.37
+	System time (seconds): 0.43
+	Percent of CPU this job got: 945%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:23.45
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 117308
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 38040
+	Voluntary context switches: 41
+	Involuntary context switches: 15402
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

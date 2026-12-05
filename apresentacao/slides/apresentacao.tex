@@ -1,0 +1,248 @@
+% Apresentação final — contagem de ciclos temporais em CPU (OpenMP) e GPU (CUDA). Compilar: latexmk -pdf apresentacao.tex
+% Estilo: título curto com a conclusão, rótulo de seção (\framesubtitle), uma linha de conclusão embaixo do gráfico.
+% Todo número vem de figuras/numeros.tex (gerado pelos scripts de figura a partir dos CSV) ou do dossiê.
+% O que falar em cada slide: notas.md.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{tema2}
+\graphicspath{{../figuras/pdf/}}
+\input{../figuras/numeros.tex}
+
+\title{Contagem de ciclos temporais em CPU e GPU}
+\date{2 de dezembro de 2026}
+
+\begin{document}
+
+% ============================================================================================ 1
+\begin{frame}[plain]
+  \vskip16mm
+  {\fontsize{24}{29}\selectfont\bfseries\color{tinta} Contando 10\textsuperscript{15} ciclos temporais\\[1mm] na CPU e na GPU\par}
+  \vskip5mm
+  {\large\color{tinta2} Uma poda que a busca só lê, paralelizada com OpenMP e CUDA\par}
+  \vskip14mm
+  {\normalsize Juliano Rezende e Miguel Moreira\par}
+  \vskip1mm
+  {\small\color{tinta2} Programação e Arquitetura de Computadores Paralelos, DCC/UFMG \textbullet{} 2 de dezembro de 2026\par}
+\end{frame}
+
+% ============================================================================================ 2
+\begin{frame}{O número de ciclos explode com a janela de tempo}
+  \framesubtitle{O PROBLEMA}
+  \begin{columns}[T]
+    \begin{column}{0.3\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.78,v/.style={circle,draw=tinta,line width=1pt,minimum size=7mm,font=\normalsize},
+        a/.style={-{Stealth[length=2.6mm]},line width=1.3pt,azul}]
+        \node[v,fill=grade] (s) at (0,0) {s};
+        \node[v] (v) at (2.5,0.9) {v};
+        \node[v] (w) at (2.5,-1.5) {w};
+        \draw[a] (s) -- node[above,font=\small,text=tinta]{t\textsubscript{0}} (v);
+        \draw[a] (v) -- node[right,font=\small,text=tinta]{t\textsubscript{1}} (w);
+        \draw[a] (w) -- node[below left,font=\small,text=tinta]{t\textsubscript{2}} (s);
+      \end{tikzpicture}\par\vskip3mm
+      \raggedright{\small Um ciclo temporal: os tempos crescem (t\textsubscript{0} < t\textsubscript{1} < t\textsubscript{2}), tudo dentro da janela δ, sem repetir vértice.\par}
+    \end{column}
+    \begin{column}{0.7\textwidth}
+      \fig{f02_ciclos_delta}
+    \end{column}
+  \end{columns}
+  \frase{No stackoverflow, de 12 h para 72 h de janela, os ciclos vão de \nm{ciclosSOdozeM} × 10\textsuperscript{\nm{ciclosSOdozeE}} para \nm{ciclosSOsetentaM} × 10\textsuperscript{\nm{ciclosSOsetentaE}}. Não dá para listar um por um; a pergunta é quantos são, como no trabalho da IBM.}
+\end{frame}
+
+% ============================================================================================ 3
+\begin{frame}{A poda vira uma tabela que a busca só lê}
+  \framesubtitle{A IDEIA}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.95,v/.style={circle,draw=tinta,line width=1pt,minimum size=7.5mm,font=\normalsize},
+        ok/.style={-{Stealth[length=2.6mm]},line width=1.5pt,azul},
+        r/.style={font=\footnotesize,text=tinta2}]
+        \node[v,fill=grade] (s) at (0,0) {s};
+        \node[v] (a) at (2.3,1.3) {a};
+        \node[v] (b) at (4.6,0) {b};
+        \node[v] (c) at (2.3,-1.5) {c};
+        \draw[ok] (s) -- node[above left,font=\small,text=tinta]{1} (a);
+        \draw[ok] (a) -- node[above right,font=\small,text=tinta]{3} (b);
+        \draw[ok] (b) to[bend left=12] node[pos=0.8,below,font=\small,text=tinta]{5} (s);
+        \draw[-{Stealth[length=2.6mm]},line width=1.2pt,cinza,dashed] (a) -- node[pos=0.3,left,font=\small,text=tinta]{6} (c);
+        \node[font=\Large\bfseries,text=verm] at (2.62,-0.95) {×};
+        \node[r,above=0.5mm of a] {R∞ = 3};
+        \node[r,right=0.5mm of b] {R∞ = 5};
+        \node[r,below=0.5mm of c] {R∞ = nenhum};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{enumerate}\setlength{\itemsep}{2mm}\small
+        \item Antes da busca, uma BFS de trás para frente marca em cada vértice x a \textbf{última hora em que dá para sair de x e ainda voltar a s}: R∞(x).
+        \item A busca só segue x → w no tempo t \textbf{se t < R∞(w)}. De c não se volta a s: a aresta 6 nem é olhada.
+        \item Durante a busca \textbf{ninguém escreve na tabela}: cada busca roda sozinha, em qualquer thread.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \frase{A tabela é otimista, então a poda nunca perde um ciclo. Já o 2SCENT, da IBM, poda com um estado que cada busca escreve e desfaz, o que não se divide bem entre threads.}
+\end{frame}
+
+% ============================================================================================ 4
+\begin{frame}{Arestas paralelas são contadas de uma vez}
+  \framesubtitle{A IDEIA}
+  \begin{columns}[T]
+    \begin{column}{0.3\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.8,v/.style={circle,draw=tinta,line width=1pt,minimum size=6.5mm,font=\normalsize}]
+        \node[v] (u) at (0,0) {u}; \node[v] (v) at (2.9,0) {v}; \node[v,fill=grade] (s) at (1.45,-2.2) {s};
+        \foreach \b/\t in {24/3,0/5,-24/8} \draw[-{Stealth[length=2.2mm]},line width=1pt,azul] (u) to[bend left=\b] node[pos=0.5,fill=white,inner sep=0.6pt,font=\scriptsize]{\t} (v);
+        \foreach \b/\t in {16/6,-16/9} \draw[-{Stealth[length=2.2mm]},line width=1pt,azul] (v) to[bend left=\b] node[pos=0.5,fill=white,inner sep=0.6pt,font=\scriptsize]{\t} (s);
+        \draw[-{Stealth[length=2.2mm]},line width=1pt,tinta2] (s) -- node[left,font=\scriptsize]{2} (u);
+      \end{tikzpicture}\par\vskip2mm
+      \raggedright{\small 3 × 2 pares de tempos, mas só 5 crescem: (3,6) (3,9) (5,6) (5,9) (8,9). Uma conta acha os 5 sem listar.\par}
+    \end{column}
+    \begin{column}{0.7\textwidth}
+      \fig{f04_bundles}
+    \end{column}
+  \end{columns}
+  \frase{Sem essa conta (a mesma da IBM), o higgs passa de \nm{bundlesHiggsSem} com 16 threads; com ela, leva \nm{bundlesHiggsCom}. Nos bitcoins não há arestas paralelas, e ela só atrapalha: \nm{bundlesBitcoinCusto} mais lento.}
+\end{frame}
+
+% ============================================================================================ 5
+\begin{frame}{Uma máquina e uma régua para todas as comparações}
+  \framesubtitle{COMO MEDIMOS}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{tikzpicture}[n/.style={draw=azul,fill=azul!8,minimum width=6.8mm,minimum height=6.2mm,font=\scriptsize,align=center,inner sep=0.3pt},
+                          b/.style={draw=tinta2,fill=grade!60,minimum width=61mm,minimum height=4.8mm,font=\small}]
+        \node[font=\normalsize\bfseries,anchor=west] at (0,3.5) {Ryzen 7 7800X3D};
+        \foreach \i in {0,...,7} {\pgfmathtruncatemacro\j{\i+8}\node[n] at ({0.38+\i*0.77},2.82) {\i\\\j};}
+        \node[b] at (3.07,2.14) {L2: 1 MB por núcleo};
+        \node[b] at (3.07,1.6) {L3: 96 MB, um soquete};
+        \node[font=\footnotesize,anchor=west,text=tinta2] at (0,1.12) {8 núcleos, 2 threads em cada (CPU \textit{i} e \textit{i}+8 dividem o núcleo)};
+        \node[font=\normalsize\bfseries,anchor=west] at (0,0.5) {RTX 4070};
+        \node[b,draw=verm,fill=verm!8] at (3.07,-0.08) {46 SMs, 12 GB};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small
+      \textbf{A base é sempre o melhor sequencial}: o mais rápido de três programas que fazem exatamente o mesmo trabalho com 1 thread.\par\vskip2.5mm
+      \textbf{Da IBM, também o melhor}: o mais rápido de três algoritmos dela com 1 thread.\par\vskip2.5mm
+      \textbf{GPU com tudo incluído}: preparar, copiar e contar.\par\vskip2.5mm
+      \textbf{Todo resultado confere}: o mesmo histograma de ciclos em todas as versões.
+    \end{column}
+  \end{columns}
+  \frase{O código paralelo rodando com 1 thread é \nm{par1tMin} a \nm{par1tMax} mais lento que o melhor sequencial. Medir contra ele inflaria o speedup.}
+\end{frame}
+
+% ============================================================================================ 6
+\begin{frame}{Cada grafo gasta o tempo num lugar diferente}
+  \framesubtitle{ONDE VAI O TEMPO}
+  \fig{f06_perfil}
+  \frase{\emexecucao{tempo por etapa}. Por enquanto, a parte do trabalho em cada etapa: o aml é quase só a BFS de trás para frente; o bitcoinotc e o higgs, quase só a busca.}
+\end{frame}
+
+% ============================================================================================ 7
+\begin{frame}{Com 1 thread, o algoritmo já ganha da IBM de \nm{salgaml} a \nm{salgstackoverflow}}
+  \framesubtitle{O GANHO DO ALGORITMO}
+  \fig{f07_salg}
+  \frase{O ganho vem de olhar menos arestas: onde ele é grande, a IBM faz de \nm{passosWiki} a \nm{passosSO} mais passos. No stackoverflow, o 2SCENT dividiu a máquina com outro programa por 16 min; mesmo descontando tudo, são \nm{pisoSO}.}
+\end{frame}
+
+% ============================================================================================ 8
+\begin{frame}{Com 16 threads, a CPU fica \nm{sdezesseisMinN} a \nm{sdezesseisMaxN} vezes mais rápida}
+  \framesubtitle{CPU, OPENMP}
+  \fig{a08_escala}
+  \frase{Quase linear até os 8 núcleos físicos. Depois, a segunda thread de cada núcleo ainda soma de \nm{smtMinPct} a \nm{smtMaxPct}. O stackoverflow fica abaixo porque montar os seus 32 milhões de grupos é serial (\nm{serialSO} s).}
+\end{frame}
+
+% ============================================================================================ 9
+\begin{frame}{Dividir por grupo trava; dividir a própria busca resolve}
+  \framesubtitle{CPU, BALANCEAMENTO}
+  \fig{f09_balanceamento}
+  \frase{No bitcoinotc, uma única busca tem 22\% do trabalho: dando um grupo por thread, a mais lenta leva \nm{grossoImb} vezes a média, e o ganho para em \nm{grossoS}. Quando uma thread fica livre, outra lhe passa metade da busca: \nm{tarefasS}. \emexecucao{tempo de cada thread}}
+\end{frame}
+
+% ============================================================================================ 10
+\begin{frame}{Só a fila de grupos é disputada, e pegar 16 de uma vez basta}
+  \framesubtitle{CPU, CONTENÇÃO}
+  \fig{f10_contencao}
+  \frase{Pegando um grupo por vez, o stackoverflow leva \nm{lotestackoverflowUm}; pegando 16, \nm{lotestackoverflowDez}. Essa operação nunca falha nem precisa ser repetida; é o único ponto onde as threads competem.}
+\end{frame}
+
+% ============================================================================================ 11
+\begin{frame}{Levar o algoritmo da IBM para a GPU não resolve}
+  \framesubtitle{GPU}
+  \fig{f11_ibm_gpu}
+  \frase{Portamos a versão da IBM que faz uma busca por thread. A busca mais longa domina (no higgs, 25 dos 25,5 min), e ela fica de \nm{ibmgpuwikitalk} a \nm{ibmgpustackoverflow} mais lenta que a nossa GPU. Só ganha no aml.}
+\end{frame}
+
+% ============================================================================================ 12
+\begin{frame}{Na GPU, cada warp faz uma busca, e as buscas longas são divididas}
+  \framesubtitle{GPU}
+  \tikzset{caixa/.style={draw=tinta2,rounded corners=2pt,line width=0.9pt,align=left,font=\small,inner sep=1.8mm,fill=white,text width=62mm},
+           seta/.style={-{Stealth[length=2.5mm]},line width=1.2pt,tinta2}}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{tikzpicture}[node distance=4mm]
+        \node[caixa,fill=grade!50] (f) {fila com todos os grupos};
+        \node[caixa,below=of f,draw=azul,line width=1.2pt] (v) {cada warp (32 threads) pega um grupo, monta a sua tabela R∞ e faz a busca, olhando 32 arestas por vez};
+        \draw[seta] (f) -- (v);
+        \only<2>{\node[caixa,below=of v,draw=verm,line width=1.2pt] (o) {um grupo que demora demais (2\textsuperscript{15} passos ou 100 ms) é picotado em tarefas, que a GPU inteira divide em rodadas};
+        \draw[seta] (v) -- (o);}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \only<2>{\fig{f12_gpu_auto}}
+    \end{column}
+  \end{columns}
+  \only<1>{\frase{A tabela de cada grupo fica na memória da GPU, e a busca só a lê, como na CPU.}}
+  \only<2>{\frase{O programa escolhe sozinho se um grupo vai para um warp ou para um bloco de 4 warps; a escolha fica a no máximo \nm{autoMax} da melhor. O limite de 100 ms existe porque o driver de vídeo mata kernels longos.}}
+\end{frame}
+
+% ============================================================================================ 13
+\begin{frame}{Até onde a GPU escala}
+  \framesubtitle{GPU}
+  \fig{f13_gpu_escala}
+  \frase{\emexecucao{tempo com cada vez mais warps e blocos}. A linha pontilhada é a escala perfeita. No stackoverflow, a memória das tabelas limita a GPU a 452 grupos de cada vez.}
+\end{frame}
+
+% ============================================================================================ 14
+\begin{frame}{A GPU ganha em \nm{gpuGanha} dos \nm{gpuTotal} grafos}
+  \framesubtitle{GPU CONTRA CPU}
+  \fig{a14_dispersao}
+  \frase{Perde só nos que acabam rápido demais: o collegemsg, que a CPU resolve em \nm{collegeCPU} (só preparar a GPU custa mais), e o aml, onde quase não há busca para dividir.}
+\end{frame}
+
+% ============================================================================================ 15
+\begin{frame}{O mesmo resultado em tudo, e um bug achado na IBM}
+  \framesubtitle{CORRETUDE}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      {\small\color{tinta2} Num grafo de 91 arestas, encolhido de um caso real:\par}
+      \vskip2mm
+      {\small IBM original\par}{\large\bfseries\color{verm} 18.446.744.071.576.744.320\par}
+      \vskip2mm
+      {\small certo (IBM corrigida, os nossos e uma conta à mão)\par}{\large\bfseries\color{azul} 2.162.160.000\par}
+      \vskip2mm
+      {\footnotesize\color{tinta2} Uma variável de 32 bits estourava (\texttt{int n, prev}).\par}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      {\small\bfseries Erros que inserimos de propósito, todos pegos\par}\vskip0.5mm
+      \fig{f15_mutantes}
+    \end{column}
+  \end{columns}
+  \vskip2mm
+  \frase{Em \nm{execucoes} execuções e \nm{programasHash} programas, o histograma de ciclos é o mesmo. Os testes também pegaram um bug nosso: o programa paralelo imprimia zero quando a contagem estourava (corrigido).}
+\end{frame}
+
+% ============================================================================================ 16
+\begin{frame}{De 2 h 19 min para 2 segundos, e o que ainda pesa}
+  \framesubtitle{CONCLUSÃO}
+  \fig{f16_cascata}
+  \frase{No stackoverflow, o algoritmo dá \nm{cascAlg}, as 16 threads mais \nm{cascCPU} e a GPU mais \nm{cascGPU}. Contando a leitura do arquivo (\nm{leituraSO}, com 1 thread), o ganho das 16 threads cai para \nm{pontaCPU}: o próximo passo é ler em paralelo.}
+\end{frame}
+
+% ============================================================================================ reserva
+\begin{frame}[plain]
+  \vfill\centering{\fontsize{22}{26}\selectfont\bfseries Reserva}\vfill
+\end{frame}
+
+\input{reserva.tex}
+
+\end{document}

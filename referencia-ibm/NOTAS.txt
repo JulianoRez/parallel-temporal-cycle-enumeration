@@ -1,0 +1,41 @@
+Medição de ciclos temporais. Início 07/11/2026. Máquina: Ryzen 7 7800X3D, 8 núcleos/16 threads, 30 GB de RAM.
+
+Código: github.com/IBM/parallel-cycle-enumeration, commit 683db67.
+Alterações de compilação (nenhuma muda o algoritmo):
+- TBB 2020.2 pré-compilado em deps/, a versão pedida no README. O libtbb-dev do Ubuntu é 2021.11, que removeu tbb/task.h de tarefas e task_scheduler_init usados aqui; por isso, sudo não foi necessário.
+- MPI_IMPL comentado em include/Macros.h, como o README manda para um nó só.
+- -Wno-changes-meaning: o GCC 13 recusa um cabeçalho do TBB 2020 sem essa opção. Otimização segue -O3.
+
+Dados (SNAP, sem laços; formato: origem destino timestamp):
+- wiki-talk-temporal: 1.094.018 vértices, 6.100.538 arestas temporais, 3.130.742 pares (u,v) distintos; 1.732.602 laços removidos; maior id 1.140.148.
+- sx-stackoverflow: 2.584.164 vértices, 47.903.266 arestas temporais, 34.875.684 pares (u,v) distintos; 15.593.784 laços removidos; maior id 6.024.270.
+Vértices contam só os que têm aresta depois de tirar os laços. Laços + arestas batem com o total do SNAP nos dois grafos.
+
+Algoritmo sequencial: 10 (2SCENT com source detection).
+Motivo: o repositório tem duas variantes de 2SCENT. Calibração no wiki-talk inteiro, janela 1 h, 1 execução:
+  algo 10: enumeração 7,4 s, relógio 12,4 s, pico 1,46 GB, 1.024.678 ciclos
+  algo 9:  enumeração 11,5 s, relógio 16,6 s, pico 0,83 GB, 1.024.678 ciclos
+  algo 8 (Read-Tarjan temporal): enumeração 11,1 s, relógio 16,1 s, pico 0,83 GB, 1.024.678 ciclos
+Escolha válida para essa janela; em janelas maiores a source detection custa mais memória.
+Conferência: algos 5, 7, 8, 9 e 10 deram a mesma contagem em fatias do wiki-talk (7 dias, janela 1 h: 10.467; 120 dias, janela 3 h: 214.053).
+Troca automática: se o algo 10 ficar sem memória, a mesma janela repete com o algo 9, e o grafo segue no algo 9. Cada troca é anotada abaixo.
+
+Item 9 (16 threads): algo 5, Johnson temporal de granularidade fina.
+Motivo: 2SCENT não tem versão paralela no repositório, e o 2SCENT é da família Johnson. Roda a maior janela que terminou de CADA grafo. A comparação 16 threads x 2SCENT é contra o melhor sequencial, não contra o algo 5 com 1 thread.
+
+Acréscimos à execução, sem efeito no algoritmo:
+- ulimit -v 25 GB: sem memória vira falha limpa (status sem_memoria_teto) em vez de horas de swap.
+- systemd-run --scope com OOMPolicy=continue: um OOM não derruba o lote inteiro, como aconteceu com o PLL em 06/11.
+- Status além de terminou/timeout: sem_memoria_teto, sem_memoria_oom, morto_de_fora, erro_N. Falta de memória também pula as janelas maiores.
+- O tempo pedido (tempo_relogio_s, do /usr/bin/time) inclui ler o grafo; enumeracao_s é só o algoritmo.
+
+Eventos da noite:
+07/11 05:26: lote terminou. Todas as execuções terminaram, nenhuma troca de algoritmo, nenhum OOM.
+
+Correção de 07/11: 12 h NÃO é a janela de ciclos temporais do artigo. Tabela 4 do artigo (arXiv 2202.09685v2):
+- wiki-talk: δs = 12 h (ciclos simples, Figura 7a), δt = 144 h (ciclos temporais, Figura 7b).
+- stackoverflow: δs = 3 h, δt = 66 h.
+As arestas da tabela (6,1 M e 48 M) batem com a conversão sem laços daqui. As janelas medidas em 07/11 são cerca de 12 vezes menores que δt no wiki-talk e 11 vezes menores no stackoverflow.
+Próxima bateria, em ~/teste_ciclos/artigo: wiki-talk 24, 72, 144 h; stackoverflow 12, 24, 66 h.
+Limite de 6 h por execução, em vez de 2 h. Motivo: 2 h não separa do corte de 3 h de orientacoes2.txt, e 12 h por execução não cabe até o go/no-go de 8/11.
+Também roda com 16 threads a janela que estourar o limite no sequencial, para medir se o paralelo a viabiliza.

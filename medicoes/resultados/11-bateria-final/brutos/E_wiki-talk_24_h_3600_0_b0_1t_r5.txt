@@ -1,0 +1,43 @@
+/home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 86400 -balde 3600 -n 1
+# cpus 0
+
+Leitura: 1.185 s (n=1140149, m=6100538)
+Contagem: 1.109 s (threads=1, k=0, delta=86400, poda=1, balde=3600, grupos=2687713, prof_max=14, avanco=27427112, reverso=27112777, tarefas=0)
+# cycle_size, num_of_cycles
+2, 2267872
+3, 330579
+4, 147089
+5, 71913
+6, 54103
+7, 32985
+8, 21418
+9, 11927
+10, 6171
+11, 5275
+12, 910
+13, 1286
+14, 8
+Total, 2951536
+	Command being timed: "taskset -c 0 /home/juliano/ciclos-temporais/build/kdfs -f /home/juliano/teste_ciclos/dados/wiki-talk-temporal.txt -tws 86400 -balde 3600 -n 1"
+	User time (seconds): 1.98
+	System time (seconds): 0.33
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 388084
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 223852
+	Voluntary context switches: 1
+	Involuntary context switches: 16
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

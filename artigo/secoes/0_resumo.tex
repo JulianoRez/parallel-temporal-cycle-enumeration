@@ -1,0 +1,16 @@
+\begin{abstract}
+We count all simple temporal cycles of a directed graph within a time window, which in our instances number up to
+$3\cdot10^{15}$. The reference algorithm, 2SCENT, prunes with state that each search writes and undoes, so splitting a search
+requires copying or synchronizing that state. We replace it with a static, read-only bound per group of searches,
+$R_\infty$, the latest time from which a vertex can still return to the source. In one thread it is 10.8 times faster than the best measured sequential code (median of 7 graphs), and it makes every
+search divisible. OpenMP with subtree donation reaches 7.0 to 9.6 times on 8 cores with SMT, and CUDA, with one
+depth-first search per warp, beats 16 CPU threads on 14 of 16 instances, by up to 3.9 times.
+\end{abstract}
+
+\begin{resumo}
+Contamos todos os ciclos temporais simples de um grafo dirigido dentro de uma janela de tempo, que nas nossas instâncias chegam a $3\cdot10^{15}$. O algoritmo de referência, 2SCENT, poda com um estado que cada busca escreve e desfaz, e por isso
+dividir uma busca exige copiar ou sincronizar esse estado. Trocamos esse estado por um limite estático e só lido por
+grupo de buscas, \Rinf, o último instante a partir do qual um vértice ainda volta à origem. Em 1 thread, ele é 10,8 vezes mais rápido que o melhor sequencial medido (mediana de 7 grafos) e torna toda busca
+divisível. A versão OpenMP, com doação de subárvores, chega a 7,0 a 9,6 vezes em 8 núcleos com SMT, e a versão CUDA,
+com uma busca por warp, supera as 16 threads em 14 de 16 instâncias, por até 3,9 vezes.
+\end{resumo}

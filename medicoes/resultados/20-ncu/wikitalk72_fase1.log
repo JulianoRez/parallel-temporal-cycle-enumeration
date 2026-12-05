@@ -1,0 +1,45 @@
+==PROF== Connected to process 304428 (/home/juliano/ciclos-temporais/build/ciclos_gpu)
+==PROF== Profiling "fase1": 0%
+==WARNING== Backing up device memory in system memory. Kernel replay might be slow. Consider using "--replay-mode application" to avoid memory save-and-restore.
+....50%....100% - 15 passes
+==PROF== Profiling "fase1w": 0%....50%....100% - 15 passes
+==PROF== Profiling "fase1": 0%....50%....100% - 15 passes
+==PROF== Profiling "fase1w": 0%....50%....100% - 15 passes
+Grafo: n = 1140149 (ativos 1094018), m = 6100538 | k = 0 (todos os ciclos), delta = 259200 s | modo dfs, poda 1, balde 3600
+Tempo leitura: 1.142 s | copia para a GPU: 0.744 s | contagem: 22.043 s (fase 1 22.025 s, fase 2 0.019 s)
+Contadores: grupos=2687713, bundles=1, prof_max=27, avanco=321664945, reverso=399305748, rotulos=122992647, dp=2702392
+BFS reversa: rodadas 11789330 (4.39 por grupo), vértices na fronteira 135050037 (11.5 por rodada)
+Arestas examinadas no avanço: 321664945 (0.01 G/s) | lanes ativas 0.0% | passos 48153666 | sementes 0
+Fase 1 auto → warp: vagas S = 920, S2 = 1187 (5.4 MB cada), lançamentos 7, ociosidade 7.0% | fase 2: drenagens 1, grupos quentes 174, tarefas iniciais 1158, lotes 1, ondas 16 (sem fatiar 6), tarefas pegas 12785, reverso recalculado 334824
+Preparação: init CUDA 0.589 s | compactação 0.034 s | grupos 0.032 s | subida 0.060 s | alocação 0.029 s (16 threads no host, lote de grupos 1)
+Memória da GPU em uso: 9.29 GB de 12.44 GB
+# cycle_size, num_of_cycles
+2, 3163599
+3, 1317524
+4, 1482526
+5, 1775798
+6, 2889490
+7, 4559836
+8, 7360177
+9, 10835297
+10, 14074280
+11, 16880012
+12, 21349371
+13, 22296335
+14, 22312869
+15, 22925164
+16, 21448188
+17, 21654494
+18, 12491176
+19, 8039373
+20, 6776078
+21, 3486761
+22, 572156
+23, 114994
+24, 30812
+25, 9632
+26, 576
+27, 192
+Total, 227846710
+==PROF== Disconnected from process 304428
+==PROF== Report: /home/juliano/ciclos-temporais/medicoes/resultados/20-ncu/wikitalk72_fase1.ncu-rep
